@@ -1,7 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Camera, Clapperboard, MonitorSmartphone, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 import { SiteHeader } from "@/components/home/site-header";
-import { RibbonStage, ProjectGallery } from "@/components/home/ribbon-studio";
+import { CafeStory } from "@/components/home/cafe-story";
+import { ProjectGallery } from "@/components/home/ribbon-studio";
 import { MotionSystem } from "@/components/home/motion-system";
 import { PhotoStudio } from "@/components/home/photo-studio";
 import { InquiryForm } from "@/components/inquiry-form";
@@ -11,6 +13,11 @@ import { DEMOS, getDemo } from "@/lib/demos";
 import { CAMPAIGNS, SHOWREEL } from "@/lib/portfolio";
 import styles from "./home.module.css";
 
+export const metadata = {
+  title: "Alderwell Creative | Websites & creative for local businesses",
+  description: "Explore working website concepts, photography and short films for independent US businesses. Request a free first preview for your business.",
+};
+
 const projects = ["oak-and-ember", "noir-hair-studio", "greenline-lawn", "maison-bakery", "forge-fitness"].map((slug) => {
   const demo = getDemo(slug)!;
   return { slug, name: demo.businessName, industry: demo.industry, headline: demo.sample!.headline, images: demo.images.slice(0, 3).map(({ url }) => url) };
@@ -18,9 +25,9 @@ const projects = ["oak-and-ember", "noir-hair-studio", "greenline-lawn", "maison
 const otherProjects = DEMOS.filter((demo) => !projects.some(({ slug }) => slug === demo.slug));
 
 const services = [
-  { icon: MonitorSmartphone, name: "Website design", description: "Mobile-first websites that make it easy to call, book, or ask for a quote.", href: "#websites", link: "Explore websites" },
-  { icon: Camera, name: "Product photography", description: "Product, lifestyle and detail imagery art-directed as one campaign for your brand.", href: "#photography", link: "Explore photography" },
-  { icon: Clapperboard, name: "Video & motion", description: "Short-form reels and widescreen ads designed to work together across your channels.", href: "#video", link: "Watch our work" },
+  { image: "/showcase/yard.webp", name: "Website design", description: "Mobile-first websites that make it easy to call, book, or ask for a quote.", href: "#websites", link: "Explore websites" },
+  { image: "/work/vellum-moss/01.webp", name: "Product photography", description: "Product, lifestyle and detail imagery art-directed as one campaign for your brand.", href: "#photography", link: "Explore photography" },
+  { image: "/work/line-parish/01.webp", name: "Video & motion", description: "Short-form reels and widescreen ads designed to work together across your channels.", href: "#video", link: "Watch our work" },
 ];
 
 const process = [
@@ -45,7 +52,7 @@ export default function Home() {
       <a href="#main-content" className={styles.skip}>Skip to content</a>
       <SiteHeader />
       <main id="main-content" tabIndex={-1}>
-        <RibbonStage cafe={projects[0]} />
+        <CafeStory />
         <ProjectGallery projects={projects} />
         {otherProjects.length > 0 && <nav aria-label="More website demos" className={styles.moreProjects}>
           {otherProjects.map((project) => <Link key={project.slug} href={`/demo/${project.slug}`}>Also explore {project.businessName}</Link>)}
@@ -55,7 +62,7 @@ export default function Home() {
           <section id="video" className={`${styles.wrap} ${styles.reelSection}`}>
             <div className={styles.reelHeading} data-reveal="heading">
               <p className={styles.kicker}>Video &amp; motion</p>
-              <h2>See the<br /> work move.</h2>
+              <h2>One campaign, two cuts.</h2>
               <p>Campaign films for your website, plus vertical cuts for Instagram, TikTok and YouTube Shorts.</p>
               <a href="#photography" className={`${styles.button} ${styles.darkButton}`}>Explore campaign photography</a>
             </div>
@@ -80,7 +87,7 @@ export default function Home() {
             <div className={`${styles.wrap} ${styles.sectionHeading}`} data-reveal="heading">
               <div>
                 <p className={styles.kicker}>Product photography</p>
-                <h2>Campaigns up close.</h2>
+                <h2>Inside a product shoot</h2>
               </div>
               <p>Pick a brand to explore its hero imagery, ad creatives, lifestyle photos and details.</p>
             </div>
@@ -91,15 +98,14 @@ export default function Home() {
         <section id="services" className={`${styles.wrap} ${styles.section}`}>
           <div className={styles.sectionHeading} data-reveal="heading">
             <div>
-              <p className={styles.kicker}>Services</p>
-              <h2>What can we<br /> make for you?</h2>
+              <h2>What we can make for you</h2>
             </div>
-            <p>Bring us a single project or a campaign that spans your website, ads and social channels.</p>
+            <p>Start with what your customers need: a place to book, a clear look at your product, or a film that shows your work.</p>
           </div>
           <div className={styles.serviceGrid}>
-            {services.map(({ icon: Icon, name, description, href, link }) => (
+            {services.map(({ image, name, description, href, link }) => (
               <article key={name} className={styles.service} data-reveal="card">
-                <Icon size={32} strokeWidth={1.6} aria-hidden="true" />
+                <div className={styles.servicePhoto}><Image src={image} alt="" fill sizes="(max-width: 640px) 92vw, 28vw" /></div>
                 <h3>{name}</h3>
                 <p>{description}</p>
                 <a href={href}>{link}</a>
@@ -116,7 +122,7 @@ export default function Home() {
           <div className={`${styles.wrap} ${styles.processGrid}`}>
             <div id="pay" data-reveal="heading">
               <p className={styles.kicker}>How it works</p>
-              <h2>See it first.<br /><em>Pay what feels fair.</em></h2>
+              <h2>From your brief to your first preview</h2>
               <a href="#start" className={`${styles.button} ${styles.darkButton}`}>Start a project</a>
             </div>
             <ol className={styles.processList} data-reveal="list">
@@ -132,8 +138,7 @@ export default function Home() {
 
         <section id="faq" className={`${styles.wrap} ${styles.section} ${styles.faq}`}>
           <div data-reveal="heading">
-            <p className={styles.kicker}>FAQ</p>
-            <h2>Good questions.</h2>
+            <h2>Before you start</h2>
           </div>
           <div className={styles.questions} data-reveal="list">
             {faq.map(({ question, answer }) => (
@@ -148,8 +153,7 @@ export default function Home() {
         <section id="start" className={styles.startSection}>
           <div className={`${styles.wrap} ${styles.startGrid}`}>
             <div data-reveal="heading">
-              <p className={styles.kicker}>Start a project</p>
-              <h2>Let’s make<br /> something <em>yours.</em></h2>
+              <h2>Get your free preview</h2>
               <p>Tell us about your business and what you’d like to make. We’ll be in touch within a day.</p>
               <a href={`mailto:${BRAND.contactEmail}`}>{BRAND.contactEmail}</a>
             </div>

@@ -12,6 +12,21 @@
 
 .home :is(section[id], [id="pay"], [id="main-content"]) { scroll-margin-top: 6rem; }
 .moreProjects { padding: 0 5% 2rem; background: #eeeae0; color: #334428; text-decoration: underline; text-underline-offset: .2em; }
+.home.home h2 { font-size:clamp(1.5rem,2.6vw,2.65rem); line-height:1.12; letter-spacing:-.045em; }
+.home.home [aria-labelledby="agency-title"] h2 { font-size:clamp(1.12rem,1.7vw,1.55rem); }
+.home.home [id="photography"] h3 { font-size:clamp(1.35rem,2.4vw,2rem); }
+.home.home .dark { background:#18201b; }
+.home.home .processSection { background:#233326; }
+.home.home .service { background:#f6f5ef; }
+.home.home .service:hover { background:#edf1e7; color:var(--studio-ink); transform:translateY(-.2rem); }
+.home.home .service:hover :is(svg,p,a) { color:#374f33; }
+.home.home .service::before { display:none; }
+.home .servicePhoto { position:relative; aspect-ratio:2.25; overflow:hidden; margin-bottom:1rem; border-radius:.4rem; }
+.servicePhoto img { object-fit:cover; }
+@media (prefers-reduced-motion:no-preference) {
+  .home[data-motion="ready"] [data-visible="true"] .servicePhoto img { animation: focus-pull 1.15s cubic-bezier(.16,1,.3,1) both; }
+  @keyframes focus-pull { from { transform:scale(1.16); clip-path:inset(0 0 26% 0); } }
+}
 .home { --studio-violet: #41552c; --studio-light: #f2f2e9; --studio-line: #d3d5c8; --studio-ink: #192018; --studio-muted: #545a50; }
 .home .header { background: #131412f5; color: #f3f2e9; border-bottom-color: #ffffff24; }
 .home .header .wordmark span { color: #dcfb86; }
