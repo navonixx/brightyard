@@ -19,8 +19,11 @@ function CoverRing({ campaigns, active, onPick }: { campaigns: Campaign[]; activ
   const n = campaigns.length;
 
   useEffect(() => {
+    const ring = ringRef.current;
+    const scene = ring?.parentElement;
+    if (!ring || !scene) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let raf = 0;
+    let raf: number | null = null;
     const tick = () => {
       if (target.current !== null) {
         const diff = target.current - angle.current;
@@ -32,8 +35,7 @@ function CoverRing({ campaigns, active, onPick }: { campaigns: Campaign[]; activ
       } else if (!drag.current && !hover.current && !reduce) {
         angle.current -= 0.06;
       }
-      const ring = ringRef.current;
-      if (ring) ring.style.transform = `translateZ(calc(var(--ring-r) * -1)) rotateY(${angle.current}deg)`;
+      ring.style.transform = `translateZ(calc(var(--ring-r) * -1)) rotateY(${angle.current}deg)`;
       // Cards facing away fade back so the front one reads clearly.
       cards.current.forEach((card, i) => {
         if (!card) return;
@@ -44,8 +46,19 @@ function CoverRing({ campaigns, active, onPick }: { campaigns: Campaign[]; activ
       });
       raf = requestAnimationFrame(tick);
     };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    const stop = () => {
+      if (raf !== null) cancelAnimationFrame(raf);
+      raf = null;
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) raf ??= requestAnimationFrame(tick);
+      else stop();
+    });
+    observer.observe(scene);
+    return () => {
+      observer.disconnect();
+      stop();
+    };
   }, [n]);
 
   // Turn the chosen campaign to the front by the shortest way round.
@@ -177,6 +190,7 @@ export function PhotoStudio({ campaigns }: { campaigns: Campaign[] }) {
             key={item.slug}
             type="button"
             onClick={() => setActive(i)}
+            aria-pressed={i === active}
             className={`rounded-full border px-3.5 py-1.5 text-[13px] transition ${
               i === active ? "border-white bg-white text-void" : "border-white/15 text-white/70 hover:border-white/40 hover:text-white"
             }`}

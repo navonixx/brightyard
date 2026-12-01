@@ -7,7 +7,8 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["@electric-sql/pglite"],
   turbopack: {
     rules: {
-      "*.css": {
+      // Only the Tailwind entry needs this loader. Next handles scoped CSS modules.
+      "globals.css": {
         loaders: ["@tailwindcss/turbopack"],
         as: "*.css",
       },

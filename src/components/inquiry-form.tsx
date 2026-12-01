@@ -12,8 +12,8 @@ export function InquiryForm() {
 
   if (state?.ok) {
     return (
-      <div className="rounded-[18px] bg-canvas p-10 text-center text-graphite">
-        <p className="t-section">You&apos;re on the list 🎉</p>
+      <div role="status" className="rounded-[18px] bg-canvas p-10 text-center text-graphite">
+        <p className="t-section">Request received</p>
         <p className="t-body mt-2 text-graphite-48">{state.message}</p>
       </div>
     );
@@ -64,7 +64,7 @@ export function InquiryForm() {
       </fieldset>
       <input type="text" name="company_url" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
       <div className="sm:col-span-2">
-        {state?.message ? <p className="t-caption mb-3 text-[#d70015]">{state.message}</p> : null}
+        {state?.message ? <p role="alert" className="t-caption mb-3 text-[#d70015]">{state.message}</p> : null}
         <button className="pill-primary w-full" disabled={pending}>
           {pending ? "Sending…" : "Start my project"}
         </button>
