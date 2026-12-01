@@ -11,6 +11,17 @@
 }
 
 .home :is(section[id], [id="pay"], [id="main-content"]) { scroll-margin-top: 6rem; }
+.moreProjects { padding: 0 5% 2rem; background: #eeeae0; color: #334428; text-decoration: underline; text-underline-offset: .2em; }
+.home { --studio-violet: #41552c; --studio-light: #f2f2e9; --studio-line: #d3d5c8; --studio-ink: #192018; --studio-muted: #545a50; }
+.home .header { background: #131412f5; color: #f3f2e9; border-bottom-color: #ffffff24; }
+.home .header .wordmark span { color: #dcfb86; }
+.home .desktopNav a { color: #deded3; }
+.home .headerAction { background: #e2ff83; color: #182013; }
+.home .menuButton { color: white; border-color: #fff5; }
+.home .mobileNav { color: #171917; }
+.home .processSection { background: #233222; }
+.home .processGrid h2 em,.home .processSection .kicker { color: #dffa8a; }
+.home .startSection { background: #eaf0dc; }
 .home :is(a, button, summary):focus-visible {
   outline: 2px solid var(--studio-violet);
   outline-offset: 4px;

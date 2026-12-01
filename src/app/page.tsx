@@ -1,25 +1,21 @@
-import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
-import { Camera, Clapperboard, Globe, MonitorSmartphone, Plus } from "lucide-react";
+import { Camera, Clapperboard, MonitorSmartphone, Plus } from "lucide-react";
 import { SiteHeader } from "@/components/home/site-header";
-import { WebsiteShowcase } from "@/components/home/website-showcase";
+import { RibbonStage, ProjectGallery } from "@/components/home/ribbon-studio";
 import { MotionSystem } from "@/components/home/motion-system";
 import { PhotoStudio } from "@/components/home/photo-studio";
 import { InquiryForm } from "@/components/inquiry-form";
 import { LogoMark } from "@/components/logo";
-import { BrowserRender } from "@/components/site-render";
 import { BRAND } from "@/lib/brand";
-import { DEMOS, getDemo, type Demo } from "@/lib/demos";
+import { DEMOS, getDemo } from "@/lib/demos";
 import { CAMPAIGNS, SHOWREEL } from "@/lib/portfolio";
 import styles from "./home.module.css";
 
-const featured = [
-  getDemo("greenline-lawn")!,
-  getDemo("oak-and-ember")!,
-  getDemo("noir-hair-studio")!,
-] as const;
-const moreDemos = DEMOS.filter((demo) => !featured.some(({ slug }) => slug === demo.slug));
+const projects = ["oak-and-ember", "noir-hair-studio", "greenline-lawn", "maison-bakery", "forge-fitness"].map((slug) => {
+  const demo = getDemo(slug)!;
+  return { slug, name: demo.businessName, industry: demo.industry, headline: demo.sample!.headline, images: demo.images.slice(0, 3).map(({ url }) => url) };
+});
+const otherProjects = DEMOS.filter((demo) => !projects.some(({ slug }) => slug === demo.slug));
 
 const services = [
   { icon: MonitorSmartphone, name: "Website design", description: "Mobile-first websites that make it easy to call, book, or ask for a quote.", href: "#websites", link: "Explore websites" },
@@ -42,61 +38,6 @@ const faq = [
   { question: "Do I need a monthly plan?", answer: "You can work with us one project at a time. If you want ongoing edits, marketing or content, we’ll agree on the scope together." },
 ];
 
-function ProjectCard({ demo, index }: { demo: Demo; index: number }) {
-  const photo = demo.images[0];
-
-  return (
-    <Link
-      href={`/demo/${demo.slug}`}
-      className={styles.projectCard}
-      aria-label={`Open ${demo.businessName} demo`}
-      data-reveal="card"
-      data-tilt
-      style={{ "--card-delay": `${index * 110}ms` } as CSSProperties}
-    >
-      <div className={styles.projectImage}>
-        <Image
-          src={photo.url}
-          alt={photo.alt}
-          fill
-          sizes="(max-width: 40rem) 94vw, (max-width: 64rem) 46vw, 410px"
-          className={styles.cover}
-        />
-        <span className={styles.projectTag}>{demo.industry}</span>
-      </div>
-      <div className={styles.projectInfo}>
-        <div>
-          <h3>{demo.businessName}</h3>
-          <p>{demo.blurb}</p>
-        </div>
-        <span className={styles.projectLink} aria-hidden="true">View demo</span>
-      </div>
-    </Link>
-  );
-}
-
-function showcaseProject(demo: Demo) {
-  return {
-    slug: demo.slug,
-    name: demo.businessName,
-    industry: demo.industry,
-    preview: (
-      <div className={styles.previewScene}>
-        <div className={styles.previewBrowser}>
-          <BrowserRender data={demo} url={`/demo/${demo.slug}`} initialZoom={0.37} shadow={false} />
-        </div>
-        <div className={styles.previewPhone} aria-hidden="true">
-          <Image src={demo.images[0].url} alt="" fill sizes="150px" className={styles.cover} />
-          <div>
-            <span>{demo.businessName}</span>
-            <strong>{demo.sample?.headline}</strong>
-          </div>
-        </div>
-      </div>
-    ),
-  };
-}
-
 export default function Home() {
   return (
     <div className={styles.home}>
@@ -104,62 +45,11 @@ export default function Home() {
       <a href="#main-content" className={styles.skip}>Skip to content</a>
       <SiteHeader />
       <main id="main-content" tabIndex={-1}>
-        <section className={styles.hero} aria-labelledby="home-title">
-          <div className={styles.heroOrbOne} aria-hidden="true" />
-          <div className={styles.heroOrbTwo} aria-hidden="true" />
-          <div className={`${styles.wrap} ${styles.heroGrid}`}>
-            <div className={styles.heroCopy} data-reveal="hero-copy">
-              <p className={styles.kicker}>Websites, photography &amp; motion</p>
-              <h1 id="home-title">
-                <span className={styles.heroLine}><span>Look as good</span></span>
-                <span className={styles.heroLine}><span>online as <em>you are.</em></span></span>
-              </h1>
-              <p className={styles.heroIntro}>
-                Websites, photos and films for independent businesses. See your first project for free, then pay what you feel it’s worth.
-              </p>
-              <div className={styles.heroActions}>
-                <a href="#start" className={`${styles.button} ${styles.primary}`}>Get my free preview</a>
-                <a href="#websites" className={`${styles.button} ${styles.secondary}`}>Explore our work</a>
-              </div>
-            </div>
-            <WebsiteShowcase projects={[
-              showcaseProject(featured[0]),
-              showcaseProject(featured[1]),
-              showcaseProject(featured[2]),
-            ]} />
-          </div>
-        </section>
-
-        <div className={styles.motionStrip} aria-label="Creative services">
-          <div>
-            {[0, 1].map((copy) => (
-              <span key={copy} aria-hidden={copy === 1 ? "true" : undefined}>
-                Websites <i /> Films <i /> Photography <i /> Brand worlds <i /> Social motion <i />
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <section id="websites" className={`${styles.wrap} ${styles.section}`}>
-          <div className={styles.sectionHeading} data-reveal="heading">
-            <div>
-              <p className={styles.kicker}>Selected website work</p>
-              <h2>See what we build.</h2>
-            </div>
-            <p>Explore working concept sites for local businesses and see how each one looks on your phone.</p>
-          </div>
-          <div className={styles.projectGrid}>
-            {featured.map((demo, index) => <ProjectCard key={demo.slug} demo={demo} index={index} />)}
-          </div>
-          <div className={styles.moreWork}>
-            <span>More live demos</span>
-            {moreDemos.map((demo) => (
-              <Link key={demo.slug} href={`/demo/${demo.slug}`}>
-                <Globe size={15} aria-hidden="true" /> {demo.businessName}
-              </Link>
-            ))}
-          </div>
-        </section>
+        <RibbonStage cafe={projects[0]} />
+        <ProjectGallery projects={projects} />
+        {otherProjects.length > 0 && <nav aria-label="More website demos" className={styles.moreProjects}>
+          {otherProjects.map((project) => <Link key={project.slug} href={`/demo/${project.slug}`}>Also explore {project.businessName}</Link>)}
+        </nav>}
 
         <div className={styles.dark}>
           <section id="video" className={`${styles.wrap} ${styles.reelSection}`}>
