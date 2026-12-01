@@ -1,8 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { Camera, Clapperboard, Globe, MonitorSmartphone, Plus } from "lucide-react";
 import { SiteHeader } from "@/components/home/site-header";
 import { WebsiteShowcase } from "@/components/home/website-showcase";
+import { MotionSystem } from "@/components/home/motion-system";
 import { PhotoStudio } from "@/components/home/photo-studio";
 import { InquiryForm } from "@/components/inquiry-form";
 import { LogoMark } from "@/components/logo";
@@ -40,11 +42,18 @@ const faq = [
   { question: "Do I need a monthly plan?", answer: "You can work with us one project at a time. If you want ongoing edits, marketing or content, we’ll agree on the scope together." },
 ];
 
-function ProjectCard({ demo }: { demo: Demo }) {
+function ProjectCard({ demo, index }: { demo: Demo; index: number }) {
   const photo = demo.images[0];
 
   return (
-    <Link href={`/demo/${demo.slug}`} className={styles.projectCard} aria-label={`Open ${demo.businessName} demo`}>
+    <Link
+      href={`/demo/${demo.slug}`}
+      className={styles.projectCard}
+      aria-label={`Open ${demo.businessName} demo`}
+      data-reveal="card"
+      data-tilt
+      style={{ "--card-delay": `${index * 110}ms` } as CSSProperties}
+    >
       <div className={styles.projectImage}>
         <Image
           src={photo.url}
@@ -91,15 +100,19 @@ function showcaseProject(demo: Demo) {
 export default function Home() {
   return (
     <div className={styles.home}>
+      <MotionSystem />
       <a href="#main-content" className={styles.skip}>Skip to content</a>
       <SiteHeader />
       <main id="main-content" tabIndex={-1}>
         <section className={styles.hero} aria-labelledby="home-title">
+          <div className={styles.heroOrbOne} aria-hidden="true" />
+          <div className={styles.heroOrbTwo} aria-hidden="true" />
           <div className={`${styles.wrap} ${styles.heroGrid}`}>
-            <div className={styles.heroCopy}>
+            <div className={styles.heroCopy} data-reveal="hero-copy">
               <p className={styles.kicker}>Websites, photography &amp; motion</p>
               <h1 id="home-title">
-                Look as good<br className={styles.heroBreak} /> online as <em>you are.</em>
+                <span className={styles.heroLine}><span>Look as good</span></span>
+                <span className={styles.heroLine}><span>online as <em>you are.</em></span></span>
               </h1>
               <p className={styles.heroIntro}>
                 Websites, photos and films for independent businesses. See your first project for free, then pay what you feel it’s worth.
@@ -117,8 +130,18 @@ export default function Home() {
           </div>
         </section>
 
+        <div className={styles.motionStrip} aria-label="Creative services">
+          <div>
+            {[0, 1].map((copy) => (
+              <span key={copy} aria-hidden={copy === 1 ? "true" : undefined}>
+                Websites <i /> Films <i /> Photography <i /> Brand worlds <i /> Social motion <i />
+              </span>
+            ))}
+          </div>
+        </div>
+
         <section id="websites" className={`${styles.wrap} ${styles.section}`}>
-          <div className={styles.sectionHeading}>
+          <div className={styles.sectionHeading} data-reveal="heading">
             <div>
               <p className={styles.kicker}>Selected website work</p>
               <h2>See what we build.</h2>
@@ -126,7 +149,7 @@ export default function Home() {
             <p>Explore working concept sites for local businesses and see how each one looks on your phone.</p>
           </div>
           <div className={styles.projectGrid}>
-            {featured.map((demo) => <ProjectCard key={demo.slug} demo={demo} />)}
+            {featured.map((demo, index) => <ProjectCard key={demo.slug} demo={demo} index={index} />)}
           </div>
           <div className={styles.moreWork}>
             <span>More live demos</span>
@@ -140,13 +163,13 @@ export default function Home() {
 
         <div className={styles.dark}>
           <section id="video" className={`${styles.wrap} ${styles.reelSection}`}>
-            <div className={styles.reelHeading}>
+            <div className={styles.reelHeading} data-reveal="heading">
               <p className={styles.kicker}>Video &amp; motion</p>
               <h2>See the<br /> work move.</h2>
               <p>Campaign films for your website, plus vertical cuts for Instagram, TikTok and YouTube Shorts.</p>
               <a href="#photography" className={`${styles.button} ${styles.darkButton}`}>Explore campaign photography</a>
             </div>
-            <figure className={styles.reelPlayer}>
+            <figure className={styles.reelPlayer} data-reveal="media" data-tilt>
               <video src={SHOWREEL.src} poster={SHOWREEL.poster} aria-label="Alderwell Creative showreel" controls playsInline preload="none" />
               <figcaption>Studio showreel · Concept campaigns</figcaption>
             </figure>
@@ -164,7 +187,7 @@ export default function Home() {
           </section>
 
           <section id="photography" className={styles.photoSection}>
-            <div className={`${styles.wrap} ${styles.sectionHeading}`}>
+            <div className={`${styles.wrap} ${styles.sectionHeading}`} data-reveal="heading">
               <div>
                 <p className={styles.kicker}>Product photography</p>
                 <h2>Campaigns up close.</h2>
@@ -176,7 +199,7 @@ export default function Home() {
         </div>
 
         <section id="services" className={`${styles.wrap} ${styles.section}`}>
-          <div className={styles.sectionHeading}>
+          <div className={styles.sectionHeading} data-reveal="heading">
             <div>
               <p className={styles.kicker}>Services</p>
               <h2>What can we<br /> make for you?</h2>
@@ -185,7 +208,7 @@ export default function Home() {
           </div>
           <div className={styles.serviceGrid}>
             {services.map(({ icon: Icon, name, description, href, link }) => (
-              <article key={name} className={styles.service}>
+              <article key={name} className={styles.service} data-reveal="card">
                 <Icon size={32} strokeWidth={1.6} aria-hidden="true" />
                 <h3>{name}</h3>
                 <p>{description}</p>
@@ -201,12 +224,12 @@ export default function Home() {
 
         <section id="process" className={styles.processSection}>
           <div className={`${styles.wrap} ${styles.processGrid}`}>
-            <div id="pay">
+            <div id="pay" data-reveal="heading">
               <p className={styles.kicker}>How it works</p>
               <h2>See it first.<br /><em>Pay what feels fair.</em></h2>
               <a href="#start" className={`${styles.button} ${styles.darkButton}`}>Start a project</a>
             </div>
-            <ol className={styles.processList}>
+            <ol className={styles.processList} data-reveal="list">
               {process.map(({ title, description }) => (
                 <li key={title}>
                   <h3>{title}</h3>
@@ -218,11 +241,11 @@ export default function Home() {
         </section>
 
         <section id="faq" className={`${styles.wrap} ${styles.section} ${styles.faq}`}>
-          <div>
+          <div data-reveal="heading">
             <p className={styles.kicker}>FAQ</p>
             <h2>Good questions.</h2>
           </div>
-          <div className={styles.questions}>
+          <div className={styles.questions} data-reveal="list">
             {faq.map(({ question, answer }) => (
               <details key={question}>
                 <summary>{question} <Plus size={20} aria-hidden="true" /></summary>
@@ -234,13 +257,13 @@ export default function Home() {
 
         <section id="start" className={styles.startSection}>
           <div className={`${styles.wrap} ${styles.startGrid}`}>
-            <div>
+            <div data-reveal="heading">
               <p className={styles.kicker}>Start a project</p>
               <h2>Let’s make<br /> something <em>yours.</em></h2>
               <p>Tell us about your business and what you’d like to make. We’ll be in touch within a day.</p>
               <a href={`mailto:${BRAND.contactEmail}`}>{BRAND.contactEmail}</a>
             </div>
-            <InquiryForm />
+            <div data-reveal="form"><InquiryForm /></div>
           </div>
         </section>
       </main>
