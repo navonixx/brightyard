@@ -7,7 +7,7 @@ const field =
   "w-full rounded-xl border border-hairline bg-canvas px-4 py-3 text-[17px] tracking-[-0.374px] text-graphite outline-none placeholder:text-graphite-48/70 focus:border-action-focus focus:ring-4 focus:ring-action-focus/15";
 const labelCls = "mb-1.5 block text-[14px] tracking-[-0.224px] text-graphite-80";
 
-export function InquiryForm() {
+export function InquiryForm({ service = "A new website" }: { service?: string }) {
   const [state, action, pending] = useActionState<InquiryState, FormData>(submitInquiry, null);
 
   if (state?.ok) {
@@ -45,18 +45,18 @@ export function InquiryForm() {
         <label className={labelCls} htmlFor="website">Current website (if any)</label>
         <input id="website" name="website" className={field} placeholder="facebook.com/yourpage" />
       </div>
-      <fieldset className="sm:col-span-2">
+      <fieldset key={service} className="sm:col-span-2">
         <legend className={labelCls}>What do you need? (pick any)</legend>
         <div className="flex flex-wrap gap-2">
           {[
             "A new website", "A website redesign", "Product photography", "Video / motion ads", "Run my ads",
             "Ad content & copy", "Digital marketing / SEO", "Social media posts", "Mobile app", "Branding & logo",
             "Email marketing", "Something else",
-          ].map((service) => (
-            <label key={service} className="cursor-pointer">
-              <input type="checkbox" name="need" value={service} defaultChecked={service === "A new website"} className="peer sr-only" />
+          ].map((option) => (
+            <label key={option} className="cursor-pointer">
+              <input type="checkbox" name="need" value={option} defaultChecked={option === service} className="peer sr-only" />
               <span className="inline-flex rounded-full border border-hairline px-4 py-2 text-[15px] transition peer-checked:border-action-focus peer-checked:bg-action peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-action-focus">
-                {service}
+                {option}
               </span>
             </label>
           ))}
