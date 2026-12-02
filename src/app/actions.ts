@@ -25,6 +25,7 @@ export async function submitInquiry(_: InquiryState, form: FormData): Promise<In
     .filter(Boolean)
     .slice(0, 12);
   const about = get("about");
+  const details = String(form.get("projectDetails") ?? "").trim().slice(0, 2000);
   const fields = {
     businessName,
     email,
@@ -32,7 +33,7 @@ export async function submitInquiry(_: InquiryState, form: FormData): Promise<In
     city: get("city"),
     website: get("website"),
     trade: (TRADES.includes(tradeValue as Trade) ? tradeValue : "other") as Trade,
-    notes: [about && `Business: ${about}`, needs.length && `Wants: ${needs.join(", ")}`].filter(Boolean).join(" · ") || null,
+    notes: [about && `Business: ${about}`, needs.length && `Wants: ${needs.join(", ")}`, details && `Project: ${details}`].filter(Boolean).join(" · ") || null,
   };
   const id = await createLead({ ...fields, source: "inbound", score: scoreLead(fields) + 50 });
   if (id) await logEvent(id, "inbound");

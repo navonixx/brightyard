@@ -45,6 +45,10 @@ export function InquiryForm({ service = "A new website" }: { service?: string })
         <label className={labelCls} htmlFor="website">Current website (if any)</label>
         <input id="website" name="website" className={field} placeholder="facebook.com/yourpage" />
       </div>
+      <div className="sm:col-span-2">
+        <label htmlFor="projectDetails" className={labelCls}>Project details</label>
+        <textarea id="projectDetails" name="projectDetails" maxLength={2000} rows={3} className={field} placeholder="What would you like us to make?"/>
+      </div>
       <fieldset key={service} className="sm:col-span-2">
         <legend className={labelCls}>What do you need? (pick any)</legend>
         <div className="flex flex-wrap gap-2">
