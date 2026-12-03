@@ -14,11 +14,23 @@ const cues = [
   "Website assembly",
   "Orbit passage",
   "Brand identity",
-  "Demo reveal",
+  "Live demos",
 ];
-const stills = ["assembly", "passage", "identity", "gallery"];
 const clips = ["01-code-to-orbit", "02-brand-kit-to-demos"];
 const clamp = (v: number, max = 1) => Math.max(0, Math.min(max, v));
+function dissolve(value: number, from: number, to: number) {
+  const t = clamp((value - from) / (to - from));
+  return t * t * (3 - 2 * t);
+}
+// Give each composition a reading beat. Native scrolling stays reversible.
+function scrollTime(progress: number) {
+  return (
+    HOLD +
+    (5.8 - HOLD) * dissolve(progress, 0.1, 0.37) +
+    (LAST - 5.8) * dissolve(progress, 0.46, 0.67) +
+    (END - LAST) * dissolve(progress, 0.74, 1)
+  );
+}
 
 export function Studio({ featured }: { featured: DemoCard[] }) {
   const root = useRef<HTMLElement>(null);
@@ -46,7 +58,8 @@ export function Studio({ featured }: { featured: DemoCard[] }) {
     const copy = el.querySelector<HTMLElement>(".ac-intro-copy")!;
     const caption = el.querySelector<HTMLElement>(".ac-cue")!;
     const meter = el.querySelector<HTMLElement>(".ac-meter")!;
-    const poster = el.querySelector<HTMLImageElement>(".ac-poster")!;
+    const passage = el.querySelector<HTMLElement>(".ac-passage")!;
+    const identity = el.querySelector<HTMLElement>(".ac-identity")!;
     let raf = 0,
       intro = !introDone.current,
       playing = false,
@@ -79,10 +92,11 @@ export function Studio({ featured }: { featured: DemoCard[] }) {
     function paint() {
       raf = 0;
       if (!active) return;
-      if (intro && (progress > 0.002 || one.currentTime >= HOLD || one.error))
+      if (intro && (progress > 0.025 || one.currentTime >= HOLD || one.error))
         finishIntro();
       if (intro && !playing && one.readyState >= 2) {
         playing = true;
+        one.playbackRate = 0.55;
         one.play().catch(() => {
           if (active) {
             finishIntro();
@@ -90,22 +104,14 @@ export function Studio({ featured }: { featured: DemoCard[] }) {
           }
         });
       }
-      const time = intro ? one.currentTime : HOLD + progress * (END - HOLD);
+      const time = intro ? one.currentTime : scrollTime(progress);
       if (!intro) {
         seek(one, Math.min(time, LAST));
         seek(two, clamp(time - JOIN, 4));
       }
-      const visibility = 1 - clamp(progress / 0.12);
+      const visibility = 1 - dissolve(progress, 0.1, 0.27);
       copy.style.setProperty("--intro-alpha", String(visibility));
       copy.inert = visibility === 0;
-      // Follow the editor, then the mark. Portrait crops trim more of the wide master.
-      const aim =
-        18 + 69 * clamp((time - 0.5) / 2.8) - 37 * clamp((time - HOLD) / 1.8);
-      screen.style.setProperty("--focal-x", aim + "%");
-      screen.style.setProperty(
-        "--assembly-matte",
-        String(visibility * clamp((time - 2) / 1.3)),
-      );
       const mix = clamp((time - JOIN) / OVERLAP);
       // Matching the ring at the edit needs a 2.2% push on the outgoing shot.
       one.style.transform =
@@ -114,15 +120,35 @@ export function Studio({ featured }: { featured: DemoCard[] }) {
       decodedTwo ||= two.readyState >= 2;
       const firstReady = decodedOne && !one.error;
       const secondReady = decodedTwo && !two.error;
-      // Keep the outgoing frame opaque beneath the incoming exposure during the dissolve.
-      one.style.opacity = firstReady && (mix < 1 || secondReady) ? "1" : "0";
+      // Let the camera travel on film and rest on the original, sharper artwork.
+      const filmOpacity = firstReady
+        ? intro
+          ? dissolve(time, 0, 0.4) * (1 - dissolve(time, 2.55, HOLD))
+          : dissolve(time, HOLD, 4.3)
+        : 0;
+      one.style.opacity = String(filmOpacity);
       two.style.opacity = secondReady ? String(mix) : "0";
+      const orbit =
+        dissolve(time, 4.75, 5.6) * (1 - dissolve(time, 6.14, 6.88));
+      passage.style.opacity = String(orbit);
+      const kit = dissolve(time, 6.68, 7.54);
+      // The live gallery takes over before the mock lettering appears in shot two.
+      const kitMotion = secondReady
+        ? 0.8 *
+          dissolve(time, JOIN + 0.25, JOIN + 0.65) *
+          (1 - dissolve(time, JOIN + 1.22, JOIN + 1.85))
+        : 0;
+      identity.style.opacity = String(kit * (1 - kitMotion));
+      screen.style.setProperty(
+        "--base-opacity",
+        String(1 - Math.max(filmOpacity, orbit, kit)),
+      );
       const index =
-        time < 4.65 ? 0 : time < 6.7 ? 1 : time < JOIN + 2.45 ? 2 : 3;
+        progress >= 0.84 ? 3 : time >= 6.7 ? 2 : time >= 4.65 ? 1 : 0;
       if (cue !== index) {
         cue = index;
         caption.textContent = cues[index];
-        poster.src = "/studio/" + stills[index] + ".webp";
+
         screen.dataset.cue = String(index);
       }
       meter.style.setProperty("--played", String(clamp(time / END)));
@@ -166,11 +192,12 @@ export function Studio({ featured }: { featured: DemoCard[] }) {
       }
       copy.inert = false;
       copy.style.removeProperty("--intro-alpha");
-      screen.style.removeProperty("--focal-x");
-      screen.style.removeProperty("--assembly-matte");
+      passage.style.opacity = "0";
+      identity.style.opacity = "0";
+      screen.style.removeProperty("--base-opacity");
       delete screen.dataset.cue;
       caption.textContent = cues[0];
-      poster.src = "/studio/assembly.webp";
+
       meter.style.removeProperty("--played");
     };
   }, [motion]);
@@ -196,11 +223,11 @@ export function Studio({ featured }: { featured: DemoCard[] }) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 className="ac-poster"
-                src="/studio/assembly.webp"
+                src="/studio/opening-art.webp"
                 fetchPriority="high"
-                width="640"
-                height="360"
-                alt="Alderwell’s website assembles, then passes through Orbit-A into the brand and demo gallery."
+                width="1672"
+                height="941"
+                alt="Alderwell’s Orbit-A in midnight navy, violet and cyan."
               />
               {clips.map((clip) => (
                 <video
@@ -211,6 +238,22 @@ export function Studio({ featured }: { featured: DemoCard[] }) {
                   aria-hidden="true"
                 />
               ))}
+              <Image
+                unoptimized
+                src="/studio/passage.webp"
+                className="ac-passage"
+                alt=""
+                width={1672}
+                height={941}
+              />
+              <Image
+                unoptimized
+                src="/studio/identity.webp"
+                className="ac-identity"
+                alt=""
+                width={1672}
+                height={941}
+              />
             </div>
           </div>
           <div className="ac-shell ac-stage-inner">
@@ -233,7 +276,7 @@ export function Studio({ featured }: { featured: DemoCard[] }) {
             </div>
             <div className="ac-stage-foot">
               <a href="#studio-previews">
-                <ArrowDown size={14} /> Explore the studio
+                <ArrowDown size={14} /> Skip to demos
               </a>
               <span className="ac-cue">{cues[0]}</span>
               <button type="button" onClick={toggle} aria-pressed={!motion}>
@@ -245,18 +288,32 @@ export function Studio({ featured }: { featured: DemoCard[] }) {
           <span className="ac-meter" aria-hidden="true" />
         </div>
       </section>
-      <div className="ac-reveal" id="studio-previews">
+      <section
+        className="ac-reveal"
+        id="studio-previews"
+        aria-labelledby="featured-title"
+      >
         <div className="ac-shell">
-          <p className="ac-kicker">Inside the gallery</p>
+          <div className="ac-reveal-title">
+            <div>
+              <p className="ac-kicker">Selected work</p>
+              <h2 id="featured-title">
+                Explore live demos<span>.</span>
+              </h2>
+            </div>
+            <a href="#work">
+              View the gallery <ArrowDown size={15} />
+            </a>
+          </div>
           <div className="ac-featured">
             {featured.map((d) => (
               <a key={d.slug} href={"/demo/" + d.slug}>
                 <Image
                   src={d.cover}
-                  width={84}
-                  height={60}
+                  width={800}
+                  height={480}
                   alt=""
-                  sizes="84px"
+                  sizes="(max-width: 740px) 30vw, 29vw"
                   unoptimized
                 />
                 <span>
@@ -268,7 +325,7 @@ export function Studio({ featured }: { featured: DemoCard[] }) {
             ))}
           </div>
         </div>
-      </div>
+      </section>
     </>
   );
 }
