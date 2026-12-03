@@ -43,6 +43,7 @@ export function Studio({ featured }: { featured: DemoCard[] }) {
     if (!el || !motion) return;
     const [one, two] = el.querySelectorAll<HTMLVideoElement>("video");
     const screen = el.querySelector<HTMLElement>(".ac-screen")!;
+    const copy = el.querySelector<HTMLElement>(".ac-intro-copy")!;
     const caption = el.querySelector<HTMLElement>(".ac-cue")!;
     const meter = el.querySelector<HTMLElement>(".ac-meter")!;
     const poster = el.querySelector<HTMLImageElement>(".ac-poster")!;
@@ -94,6 +95,17 @@ export function Studio({ featured }: { featured: DemoCard[] }) {
         seek(one, Math.min(time, LAST));
         seek(two, clamp(time - JOIN, 4));
       }
+      const visibility = 1 - clamp(progress / 0.12);
+      copy.style.setProperty("--intro-alpha", String(visibility));
+      copy.inert = visibility === 0;
+      // Follow the editor, then the mark. Portrait crops trim more of the wide master.
+      const aim =
+        18 + 69 * clamp((time - 0.5) / 2.8) - 37 * clamp((time - HOLD) / 1.8);
+      screen.style.setProperty("--focal-x", aim + "%");
+      screen.style.setProperty(
+        "--assembly-matte",
+        String(visibility * clamp((time - 2) / 1.3)),
+      );
       const mix = clamp((time - JOIN) / OVERLAP);
       // Matching the ring at the edit needs a 2.2% push on the outgoing shot.
       one.style.transform =
@@ -152,6 +164,11 @@ export function Studio({ featured }: { featured: DemoCard[] }) {
         v.removeAttribute("src");
         v.load();
       }
+      copy.inert = false;
+      copy.style.removeProperty("--intro-alpha");
+      screen.style.removeProperty("--focal-x");
+      screen.style.removeProperty("--assembly-matte");
+      delete screen.dataset.cue;
       caption.textContent = cues[0];
       poster.src = "/studio/assembly.webp";
       meter.style.removeProperty("--played");
@@ -174,79 +191,58 @@ export function Studio({ featured }: { featured: DemoCard[] }) {
         aria-labelledby="studio-title"
       >
         <div className="ac-stage">
+          <div className="ac-screen">
+            <div className="ac-film">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                className="ac-poster"
+                src="/studio/assembly.webp"
+                fetchPriority="high"
+                width="640"
+                height="360"
+                alt="Alderwell’s website assembles, then passes through Orbit-A into the brand and demo gallery."
+              />
+              {clips.map((clip) => (
+                <video
+                  key={clip}
+                  muted
+                  playsInline
+                  preload="none"
+                  aria-hidden="true"
+                />
+              ))}
+            </div>
+          </div>
           <div className="ac-shell ac-stage-inner">
-            <div className="ac-composition">
-              <div className="ac-intro-copy">
-                <p className="ac-kicker">
-                  <i /> Independent creative studio
-                </p>
-                <h1 id="studio-title">
-                  Websites, branding <span>&amp; creative</span> for small
-                  businesses
-                </h1>
-                <p className="ac-deck">
-                  From the first line of code to the campaign that puts your
-                  business in front of customers.
-                </p>
-                <div className="ac-actions">
-                  <a className="ac-primary" href="#work">
-                    Explore Live Demos <ArrowUpRight size={17} />
-                  </a>
-                  <a className="ac-secondary" href="#start">
-                    Start a Project
-                  </a>
-                </div>
+            <div className="ac-intro-copy">
+              <p className="ac-kicker">
+                <i /> Independent creative studio
+              </p>
+              <h1 id="studio-title">
+                Websites, branding <span>&amp; creative</span> for small
+                businesses
+              </h1>
+              <div className="ac-actions">
+                <a className="ac-primary" href="#work">
+                  Explore Live Demos <ArrowUpRight size={17} />
+                </a>
+                <a className="ac-secondary" href="#start">
+                  Start a Project
+                </a>
               </div>
-              <figure className="ac-viewer">
-                <div className="ac-viewer-bar">
-                  <span className="ac-dots" aria-hidden="true">
-                    <i />
-                    <i />
-                    <i />
-                  </span>
-                  <span>alderwell.studio / preview</span>
-                  <span aria-hidden="true">↗</span>
-                </div>
-                <div className="ac-screen">
-                  {/* The controller swaps the poster for each scroll chapter, even on media failure. */}
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    className="ac-poster"
-                    src="/studio/assembly.webp"
-                    fetchPriority="high"
-                    width="640"
-                    height="360"
-                    alt="Studio sequence showing the Alderwell website, orbital identity and demo gallery"
-                  />
-                  {clips.map((clip) => (
-                    <video
-                      key={clip}
-                      muted
-                      playsInline
-                      preload="none"
-                      aria-hidden="true"
-                    />
-                  ))}
-                </div>
-                <figcaption>
-                  <span>
-                    <i /> Studio experience
-                  </span>
-                  <span className="ac-cue">{cues[0]}</span>
-                </figcaption>
-                <span className="ac-meter" aria-hidden="true" />
-              </figure>
             </div>
             <div className="ac-stage-foot">
               <a href="#studio-previews">
                 <ArrowDown size={14} /> Explore the studio
               </a>
+              <span className="ac-cue">{cues[0]}</span>
               <button type="button" onClick={toggle} aria-pressed={!motion}>
                 {motion ? <Pause size={13} /> : <Play size={13} />}{" "}
                 {motion ? "Use static view" : "Enable motion"}
               </button>
             </div>
           </div>
+          <span className="ac-meter" aria-hidden="true" />
         </div>
       </section>
       <div className="ac-reveal" id="studio-previews">
