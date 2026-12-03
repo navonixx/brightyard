@@ -1,0 +1,152 @@
+.nv-store {
+  min-height: 100vh;
+  background: #eeeae1;
+  color: #292b25;
+  font-family: var(--font-inter), Arial, sans-serif;
+}
+.nv-store aside,
+.nv-store header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 5%;
+}
+.nv-store aside {
+  background: #282a25;
+  color: white;
+  font-size: 12px;
+}
+.nv-store header {
+  padding-block: 22px;
+  border-bottom: 1px solid #c7c4b8;
+}
+.nv-store header strong {
+  font-size: 32px;
+  line-height: 1;
+  letter-spacing: -0.065em;
+}
+.nv-store header strong span {
+  font-size: 12px;
+  vertical-align: top;
+}
+.nv-store header a {
+  font-size: 14px;
+}
+.nv-layout {
+  display: grid;
+  grid-template-columns: 1.3fr 0.8fr;
+  gap: 6%;
+  max-width: 1440px;
+  margin: auto;
+  padding: 42px 5%;
+}
+.nv-photo {
+  width: 100%;
+  aspect-ratio: 1.25;
+  object-fit: cover;
+}
+.nv-gallery {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.nv-gallery button {
+  width: 17%;
+  border: 2px solid transparent;
+  padding: 2px;
+}
+.nv-gallery button[aria-pressed="true"] {
+  border-color: #ae3618;
+}
+.nv-gallery img {
+  width: 100%;
+  height: 54px;
+  object-fit: cover;
+}
+.nv-store small,
+.nv-store legend {
+  text-transform: uppercase;
+  font:
+    12px ui-monospace,
+    monospace;
+  letter-spacing: 0.08em;
+}
+.nv-store h1 {
+  font:
+    clamp(40px, 5.5vw, 86px)/0.97 var(--font-serif-display),
+    Georgia,
+    serif;
+  letter-spacing: -0.05em;
+  margin: 16px 0;
+}
+.nv-store p {
+  line-height: 1.55;
+  font-size: 15px;
+}
+.nv-store fieldset {
+  margin: 24px 0;
+}
+.nv-store label {
+  display: inline-flex;
+  gap: 7px;
+  padding: 8px 14px 8px 0;
+  align-items: center;
+}
+.nv-store input {
+  accent-color: #a33a23;
+}
+.nv-store button {
+  cursor: pointer;
+}
+.nv-buy {
+  color: white;
+  background: #943419;
+  width: 100%;
+  padding: 13px;
+  font-weight: 600;
+}
+.nv-store .nv-hint {
+  font-size: 12px;
+  margin: 9px 0;
+  color: #575a50;
+}
+.nv-store details,
+.nv-bag {
+  border-top: 1px solid #b5b5a8;
+  padding-block: 16px;
+  margin-top: 20px;
+}
+.nv-store summary {
+  cursor: pointer;
+}
+.nv-store h2 {
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+.nv-bag > div {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.nv-bag span {
+  margin-right: auto;
+}
+.nv-bag button {
+  border: 1px solid #aaa99d;
+  width: 28px;
+}
+.nv-store :focus-visible {
+  outline: 2px solid #84341b;
+  outline-offset: 3px;
+}
+@media (max-width: 700px) {
+  .nv-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-top: 24px;
+  }
+  .nv-store aside {
+    font-size: 10px;
+  }
+}

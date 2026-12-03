@@ -3,77 +3,126 @@
 import { useActionState } from "react";
 import { submitInquiry, type InquiryState } from "@/app/actions";
 
-const field =
-  "w-full rounded-xl border border-hairline bg-canvas px-4 py-3 text-[17px] tracking-[-0.374px] text-graphite outline-none placeholder:text-graphite-48/70 focus:border-action-focus focus:ring-4 focus:ring-action-focus/15";
-const labelCls = "mb-1.5 block text-[14px] tracking-[-0.224px] text-graphite-80";
+const interests = [
+  "A new website",
+  "Branding & logo",
+  "Product photography",
+  "Campaign graphics",
+  "Video / motion ads",
+  "Monthly creative",
+  "Something else",
+];
 
-export function InquiryForm({ service = "A new website" }: { service?: string }) {
-  const [state, action, pending] = useActionState<InquiryState, FormData>(submitInquiry, null);
-
-  if (state?.ok) {
+export function InquiryForm({
+  service = "A new website",
+}: {
+  service?: string;
+}) {
+  const [state, action, pending] = useActionState<InquiryState, FormData>(
+    submitInquiry,
+    null,
+  );
+  const values = state?.values ?? {};
+  if (state?.ok)
     return (
-      <div role="status" className="rounded-[18px] bg-canvas p-10 text-center text-graphite">
-        <p className="t-section">Request received</p>
-        <p className="t-body mt-2 text-graphite-48">{state.message}</p>
+      <div className="ac-receipt" role="status">
+        <h3>Request received</h3>
+        <p>{state.message}</p>
       </div>
     );
-  }
-
   return (
-    <form action={action} className="grid gap-5 rounded-[18px] bg-canvas p-6 text-left text-graphite sm:grid-cols-2 sm:p-10">
-      <div>
-        <label className={labelCls} htmlFor="name">Your name</label>
-        <input id="name" name="name" className={field} autoComplete="name" />
-      </div>
-      <div>
-        <label className={labelCls} htmlFor="businessName">Business name *</label>
-        <input id="businessName" name="businessName" required className={field} />
-      </div>
-      <div>
-        <label className={labelCls} htmlFor="email">Email *</label>
-        <input id="email" name="email" type="email" required className={field} autoComplete="email" />
-      </div>
-      <div>
-        <label className={labelCls} htmlFor="city">City</label>
-        <input id="city" name="city" className={field} placeholder="Boise, ID" />
-      </div>
-      <div>
-        <label className={labelCls} htmlFor="about">What do you sell or do?</label>
-        <input id="about" name="about" className={field} placeholder="Skincare, landscaping, a café…" />
-      </div>
-      <div>
-        <label className={labelCls} htmlFor="website">Current website (if any)</label>
-        <input id="website" name="website" className={field} placeholder="facebook.com/yourpage" />
-      </div>
-      <div className="sm:col-span-2">
-        <label htmlFor="projectDetails" className={labelCls}>Project details</label>
-        <textarea id="projectDetails" name="projectDetails" maxLength={2000} rows={3} className={field} placeholder="What would you like us to make?"/>
-      </div>
-      <fieldset key={service} className="sm:col-span-2">
-        <legend className={labelCls}>What do you need? (pick any)</legend>
-        <div className="flex flex-wrap gap-2">
-          {[
-            "A new website", "A website redesign", "Product photography", "Video / motion ads", "Run my ads",
-            "Ad content & copy", "Digital marketing / SEO", "Social media posts", "Mobile app", "Branding & logo",
-            "Email marketing", "Something else",
-          ].map((option) => (
-            <label key={option} className="cursor-pointer">
-              <input type="checkbox" name="need" value={option} defaultChecked={option === service} className="peer sr-only" />
-              <span className="inline-flex rounded-full border border-hairline px-4 py-2 text-[15px] transition peer-checked:border-action-focus peer-checked:bg-action peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-action-focus">
-                {option}
-              </span>
-            </label>
+    <form className="ac-form" action={action} aria-busy={pending}>
+      <label>
+        Your name
+        <input
+          name="name"
+          autoComplete="name"
+          defaultValue={values.name}
+          maxLength={300}
+        />
+      </label>
+      <label>
+        Business name *
+        <input
+          name="businessName"
+          required
+          autoComplete="organization"
+          defaultValue={values.businessName}
+          maxLength={300}
+        />
+      </label>
+      <label className="wide">
+        Email *
+        <input
+          name="email"
+          required
+          type="email"
+          autoComplete="email"
+          defaultValue={values.email}
+          maxLength={300}
+        />
+      </label>
+      <label className="wide">
+        Service interest
+        <select
+          key={service}
+          name="need"
+          defaultValue={values.origin === service ? values.need : service}
+        >
+          {Array.from(new Set([service, ...interests])).map((o) => (
+            <option key={o}>{o}</option>
           ))}
-        </div>
-      </fieldset>
-      <input type="text" name="company_url" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
-      <div className="sm:col-span-2">
-        {state?.message ? <p role="alert" className="t-caption mb-3 text-[#d70015]">{state.message}</p> : null}
-        <button className="pill-primary w-full" disabled={pending}>
-          {pending ? "Sending…" : "Start my project"}
+        </select>
+      </label>
+      <input type="hidden" name="origin" value={service} />
+      <label>
+        Budget range
+        <input
+          name="budget"
+          placeholder="e.g. $3,000–$5,000"
+          defaultValue={values.budget}
+          maxLength={300}
+        />
+      </label>
+      <label>
+        Target launch
+        <input
+          name="timeline"
+          placeholder="e.g. Early September"
+          defaultValue={values.timeline}
+          maxLength={300}
+        />
+      </label>
+      <label className="wide">
+        Project brief
+        <textarea
+          name="projectDetails"
+          rows={4}
+          maxLength={2000}
+          defaultValue={values.projectDetails}
+          placeholder="What do you want customers to see or do?"
+        />
+      </label>
+      <input
+        name="company_url"
+        type="text"
+        tabIndex={-1}
+        aria-hidden="true"
+        autoComplete="off"
+      />
+      {state?.message && (
+        <p role="alert" className="wide">
+          {state.message}
+        </p>
+      )}
+      <div className="wide">
+        <button type="submit" disabled={pending}>
+          {pending ? "Sending…" : "Send project brief"}
         </button>
-        <p className="t-fine mt-4 text-center text-graphite-48">No credit card. No obligation. We never share your details.</p>
       </div>
+      <p className="ac-form-note wide">
+        We’ll use your details to follow up about this brief.
+      </p>
     </form>
   );
 }

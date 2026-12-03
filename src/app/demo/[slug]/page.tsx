@@ -28,7 +28,7 @@ async function Demo({ params }: { params: PageProps<"/demo/[slug]">["params"] })
           Concept site · <strong className="text-white">{demo.businessName}</strong> is a fictional business
         </span>
         <Link href="/#start" className="shrink-0 rounded-full bg-action px-3.5 py-1 text-[13px] text-white transition-transform active:scale-95">
-          Get yours free
+          Start a Project
         </Link>
       </div>
       <SiteTemplate data={demo} />
