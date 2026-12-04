@@ -41,6 +41,7 @@ async function Leads({ searchParams }: { searchParams: SP }) {
     phone: l.phone,
     email: l.email,
     website: l.website,
+    socials: l.socials ?? {},
     pay: l.pay_score,
     pain: l.pain_score,
     topPain: l.pain_signals?.[0]?.label ?? null,

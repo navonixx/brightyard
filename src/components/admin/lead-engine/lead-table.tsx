@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Globe, Mail, Phone } from "lucide-react";
 import { leBulkStatus, leSendToLeads } from "@/app/admin/lead-engine-actions";
 import { SOURCES, type SourceId } from "@/lib/leadengine/sources/meta";
+import { SocialIcons } from "@/components/admin/social-icons";
 
 export type LeRow = {
   id: number;
@@ -14,6 +15,7 @@ export type LeRow = {
   phone: string | null;
   email: string | null;
   website: string | null;
+  socials: Record<string, string>;
   pay: number;
   pain: number;
   topPain: string | null;
@@ -119,6 +121,7 @@ export function LeLeadTable({ rows, firstNumber }: { rows: LeRow[]; firstNumber:
                       <span className="truncate">{r.phone}</span>
                     </a>
                   ) : null}
+                  <SocialIcons socials={r.socials} />
                 </td>
                 <td className="py-3 pr-3">
                   <div className="flex flex-wrap gap-1">

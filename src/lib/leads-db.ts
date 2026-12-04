@@ -48,7 +48,7 @@ export const PAGE_ROWS = 250;
 const MAX_CELL = 200;
 // Columns searched by the box above the table (present in both tables).
 const SEARCH = ["name", "email", "city", "state", "website", "phone"];
-const FIRST = ["id", "name", "email", "phone", "website", "socials", "city", "state", "niche", "market", "category", "status", "pay_score", "pain_score", "site_score", "rating", "review_count"];
+const FIRST = ["id", "name", "socials", "email", "phone", "website", "city", "state", "niche", "market", "category", "status", "pay_score", "pain_score", "site_score", "rating", "review_count"];
 
 export async function leadColumns(tab: LeadTab): Promise<Column[]> {
   const rows = await q<{ column_name: string; data_type: string }>(
@@ -110,7 +110,7 @@ export async function leadCount(tab: LeadTab, f: Filters = {}): Promise<number> 
   return Number(r?.n ?? 0);
 }
 
-function cell(v: unknown): string {
+function cell(v: unknown, keepWhole = false): string {
   if (v === null || v === undefined) return "";
   let s: string;
   if (v instanceof Date) s = v.toISOString().replace("T", " ").slice(0, 16);
@@ -119,14 +119,14 @@ function cell(v: unknown): string {
     const entries = Object.entries(v as Record<string, unknown>);
     s = entries.length ? JSON.stringify(v) : "";
   } else s = String(v);
-  return s.length > MAX_CELL ? `${s.slice(0, MAX_CELL)}…` : s;
+  return !keepWhole && s.length > MAX_CELL ? `${s.slice(0, MAX_CELL)}…` : s;
 }
 
 export async function leadPage(tab: LeadTab, columns: Column[], after = 0, f: Filters = {}): Promise<LeadPage> {
   const w = where(tab, f, after);
   const rows = await q<Record<string, unknown>>(`SELECT * FROM ${LEAD_TABLES[tab].table} WHERE ${w.sql} ORDER BY id LIMIT ${PAGE_ROWS}`, w.params);
   return {
-    rows: rows.map((r) => ({ id: Number(r.id), cells: columns.map((c) => cell(r[c.name])) })),
+    rows: rows.map((r) => ({ id: Number(r.id), cells: columns.map((c) => cell(r[c.name], c.name === "socials")) })),
     nextAfter: rows.length === PAGE_ROWS ? Number(rows[rows.length - 1].id) : null,
   };
 }

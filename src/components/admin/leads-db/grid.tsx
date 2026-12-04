@@ -3,6 +3,7 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Loader2, Search, X } from "lucide-react";
 import type { Column, LeadPage, Option } from "@/lib/leads-db";
+import { SocialIcons } from "@/components/admin/social-icons";
 
 /**
  * Spreadsheet-style grid for very large tables: only the rows on screen are rendered
@@ -18,26 +19,63 @@ type Filters = Record<string, string | boolean | undefined>;
 
 function width(c: Column) {
   if (c.name === "id") return 80;
+  if (c.name === "socials") return 170;
+  if (SCORE[c.name]) return 130;
   if (/^(name|address|website|email|emails|socials|extra|pay_signals|pain_signals|site_issues|sources|category)$/.test(c.name)) return 260;
   if (c.numeric) return 110;
   return 170;
 }
 
+const SCORE: Record<string, string> = { pay_score: "#16a34a", pain_score: "#db2777", site_score: "#7c3aed" };
+type Kind = "socials" | "score" | "num" | "text";
+const kindOf = (c: Column): Kind => (c.name === "socials" ? "socials" : SCORE[c.name] ? "score" : c.numeric ? "num" : "text");
+
+function socialsOf(v: string): Record<string, string> | null {
+  if (!v.startsWith("{")) return null;
+  try {
+    return JSON.parse(v) as Record<string, string>;
+  } catch {
+    return null;
+  }
+}
+
+function Value({ v, kind, color }: { v: string; kind: Kind; color?: string }) {
+  if (!v) return null;
+  if (kind === "socials") return <SocialIcons socials={socialsOf(v)} />;
+  if (kind === "score") {
+    const n = Math.max(0, Math.min(100, Number(v) || 0));
+    return (
+      <span className="flex items-center gap-2">
+        <span className="h-1.5 w-14 overflow-hidden rounded-full bg-line/70">
+          <span className="block h-full rounded-full" style={{ width: `${n}%`, background: color }} />
+        </span>
+        <span className="tabular-nums">{n}</span>
+      </span>
+    );
+  }
+  if (/^https?:\/\/\S+$/.test(v)) {
+    return (
+      <a href={v} target="_blank" rel="noreferrer" className="text-brand hover:underline">
+        {v.replace(/^https?:\/\/(www\.)?/, "")}
+      </a>
+    );
+  }
+  return <>{v}</>;
+}
+
 const pretty = (v: string) => v.replace(/[_-]+/g, " ").replace(/\b\w/g, (m) => m.toUpperCase());
 
-const Row = memo(function Row({ index, cells, numeric }: { index: number; cells: string[]; numeric: boolean[] }) {
+const Row = memo(function Row({ index, cells, kinds, colors }: { index: number; cells: string[]; kinds: Kind[]; colors: (string | undefined)[] }) {
   return (
     <tr style={{ height: ROW }} className="hover:bg-brand-soft/40">
       <td className="sticky left-0 border-b border-r border-line bg-card px-2 tabular-nums text-muted">{index + 1}</td>
       {cells.map((v, j) => (
-        <td key={j} className={`overflow-hidden text-ellipsis whitespace-nowrap border-b border-line px-2 ${numeric[j] ? "text-right tabular-nums" : ""}`} title={v.length > 24 ? v : undefined}>
-          {/^https?:\/\/\S+$/.test(v) ? (
-            <a href={v} target="_blank" rel="noreferrer" className="text-brand hover:underline">
-              {v.replace(/^https?:\/\/(www\.)?/, "")}
-            </a>
-          ) : (
-            v
-          )}
+        <td
+          key={j}
+          className={`overflow-hidden text-ellipsis whitespace-nowrap border-b border-line px-2 ${kinds[j] === "num" ? "tabular-nums" : ""}`}
+          title={kinds[j] === "text" && v.length > 24 ? v : undefined}
+        >
+          <Value v={v} kind={kinds[j]} color={colors[j]} />
         </td>
       ))}
     </tr>
@@ -71,7 +109,8 @@ export function LeadsGrid({ tab, columns, initial, total: initialTotal, selects,
   const firstRun = useRef(true);
 
   const widths = useMemo(() => columns.map(width), [columns]);
-  const numeric = useMemo(() => columns.map((c) => c.numeric), [columns]);
+  const kinds = useMemo(() => columns.map(kindOf), [columns]);
+  const colors = useMemo(() => columns.map((c) => SCORE[c.name]), [columns]);
   const tableWidth = 56 + widths.reduce((a, b) => a + b, 0);
   const active = Object.entries(filters).filter(([k, v]) => k !== "q" && v).length;
 
@@ -291,7 +330,7 @@ export function LeadsGrid({ tab, columns, initial, total: initialTotal, selects,
                 </tr>
               ) : null}
               {rows.slice(start, end).map((r, i) => (
-                <Row key={r.id} index={start + i} cells={r.cells} numeric={numeric} />
+                <Row key={r.id} index={start + i} cells={r.cells} kinds={kinds} colors={colors} />
               ))}
               {end < rows.length ? (
                 <tr style={{ height: (rows.length - end) * ROW }}>
