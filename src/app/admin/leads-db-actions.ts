@@ -1,18 +1,24 @@
 "use server";
 
 import { requireAdmin } from "@/lib/auth";
-import { isLeadTab, leadColumns, leadCount, leadPage, type LeadPage } from "@/lib/leads-db";
+import { cleanFilters, filterOptions, isLeadTab, leadColumns, leadCount, leadPage, type LeadPage, type Option } from "@/lib/leads-db";
 
-/** Next page of rows for the Leads Database grid (read-only). */
-export async function ldPage(tab: string, after: number, search: string): Promise<LeadPage> {
+/**
+ * Next page of rows for the Leads Database grid (read-only). With `withCount` it also returns
+ * how many rows match — one round trip instead of two (server actions run one at a time).
+ */
+export async function ldQuery(tab: string, after: number, filters: unknown, withCount: boolean): Promise<LeadPage> {
   await requireAdmin();
   if (!isLeadTab(tab)) throw new Error("Unknown table");
-  return leadPage(tab, await leadColumns(tab), Math.max(0, Math.floor(after) || 0), String(search ?? "").slice(0, 100));
+  const f = cleanFilters(tab, filters);
+  const columns = await leadColumns(tab);
+  const [page, total] = await Promise.all([leadPage(tab, columns, Math.max(0, Math.floor(after) || 0), f), withCount ? leadCount(tab, f) : Promise.resolve(undefined)]);
+  return { ...page, total };
 }
 
-/** How many rows match a search (shown above the grid). */
-export async function ldCount(tab: string, search: string): Promise<number> {
+/** Cities for the chosen state (the city dropdown narrows when a state is picked). */
+export async function ldCities(tab: string, state: string): Promise<Option[]> {
   await requireAdmin();
   if (!isLeadTab(tab)) throw new Error("Unknown table");
-  return leadCount(tab, String(search ?? "").slice(0, 100));
+  return filterOptions(tab, "city", String(state ?? "").slice(0, 60) || undefined);
 }

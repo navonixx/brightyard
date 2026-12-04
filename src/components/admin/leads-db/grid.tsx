@@ -1,15 +1,20 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Loader2, Search } from "lucide-react";
-import type { Column, LeadPage } from "@/lib/leads-db";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Loader2, Search, X } from "lucide-react";
+import type { Column, LeadPage, Option } from "@/lib/leads-db";
 
 /**
  * Spreadsheet-style grid for very large tables: only the rows on screen are rendered
- * (fixed row height + spacer rows), and the next page loads as you near the bottom.
+ * (fixed row height + spacer rows, re-rendered only when the visible block changes),
+ * and the next page loads as you near the bottom.
  */
 const ROW = 36;
-const OVERSCAN = 12;
+const BLOCK = 8; // re-render only when scrolling crosses a block of rows
+const OVERSCAN = 24;
+
+type SelectDef = { key: string; label: string; options: Option[] };
+type Filters = Record<string, string | boolean | undefined>;
 
 function width(c: Column) {
   if (c.name === "id") return 80;
@@ -18,109 +23,150 @@ function width(c: Column) {
   return 170;
 }
 
-function Cell({ value }: { value: string }) {
-  if (/^https?:\/\/\S+$/.test(value)) {
-    return (
-      <a href={value} target="_blank" rel="noreferrer" className="text-brand hover:underline">
-        {value.replace(/^https?:\/\/(www\.)?/, "")}
-      </a>
-    );
-  }
-  return <>{value}</>;
-}
+const pretty = (v: string) => v.replace(/[_-]+/g, " ").replace(/\b\w/g, (m) => m.toUpperCase());
+
+const Row = memo(function Row({ index, cells, numeric }: { index: number; cells: string[]; numeric: boolean[] }) {
+  return (
+    <tr style={{ height: ROW }} className="hover:bg-brand-soft/40">
+      <td className="sticky left-0 border-b border-r border-line bg-card px-2 tabular-nums text-muted">{index + 1}</td>
+      {cells.map((v, j) => (
+        <td key={j} className={`overflow-hidden text-ellipsis whitespace-nowrap border-b border-line px-2 ${numeric[j] ? "text-right tabular-nums" : ""}`} title={v.length > 24 ? v : undefined}>
+          {/^https?:\/\/\S+$/.test(v) ? (
+            <a href={v} target="_blank" rel="noreferrer" className="text-brand hover:underline">
+              {v.replace(/^https?:\/\/(www\.)?/, "")}
+            </a>
+          ) : (
+            v
+          )}
+        </td>
+      ))}
+    </tr>
+  );
+});
 
 type Props = {
   tab: string;
   columns: Column[];
   initial: LeadPage;
   total: number;
-  load: (tab: string, after: number, search: string) => Promise<LeadPage>;
-  count: (tab: string, search: string) => Promise<number>;
+  selects: SelectDef[];
+  engine: boolean;
+  query: (tab: string, after: number, filters: Filters, withCount: boolean) => Promise<LeadPage>;
+  cities: (tab: string, state: string) => Promise<Option[]>;
 };
 
-export function LeadsGrid({ tab, columns, initial, total: initialTotal, load, count }: Props) {
+export function LeadsGrid({ tab, columns, initial, total: initialTotal, selects, engine, query, cities }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const [rows, setRows] = useState(initial.rows);
   const [next, setNext] = useState(initial.nextAfter);
   const [total, setTotal] = useState(initialTotal);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState<"" | "more" | "reset">("");
   const [error, setError] = useState<string | null>(null);
+  const [filters, setFilters] = useState<Filters>({});
   const [search, setSearch] = useState("");
-  const [query, setQuery] = useState("");
-  const [view, setView] = useState({ top: 0, height: 800 });
+  const [cityOptions, setCityOptions] = useState<Option[] | null>(null);
+  const [block, setBlock] = useState({ first: 0, last: 40 });
   const busy = useRef(false);
   const generation = useRef(0);
+  const firstRun = useRef(true);
 
   const widths = useMemo(() => columns.map(width), [columns]);
+  const numeric = useMemo(() => columns.map((c) => c.numeric), [columns]);
   const tableWidth = 56 + widths.reduce((a, b) => a + b, 0);
+  const active = Object.entries(filters).filter(([k, v]) => k !== "q" && v).length;
 
-  // A new search starts again from the first row.
+  const set = (key: string, value: string | boolean | undefined) => setFilters((f) => ({ ...f, [key]: value || undefined, ...(key === "state" ? { city: undefined } : {}) }));
+
+  // Typing in the search box waits a moment before reloading.
   useEffect(() => {
-    const t = setTimeout(() => setQuery(search.trim()), 350);
+    const t = setTimeout(() => setFilters((f) => (f.q === (search.trim() || undefined) ? f : { ...f, q: search.trim() || undefined })), 350);
     return () => clearTimeout(t);
   }, [search]);
-  const first = useRef(true);
+
+  // Picking a state narrows the city list.
   useEffect(() => {
-    if (first.current) {
-      first.current = false;
+    const state = typeof filters.state === "string" ? filters.state : "";
+    if (!state) {
+      const t = setTimeout(() => setCityOptions(null), 0);
+      return () => clearTimeout(t);
+    }
+    let live = true;
+    cities(tab, state)
+      .then((o) => live && setCityOptions(o))
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [filters.state, tab, cities]);
+
+  // Any filter change → start again from the first row (with a fresh count).
+  useEffect(() => {
+    if (firstRun.current) {
+      firstRun.current = false;
       return;
     }
     const gen = ++generation.current;
     busy.current = true;
-    setLoading(true);
-    setError(null);
-    Promise.all([load(tab, 0, query), count(tab, query)])
-      .then(([page, n]) => {
+    const start = setTimeout(() => {
+      setLoading("reset");
+      setError(null);
+    }, 0);
+    query(tab, 0, filters, true)
+      .then((page) => {
         if (gen !== generation.current) return;
         setRows(page.rows);
         setNext(page.nextAfter);
-        setTotal(n);
+        setTotal(page.total ?? page.rows.length);
         box.current?.scrollTo({ top: 0 });
       })
       .catch(() => gen === generation.current && setError("Couldn't load — check the connection and try again."))
       .finally(() => {
         if (gen === generation.current) {
           busy.current = false;
-          setLoading(false);
+          setLoading("");
         }
       });
-  }, [query, tab, load, count]);
+    return () => clearTimeout(start);
+  }, [filters, tab, query]);
 
   const more = useCallback(() => {
     if (busy.current || next === null) return;
     busy.current = true;
-    setLoading(true);
+    setLoading("more");
     const gen = generation.current;
-    load(tab, next, query)
+    query(tab, next, filters, false)
       .then((page) => {
         if (gen !== generation.current) return;
-        setRows((r) => [...r, ...page.rows]);
+        setRows((r) => r.concat(page.rows));
         setNext(page.nextAfter);
         setError(null);
       })
-      .catch(() => setError("Couldn't load more — scroll again to retry."))
+      .catch(() => setError("Couldn't load more — scroll a little to retry."))
       .finally(() => {
         if (gen === generation.current) {
           busy.current = false;
-          setLoading(false);
+          setLoading("");
         }
       });
-  }, [load, next, query, tab]);
+  }, [query, next, filters, tab]);
 
+  // Track which block of rows is on screen; state changes only when the block changes.
   useEffect(() => {
     const el = box.current;
     if (!el) return;
     let raf = 0;
     const update = () => {
       raf = 0;
-      setView({ top: el.scrollTop, height: el.clientHeight });
+      const first = Math.max(0, Math.floor(el.scrollTop / ROW / BLOCK) * BLOCK - OVERSCAN);
+      const last = Math.ceil((el.scrollTop + el.clientHeight) / ROW / BLOCK) * BLOCK + OVERSCAN;
+      setBlock((b) => (b.first === first && b.last === last ? b : { first, last }));
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
     };
     raf = requestAnimationFrame(update);
     el.addEventListener("scroll", onScroll, { passive: true });
-    const ro = new ResizeObserver(update);
+    const ro = new ResizeObserver(onScroll);
     ro.observe(el);
     return () => {
       el.removeEventListener("scroll", onScroll);
@@ -129,76 +175,142 @@ export function LeadsGrid({ tab, columns, initial, total: initialTotal, load, co
     };
   }, []);
 
-  const start = Math.max(0, Math.floor(view.top / ROW) - OVERSCAN);
-  const end = Math.min(rows.length, Math.ceil((view.top + view.height) / ROW) + OVERSCAN);
+  const start = Math.min(block.first, rows.length);
+  const end = Math.min(rows.length, block.last);
 
-  // Near the bottom → fetch the next page.
+  // Near the bottom → fetch the next page early, so scrolling rarely has to wait.
   useEffect(() => {
-    if (end >= rows.length - 40) more();
+    if (end >= rows.length - 80) more();
   }, [end, rows.length, more]);
 
+  const selectClass = "h-9 rounded-lg border border-line bg-card px-2 text-sm outline-none focus:border-brand";
+
   return (
-    <div className="space-y-3">
-      <div className="flex flex-wrap items-center gap-3">
-        <label className="relative w-full max-w-sm">
+    <div className="flex min-h-0 flex-1 flex-col gap-3">
+      <div className="flex flex-wrap items-center gap-2">
+        <label className="relative w-full sm:w-72">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search name, email, city, state, website, phone"
-            className="w-full rounded-xl border border-line bg-card py-2 pl-9 pr-3 text-sm outline-none focus:border-brand"
+            placeholder="Search name, email, phone, website…"
+            className="h-9 w-full rounded-lg border border-line bg-card pl-9 pr-3 text-sm outline-none focus:border-brand"
           />
         </label>
-        <p className="text-sm text-muted">
-          Showing <b className="text-ink">{rows.length.toLocaleString("en-US")}</b> of <b className="text-ink">{total.toLocaleString("en-US")}</b> · {columns.length} fields
-          {loading ? <Loader2 className="ml-2 inline size-4 animate-spin align-[-3px]" /> : null}
-        </p>
-        {error ? <p className="text-sm text-danger">{error}</p> : null}
-      </div>
-
-      <div ref={box} className="h-[calc(100dvh-260px)] min-h-[360px] overflow-auto rounded-xl border border-line bg-card">
-        <table className="table-fixed border-separate border-spacing-0 text-xs" style={{ width: tableWidth }}>
-          <colgroup>
-            <col style={{ width: 56 }} />
-            {widths.map((w, i) => (
-              <col key={columns[i].name} style={{ width: w }} />
-            ))}
-          </colgroup>
-          <thead>
-            <tr>
-              <th className="sticky left-0 top-0 z-20 border-b border-r border-line bg-paper px-2 py-2 text-left font-semibold text-muted">#</th>
-              {columns.map((c) => (
-                <th key={c.name} className="sticky top-0 z-10 truncate border-b border-line bg-paper px-2 py-2 text-left font-semibold text-muted" title={c.name}>
-                  {c.name}
-                </th>
+        {selects.map((s) => {
+          const options = s.key === "city" && cityOptions ? cityOptions : s.options;
+          const value = typeof filters[s.key] === "string" ? (filters[s.key] as string) : "";
+          return (
+            <select key={s.key} value={value} onChange={(e) => set(s.key, e.target.value)} className={`${selectClass} max-w-44 ${value ? "border-brand text-ink" : "text-muted"}`} aria-label={s.label}>
+              <option value="">{s.label}: All</option>
+              {options.map((o) => (
+                <option key={o.v} value={o.v}>
+                  {s.key === "state" || s.key === "city" ? o.v : pretty(o.v)} ({o.n.toLocaleString("en-US")})
+                </option>
               ))}
-            </tr>
-          </thead>
-          <tbody>
-            {start > 0 ? (
-              <tr style={{ height: start * ROW }}>
-                <td colSpan={columns.length + 1} />
-              </tr>
-            ) : null}
-            {rows.slice(start, end).map((r, i) => (
-              <tr key={r.id} style={{ height: ROW }} className="hover:bg-brand-soft/40">
-                <td className="sticky left-0 border-b border-r border-line bg-card px-2 tabular-nums text-muted">{start + i + 1}</td>
-                {r.cells.map((v, j) => (
-                  <td key={j} className={`overflow-hidden text-ellipsis whitespace-nowrap border-b border-line px-2 ${columns[j].numeric ? "text-right tabular-nums" : ""}`} title={v.length > 24 ? v : undefined}>
-                    <Cell value={v} />
-                  </td>
+            </select>
+          );
+        })}
+        <select value={(filters.email as string) ?? ""} onChange={(e) => set("email", e.target.value)} className={`${selectClass} ${filters.email ? "border-brand text-ink" : "text-muted"}`} aria-label="Email">
+          <option value="">Email: Any</option>
+          <option value="yes">Has email</option>
+          <option value="no">No email</option>
+        </select>
+        <select value={(filters.website as string) ?? ""} onChange={(e) => set("website", e.target.value)} className={`${selectClass} ${filters.website ? "border-brand text-ink" : "text-muted"}`} aria-label="Website">
+          <option value="">Website: Any</option>
+          <option value="yes">Has website</option>
+          <option value="no">No website</option>
+        </select>
+        {engine ? (
+          <>
+            <select value={(filters.social as string) ?? ""} onChange={(e) => set("social", e.target.value)} className={`${selectClass} ${filters.social ? "border-brand text-ink" : "text-muted"}`} aria-label="Social media">
+              <option value="">Social: Any</option>
+              <option value="any">Has any social</option>
+              <option value="facebook">Facebook</option>
+              <option value="instagram">Instagram</option>
+              <option value="linkedin">LinkedIn</option>
+              <option value="youtube">YouTube</option>
+              <option value="tiktok">TikTok</option>
+              <option value="x">X / Twitter</option>
+            </select>
+            <button
+              type="button"
+              onClick={() => set("hot", !filters.hot)}
+              className={`h-9 rounded-lg border px-3 text-sm font-medium ${filters.hot ? "border-brand bg-brand text-white" : "border-line bg-card text-muted hover:text-ink"}`}
+            >
+              🔥 Hot leads
+            </button>
+          </>
+        ) : null}
+        {active || search ? (
+          <button
+            type="button"
+            onClick={() => {
+              setSearch("");
+              setFilters({});
+            }}
+            className="flex h-9 items-center gap-1 rounded-lg px-2 text-sm text-muted hover:text-ink"
+          >
+            <X className="size-4" /> Clear
+          </button>
+        ) : null}
+        <p className="ml-auto text-sm text-muted">
+          <b className="text-ink">{total.toLocaleString("en-US")}</b> leads · {rows.length.toLocaleString("en-US")} loaded · {columns.length} fields
+        </p>
+      </div>
+      {error ? <p className="text-sm text-danger">{error}</p> : null}
+
+      <div className="relative min-h-[420px] flex-1 overflow-hidden rounded-xl border border-line bg-card">
+        {loading === "reset" ? (
+          <div className="absolute inset-x-0 top-0 z-30 h-0.5 overflow-hidden bg-brand-soft">
+            <div className="h-full w-1/3 animate-[ldbar_1s_ease-in-out_infinite] bg-brand" />
+          </div>
+        ) : null}
+        <div ref={box} className={`absolute inset-0 overflow-auto overscroll-contain transition-opacity ${loading === "reset" ? "opacity-50" : ""}`} style={{ contain: "strict" }}>
+          <table className="table-fixed border-separate border-spacing-0 text-xs" style={{ width: tableWidth }}>
+            <colgroup>
+              <col style={{ width: 56 }} />
+              {widths.map((w, i) => (
+                <col key={columns[i].name} style={{ width: w }} />
+              ))}
+            </colgroup>
+            <thead>
+              <tr>
+                <th className="sticky left-0 top-0 z-20 border-b border-r border-line bg-paper px-2 py-2.5 text-left font-semibold text-muted">#</th>
+                {columns.map((c) => (
+                  <th key={c.name} className="sticky top-0 z-10 truncate border-b border-line bg-paper px-2 py-2.5 text-left font-semibold text-muted" title={c.name}>
+                    {pretty(c.name)}
+                  </th>
                 ))}
               </tr>
-            ))}
-            {end < rows.length ? (
-              <tr style={{ height: (rows.length - end) * ROW }}>
-                <td colSpan={columns.length + 1} />
-              </tr>
-            ) : null}
-          </tbody>
-        </table>
-        {!rows.length && !loading ? <p className="p-10 text-center text-sm text-muted">No leads match.</p> : null}
-        {next === null && rows.length ? <p className="p-4 text-center text-xs text-muted">That&apos;s every lead.</p> : null}
+            </thead>
+            <tbody>
+              {start > 0 ? (
+                <tr style={{ height: start * ROW }}>
+                  <td colSpan={columns.length + 1} />
+                </tr>
+              ) : null}
+              {rows.slice(start, end).map((r, i) => (
+                <Row key={r.id} index={start + i} cells={r.cells} numeric={numeric} />
+              ))}
+              {end < rows.length ? (
+                <tr style={{ height: (rows.length - end) * ROW }}>
+                  <td colSpan={columns.length + 1} />
+                </tr>
+              ) : null}
+            </tbody>
+          </table>
+          {!rows.length && !loading ? <p className="p-10 text-center text-sm text-muted">No leads match these filters.</p> : null}
+          {next === null && rows.length ? <p className="p-4 text-center text-xs text-muted">That&apos;s every lead ({rows.length.toLocaleString("en-US")}).</p> : null}
+          {next !== null ? <div style={{ height: ROW * 2 }} /> : null}
+        </div>
+        {loading === "more" ? (
+          <div className="pointer-events-none absolute inset-x-0 bottom-3 z-30 flex justify-center">
+            <span className="flex items-center gap-2 rounded-full bg-ink px-4 py-1.5 text-xs font-medium text-paper shadow-lg">
+              <Loader2 className="size-3.5 animate-spin" /> Loading more leads…
+            </span>
+          </div>
+        ) : null}
       </div>
     </div>
   );

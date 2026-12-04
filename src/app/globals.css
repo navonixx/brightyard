@@ -552,3 +552,9 @@ body {
   }
 }
 @media (prefers-reduced-motion: reduce) { .sd-flatten { animation: none !important; } }
+
+/* Leads Database: indeterminate top loading bar */
+@keyframes ldbar {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}

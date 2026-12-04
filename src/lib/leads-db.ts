@@ -4,7 +4,7 @@ import { q } from "@/lib/leadengine/db";
 /**
  * Read-only "Leads Database" view: every row and every column of the two lead stores —
  * Business Finder (prospects) and Lead Engine (le_leads) — fetched a page at a time
- * (keyset pagination on id, so page 300 is as fast as page 1).
+ * (keyset pagination on id, so page 300 is as fast as page 1), with whitelisted filters.
  */
 export const LEAD_TABLES = {
   engine: { table: "le_leads", label: "Lead Engine" },
@@ -14,10 +14,38 @@ export type LeadTab = keyof typeof LEAD_TABLES;
 export const isLeadTab = (v: unknown): v is LeadTab => typeof v === "string" && v in LEAD_TABLES;
 
 export type Column = { name: string; numeric: boolean };
-export type LeadPage = { rows: { id: number; cells: string[] }[]; nextAfter: number | null };
+export type LeadPage = { rows: { id: number; cells: string[] }[]; nextAfter: number | null; total?: number };
 
-export const PAGE_ROWS = 300;
-const MAX_CELL = 400;
+/** Dropdown filters per table: key → column. */
+export const SELECT_FILTERS: Record<LeadTab, { key: string; col: string; label: string }[]> = {
+  engine: [
+    { key: "state", col: "state", label: "State" },
+    { key: "city", col: "city", label: "City" },
+    { key: "niche", col: "niche", label: "Business type" },
+    { key: "source", col: "source", label: "Source" },
+    { key: "status", col: "status", label: "Status" },
+    { key: "enrich", col: "enrich_status", label: "Website check" },
+  ],
+  finder: [
+    { key: "state", col: "state", label: "State" },
+    { key: "city", col: "city", label: "City" },
+    { key: "niche", col: "niche", label: "Business type" },
+    { key: "market", col: "market", label: "Market" },
+    { key: "enrich", col: "enrich_status", label: "Website check" },
+  ],
+};
+export const SOCIALS = ["facebook", "instagram", "linkedin", "youtube", "tiktok", "x"] as const;
+
+export type Filters = {
+  q?: string;
+  email?: "yes" | "no";
+  website?: "yes" | "no";
+  social?: string; // "any" | one of SOCIALS (Lead Engine only)
+  hot?: boolean; // Lead Engine only
+} & Record<string, string | boolean | undefined>;
+
+export const PAGE_ROWS = 250;
+const MAX_CELL = 200;
 // Columns searched by the box above the table (present in both tables).
 const SEARCH = ["name", "email", "city", "state", "website", "phone"];
 const FIRST = ["id", "name", "email", "phone", "website", "socials", "city", "state", "niche", "market", "category", "status", "pay_score", "pain_score", "site_score", "rating", "review_count"];
@@ -33,19 +61,51 @@ export async function leadColumns(tab: LeadTab): Promise<Column[]> {
   return cols.map((c, i) => ({ c, i })).sort((a, b) => rank(a.c.name) - rank(b.c.name) || a.i - b.i).map((x) => x.c);
 }
 
-function where(search: string, after: number) {
-  const params: unknown[] = [after];
-  let sql = "id > $1";
-  const s = search.trim();
-  if (s) {
-    params.push(`%${s.replace(/[\\%_]/g, "\\$&")}%`);
-    sql += ` AND (${SEARCH.map((c) => `${c}::text ILIKE $2`).join(" OR ")})`;
+/** Clean a filter object from the browser: only known keys, short strings. */
+export function cleanFilters(tab: LeadTab, raw: unknown): Filters {
+  const f = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
+  const str = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim().slice(0, 120) : undefined);
+  const out: Filters = { q: str(f.q) };
+  for (const s of SELECT_FILTERS[tab]) out[s.key] = str(f[s.key]);
+  if (f.email === "yes" || f.email === "no") out.email = f.email;
+  if (f.website === "yes" || f.website === "no") out.website = f.website;
+  if (tab === "engine") {
+    const social = str(f.social);
+    if (social === "any" || (SOCIALS as readonly string[]).includes(social ?? "")) out.social = social;
+    if (f.hot === true) out.hot = true;
   }
-  return { sql, params };
+  return out;
 }
 
-export async function leadCount(tab: LeadTab, search = ""): Promise<number> {
-  const w = where(search, 0);
+function where(tab: LeadTab, f: Filters, after: number) {
+  const params: unknown[] = [after];
+  const parts = ["id > $1"];
+  const add = (v: unknown) => {
+    params.push(v);
+    return `$${params.length}`;
+  };
+  if (f.q) {
+    const p = add(`%${f.q.replace(/[\\%_]/g, "\\$&")}%`);
+    parts.push(`(${SEARCH.map((c) => `${c}::text ILIKE ${p}`).join(" OR ")})`);
+  }
+  for (const s of SELECT_FILTERS[tab]) {
+    const v = f[s.key];
+    if (typeof v === "string") parts.push(`${s.col} = ${add(v)}`);
+  }
+  if (f.email === "yes") parts.push("coalesce(email, '') <> ''");
+  if (f.email === "no") parts.push("coalesce(email, '') = ''");
+  if (f.website === "yes") parts.push("coalesce(website, '') <> ''");
+  if (f.website === "no") parts.push("coalesce(website, '') = ''");
+  if (tab === "engine") {
+    if (f.social === "any") parts.push("socials <> '{}'::jsonb");
+    else if (f.social) parts.push(`jsonb_exists(socials, ${add(f.social)})`);
+    if (f.hot) parts.push("pay_score >= 30 AND pain_score >= 30 AND coalesce(email, '') <> ''");
+  }
+  return { sql: parts.join(" AND "), params };
+}
+
+export async function leadCount(tab: LeadTab, f: Filters = {}): Promise<number> {
+  const w = where(tab, f, 0);
   const [r] = await q<{ n: number }>(`SELECT count(*)::int n FROM ${LEAD_TABLES[tab].table} WHERE ${w.sql}`, w.params);
   return Number(r?.n ?? 0);
 }
@@ -62,11 +122,30 @@ function cell(v: unknown): string {
   return s.length > MAX_CELL ? `${s.slice(0, MAX_CELL)}…` : s;
 }
 
-export async function leadPage(tab: LeadTab, columns: Column[], after = 0, search = ""): Promise<LeadPage> {
-  const w = where(search, after);
+export async function leadPage(tab: LeadTab, columns: Column[], after = 0, f: Filters = {}): Promise<LeadPage> {
+  const w = where(tab, f, after);
   const rows = await q<Record<string, unknown>>(`SELECT * FROM ${LEAD_TABLES[tab].table} WHERE ${w.sql} ORDER BY id LIMIT ${PAGE_ROWS}`, w.params);
   return {
     rows: rows.map((r) => ({ id: Number(r.id), cells: columns.map((c) => cell(r[c.name])) })),
     nextAfter: rows.length === PAGE_ROWS ? Number(rows[rows.length - 1].id) : null,
   };
+}
+
+export type Option = { v: string; n: number };
+
+/** Values (with counts) for one dropdown; cities can be narrowed to a state. */
+export async function filterOptions(tab: LeadTab, key: string, state?: string): Promise<Option[]> {
+  const def = SELECT_FILTERS[tab].find((s) => s.key === key);
+  if (!def) return [];
+  const params: unknown[] = [];
+  let extra = "";
+  if (key === "city" && state) {
+    params.push(state);
+    extra = " AND state = $1";
+  }
+  const rows = await q<{ v: string; n: number }>(
+    `SELECT ${def.col}::text v, count(*)::int n FROM ${LEAD_TABLES[tab].table} WHERE coalesce(${def.col}::text, '') <> ''${extra} GROUP BY 1 ORDER BY 2 DESC LIMIT 400`,
+    params,
+  );
+  return rows.map((r) => ({ v: r.v, n: Number(r.n) }));
 }

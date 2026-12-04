@@ -1,10 +1,10 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
-import { isLeadTab, LEAD_TABLES, leadColumns, leadCount, leadPage, type LeadTab } from "@/lib/leads-db";
+import { filterOptions, isLeadTab, LEAD_TABLES, leadColumns, leadCount, leadPage, SELECT_FILTERS, type LeadTab } from "@/lib/leads-db";
 import { PageSkeleton } from "@/components/admin/skeleton";
 import { LeadsGrid } from "@/components/admin/leads-db/grid";
-import { ldCount, ldPage } from "../../leads-db-actions";
+import { ldCities, ldQuery } from "../../leads-db-actions";
 
 export default function LeadsDbPage({ searchParams }: PageProps<"/admin/leads-db">) {
   return (
@@ -19,35 +19,32 @@ async function LeadsDb({ searchParams }: { searchParams: PageProps<"/admin/leads
   const sp = await searchParams;
   const raw = Array.isArray(sp.tab) ? sp.tab[0] : sp.tab;
   const tab: LeadTab = isLeadTab(raw) ? raw : "finder";
-  const columns = await leadColumns(tab);
-  const [initial, total, counts] = await Promise.all([
-    leadPage(tab, columns),
-    leadCount(tab),
-    Promise.all((Object.keys(LEAD_TABLES) as LeadTab[]).map(async (t) => [t, t === tab ? null : await leadCount(t)] as const)),
-  ]);
-  const totals = Object.fromEntries(counts.map(([t, n]) => [t, n ?? total])) as Record<LeadTab, number>;
   const order: LeadTab[] = ["finder", "engine"];
+  const columns = await leadColumns(tab);
+  const [initial, totals, selects] = await Promise.all([
+    leadPage(tab, columns),
+    Promise.all(order.map((t) => leadCount(t))),
+    Promise.all(SELECT_FILTERS[tab].map(async (s) => ({ key: s.key, label: s.label, options: await filterOptions(tab, s.key) }))),
+  ]);
+  const total = totals[order.indexOf(tab)];
 
   return (
-    <div className="space-y-5">
-      <div>
-        <h1 className="font-display text-3xl font-semibold tracking-tight">Leads Database</h1>
-        <p className="mt-1 max-w-3xl text-sm text-muted">
-          Every lead in one place, with every field. Business Finder and Lead Engine keep their own lists — switch between them below. Scroll and more rows load by themselves.
-        </p>
+    <div className="flex min-h-[calc(100dvh-4rem)] flex-col gap-4 md:h-[calc(100dvh-4rem)]">
+      <div className="flex flex-wrap items-end gap-x-6 gap-y-2 border-b border-line">
+        <h1 className="pb-2 font-display text-2xl font-semibold tracking-tight">Leads Database</h1>
+        <nav className="flex gap-1">
+          {order.map((t, i) => (
+            <Link
+              key={t}
+              href={`/admin/leads-db?tab=${t}`}
+              className={`-mb-px border-b-2 px-3 py-2 text-sm font-medium ${t === tab ? "border-brand text-ink" : "border-transparent text-muted hover:text-ink"}`}
+            >
+              {LEAD_TABLES[t].label} <span className="ml-1 rounded-full bg-paper px-2 py-0.5 text-xs tabular-nums text-muted">{totals[i].toLocaleString("en-US")}</span>
+            </Link>
+          ))}
+        </nav>
       </div>
-      <div className="flex gap-1 border-b border-line">
-        {order.map((t) => (
-          <Link
-            key={t}
-            href={`/admin/leads-db?tab=${t}`}
-            className={`-mb-px border-b-2 px-4 py-2 text-sm font-medium ${t === tab ? "border-brand text-ink" : "border-transparent text-muted hover:text-ink"}`}
-          >
-            {LEAD_TABLES[t].label} <span className="ml-1 rounded-full bg-paper px-2 py-0.5 text-xs tabular-nums text-muted">{totals[t].toLocaleString("en-US")}</span>
-          </Link>
-        ))}
-      </div>
-      <LeadsGrid key={tab} tab={tab} columns={columns} initial={initial} total={total} load={ldPage} count={ldCount} />
+      <LeadsGrid key={tab} tab={tab} columns={columns} initial={initial} total={total} selects={selects} engine={tab === "engine"} query={ldQuery} cities={ldCities} />
     </div>
   );
 }
