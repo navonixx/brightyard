@@ -19,7 +19,8 @@ THE BUSINESS
 ADMIN MENU (left side) AND WHAT EACH DOES
 1. **Dashboard** (/admin): goal meter and recent activity.
 2. **Guide** (/admin/guide): step checklist.
-3. **Lead Database** (/admin/database): older Google-based harvester (uses paid Google Places; mostly replaced by Lead Engine).
+3. **Business Finder** (/admin/database, formerly "Lead Database"): older Google-based harvester (uses paid Google Places; mostly replaced by Lead Engine).
+   **Leads Database** (/admin/leads-db): read-only spreadsheet of every lead with every field — two tabs, Business Finder and Lead Engine, with search and endless scroll.
 4. **Lead Engine** (/admin/lead-engine) — main lead finder. Tabs:
    - **Start**: press the big **Start** button and keep the tab open. It goes city by city across 375 US cities (Tulsa, Omaha, Wichita… first), finds every business type from free Overture Maps + OpenStreetMap, checks each website, and scores each lead. Pause any time; it continues where it stopped. Also shows **Follow-ups due today** and **Best leads so far**.
    - **Leads**: table of all leads with filters (source, business type, state, city, email yes/no, website yes/no, Can pay ≥, Pain ≥, status), **🔥 Hot leads** button, **Export CSV**. Website, email (opens Gmail) and phone are clickable. Click a name to open the lead.

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
-import { BookOpenCheck, Columns2, Database, LayoutDashboard, LogOut, MailCheck, Megaphone, Radar, Send, Settings, Users } from "lucide-react";
+import { BookOpenCheck, Columns2, Database, LayoutDashboard, LogOut, MailCheck, Megaphone, Radar, Search, Send, Settings, Users } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { logout } from "../actions";
 import { HelpBot } from "@/components/admin/helper/help-bot";
@@ -14,7 +14,8 @@ export const metadata: Metadata = {
 const NAV = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
   { href: "/admin/guide", label: "Guide", icon: BookOpenCheck },
-  { href: "/admin/database", label: "Lead Database", icon: Database },
+  { href: "/admin/leads-db", label: "Leads Database", icon: Database },
+  { href: "/admin/database", label: "Business Finder", icon: Search },
   { href: "/admin/lead-engine", label: "Lead Engine", icon: Radar },
   { href: "/admin/leads", label: "Leads", icon: Users },
   { href: "/admin/sites", label: "Before & After", icon: Columns2 },

@@ -39,7 +39,7 @@ async function LeSettings() {
         <h2 className="font-semibold">Google Places budget</h2>
         <p className="text-sm text-muted">
           Google charges after its free monthly calls (roughly $15–20 per 1,000 businesses with website + phone). Off by default — Overture Maps and OpenStreetMap are free.
-          Lead Engine this month: {Number(lookups).toLocaleString("en-US")} paid lookups, {Number(searches).toLocaleString("en-US")} searches. (The Lead Database module counts its own usage separately; both use the same Google account.)
+          Lead Engine this month: {Number(lookups).toLocaleString("en-US")} paid lookups, {Number(searches).toLocaleString("en-US")} searches. (The Business Finder module counts its own usage separately; both use the same Google account.)
         </p>
         <ActionForm action={leSaveSettings} className="max-w-xs space-y-3">
           <div>
