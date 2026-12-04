@@ -1,0 +1,1960 @@
+{
+  "slots": [
+    {
+      "phase": "1",
+      "slot": "1",
+      "source_id": "147",
+      "status": "candidate",
+      "optimized_path": "phase_01/01_01.webp",
+      "source": "facebook-cover(1).webp",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_01/01_01.webp",
+      "site": {
+        "decision": "published",
+        "id": "brand-lockup",
+        "public": "/assets/brand/brand-lockup-{480,800,1200,1640}.webp",
+        "scenes": [
+          4,
+          36
+        ]
+      }
+    },
+    {
+      "phase": "1",
+      "slot": "2",
+      "source_id": "148",
+      "status": "candidate",
+      "optimized_path": "phase_01/01_02.webp",
+      "source": "profile-1080(1).webp",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_01/01_02.webp",
+      "site": {
+        "decision": "published",
+        "id": "brand-roundel",
+        "public": "/assets/brand/brand-roundel-{480,800,1080}.webp",
+        "scenes": [
+          4,
+          16,
+          36
+        ]
+      }
+    },
+    {
+      "phase": "1",
+      "slot": "3",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "1",
+      "slot": "4",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "1",
+      "slot": "5",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "1",
+      "slot": "6",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "2",
+      "slot": "1",
+      "source_id": "18",
+      "status": "candidate",
+      "optimized_path": "phase_02/02_01.webp",
+      "source": "a_cinematic_dark_sci_fi_abstract_scene_a_nearly_b.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_02/02_01.webp",
+      "site": {
+        "decision": "published",
+        "id": "cin-spark-white",
+        "public": "/assets/cinematic/cin-spark-white-{480,800,1200,1672}.webp",
+        "scenes": [
+          1
+        ]
+      }
+    },
+    {
+      "phase": "2",
+      "slot": "2",
+      "source_id": "43",
+      "status": "candidate",
+      "optimized_path": "phase_02/02_02.webp",
+      "source": "a_cinematic_high_detail_abstract_sci_fi_scene_a.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_02/02_02.webp",
+      "site": {
+        "decision": "published",
+        "id": "cin-energy-trail",
+        "public": "/assets/cinematic/cin-energy-trail-{480,800,1200,1672}.webp",
+        "scenes": [
+          3,
+          6
+        ]
+      }
+    },
+    {
+      "phase": "2",
+      "slot": "3",
+      "source_id": "13",
+      "status": "candidate",
+      "optimized_path": "phase_02/02_03.webp",
+      "source": "a_cinematic_abstract_sci_fi_scene_a_dark_deep_nav.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_02/02_03.webp",
+      "site": {
+        "decision": "published",
+        "id": "cin-energy-swirl",
+        "public": "/assets/cinematic/cin-energy-swirl-{480,800,1200,1672}.webp",
+        "scenes": [
+          3
+        ]
+      }
+    },
+    {
+      "phase": "2",
+      "slot": "4",
+      "source_id": "109",
+      "status": "candidate",
+      "optimized_path": "phase_02/02_04.webp",
+      "source": "a_high_detail_3d_cgi_digital_neon_energy_ring_scen.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_02/02_04.webp",
+      "site": {
+        "decision": "published",
+        "id": "cin-energy-ring",
+        "public": "/assets/cinematic/cin-energy-ring-{480,800,1200,1672}.webp",
+        "scenes": [
+          9
+        ]
+      }
+    },
+    {
+      "phase": "2",
+      "slot": "5",
+      "source_id": "",
+      "status": "candidate",
+      "optimized_path": "",
+      "source": "a_cinematic_ultra_minimalist_space_like_scene_a.png",
+      "note": "New spark frame; provisional slot",
+      "path": "assets/candidates/phase_02/02_05.webp",
+      "site": {
+        "decision": "published",
+        "id": "cin-spark-magenta",
+        "public": "/assets/cinematic/cin-spark-magenta-{480,800,1200,1672}.webp",
+        "scenes": [
+          2
+        ]
+      }
+    },
+    {
+      "phase": "2",
+      "slot": "6",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "2",
+      "slot": "7",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "2",
+      "slot": "8",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "3",
+      "slot": "1",
+      "source_id": "112",
+      "status": "candidate",
+      "optimized_path": "phase_03/03_01.webp",
+      "source": "a_high_detail_cinematic_3d_render_of_the_alderwell.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_03/03_01.webp",
+      "site": {
+        "decision": "published",
+        "id": "cin-logo-hero",
+        "public": "/assets/cinematic/cin-logo-hero-{480,800,1200,1672}.webp",
+        "scenes": [
+          5
+        ]
+      }
+    },
+    {
+      "phase": "3",
+      "slot": "2",
+      "source_id": "7",
+      "status": "candidate",
+      "optimized_path": "phase_03/03_02.webp",
+      "source": "a_cinematic_3d_logo_scene_a_large_glowing_styliz.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_03/03_02.webp",
+      "site": {
+        "decision": "blocked",
+        "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05)."
+      }
+    },
+    {
+      "phase": "3",
+      "slot": "3",
+      "source_id": "36",
+      "status": "candidate",
+      "optimized_path": "phase_03/03_03.webp",
+      "source": "a_cinematic_high_detail_3d_neon_studio_scene_a_c.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_03/03_03.webp",
+      "site": {
+        "decision": "blocked",
+        "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05)."
+      }
+    },
+    {
+      "phase": "3",
+      "slot": "4",
+      "source_id": "120",
+      "status": "candidate",
+      "optimized_path": "phase_03/03_04.webp",
+      "source": "a_high_resolution_glossy_3d_neon_styled_logo_on_a.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_03/03_04.webp",
+      "site": {
+        "decision": "published",
+        "id": "cin-logo-close",
+        "public": "/assets/cinematic/cin-logo-close-{480,800,1200,1536}.webp",
+        "scenes": [
+          16
+        ]
+      }
+    },
+    {
+      "phase": "3",
+      "slot": "5",
+      "source_id": "",
+      "status": "correction",
+      "optimized_path": "",
+      "source": "a_cinematic_3d_neon_logo_scene_a_dark_nearly_bla.png",
+      "note": "Logo geometry differs from original",
+      "path": "review/phase_03/03_05.webp",
+      "site": {
+        "decision": "review-only"
+      }
+    },
+    {
+      "phase": "3",
+      "slot": "6",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "3",
+      "slot": "7",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "3",
+      "slot": "8",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "4",
+      "slot": "1",
+      "source_id": "42",
+      "status": "candidate",
+      "optimized_path": "phase_04/04_01.webp",
+      "source": "a_cinematic_high_detail_3d_style_scene_in_alderwe.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_04/04_01.webp",
+      "site": {
+        "decision": "published",
+        "id": "cin-portal-path",
+        "public": "/assets/cinematic/cin-portal-path-{480,800,1200,1672}.webp",
+        "scenes": [
+          8
+        ]
+      }
+    },
+    {
+      "phase": "4",
+      "slot": "2",
+      "source_id": "67",
+      "status": "candidate",
+      "optimized_path": "phase_04/04_02.webp",
+      "source": "a_cinematic_sci_fi_digital_scene_a_glowing_tunnel.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_04/04_02.webp",
+      "site": {
+        "decision": "blocked",
+        "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05)."
+      }
+    },
+    {
+      "phase": "4",
+      "slot": "3",
+      "source_id": "57",
+      "status": "candidate",
+      "optimized_path": "phase_04/04_03.webp",
+      "source": "a_cinematic_neon_sci_fi_digital_artwork_a_glowing.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_04/04_03.webp",
+      "site": {
+        "decision": "blocked",
+        "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05)."
+      }
+    },
+    {
+      "phase": "4",
+      "slot": "4",
+      "source_id": "29",
+      "status": "candidate",
+      "optimized_path": "phase_04/04_04.webp",
+      "source": "a_cinematic_futuristic_sci_fi_3d_scene_the_orbit.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_04/04_04.webp",
+      "site": {
+        "decision": "blocked",
+        "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05)."
+      }
+    },
+    {
+      "phase": "4",
+      "slot": "5",
+      "source_id": "107",
+      "status": "candidate",
+      "optimized_path": "phase_04/04_05.webp",
+      "source": "a_futuristic_neon_digital_3d_render_a_dark_deep_s.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_04/04_05.webp",
+      "site": {
+        "decision": "published",
+        "id": "cin-logo-ring",
+        "public": "/assets/cinematic/cin-logo-ring-{480,800,1200,1672}.webp",
+        "scenes": [
+          36
+        ]
+      }
+    },
+    {
+      "phase": "4",
+      "slot": "6",
+      "source_id": "111",
+      "status": "candidate",
+      "optimized_path": "phase_04/04_06.webp",
+      "source": "a_high_detail_3d_sci_fi_abstract_scene_the_centra.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_04/04_06.webp",
+      "site": {
+        "decision": "blocked",
+        "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05)."
+      }
+    },
+    {
+      "phase": "4",
+      "slot": "7",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "4",
+      "slot": "8",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "4",
+      "slot": "9",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "4",
+      "slot": "10",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "5",
+      "slot": "1",
+      "source_id": "10",
+      "status": "candidate",
+      "optimized_path": "phase_05/05_01.webp",
+      "source": "a_cinematic_3d_sci_fi_digital_scene_the_glowing_o.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_05/05_01.webp",
+      "site": {
+        "decision": "blocked",
+        "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05)."
+      }
+    },
+    {
+      "phase": "5",
+      "slot": "2",
+      "source_id": "106",
+      "status": "candidate",
+      "optimized_path": "phase_05/05_02.webp",
+      "source": "a_futuristic_3d_digital_render_in_a_dark_purple_bl.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_05/05_02.webp",
+      "site": {
+        "decision": "blocked",
+        "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05)."
+      }
+    },
+    {
+      "phase": "5",
+      "slot": "3",
+      "source_id": "113",
+      "status": "candidate",
+      "optimized_path": "phase_05/05_03.webp",
+      "source": "a_high_detail_futuristic_3d_sci_fi_render_the_orb.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_05/05_03.webp",
+      "site": {
+        "decision": "blocked",
+        "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05)."
+      }
+    },
+    {
+      "phase": "5",
+      "slot": "4",
+      "source_id": "92",
+      "status": "candidate",
+      "optimized_path": "phase_05/05_04.webp",
+      "source": "a_clean_transparent_background_png_checkerboard_t.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_05/05_04.webp",
+      "site": {
+        "decision": "published",
+        "id": "cin-swoosh",
+        "public": "/assets/cinematic/cin-swoosh-{480,800,1200,1536}.webp",
+        "scenes": [
+          13,
+          16
+        ]
+      }
+    },
+    {
+      "phase": "5",
+      "slot": "5",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "5",
+      "slot": "6",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "5",
+      "slot": "7",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "5",
+      "slot": "8",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "6",
+      "slot": "1",
+      "source_id": "3",
+      "status": "candidate",
+      "optimized_path": "phase_06/06_01.webp",
+      "source": "a_cinematic_3d_digital_studio_scene_a_glossy_dark.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_06/06_01.webp",
+      "site": {
+        "decision": "blocked",
+        "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05)."
+      }
+    },
+    {
+      "phase": "6",
+      "slot": "2",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "6",
+      "slot": "3",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "6",
+      "slot": "4",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "6",
+      "slot": "5",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "6",
+      "slot": "6",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "6",
+      "slot": "7",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "6",
+      "slot": "8",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "6",
+      "slot": "9",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "7",
+      "slot": "1",
+      "source_id": "84",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_01.webp",
+      "source": "a_clean_photorealistic_product_still_life_scene_i.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_01.webp",
+      "site": {
+        "decision": "published",
+        "id": "velmora-01",
+        "public": "/assets/portfolio/velmora-01-{480,800,1122}.webp",
+        "scenes": [
+          17
+        ]
+      }
+    },
+    {
+      "phase": "7",
+      "slot": "2",
+      "source_id": "129",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_02.webp",
+      "source": "a_photorealistic_luxury_skincare_product_still_lif.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_02.webp",
+      "site": {
+        "decision": "published",
+        "id": "velmora-02",
+        "public": "/assets/portfolio/velmora-02-{480,800,1200,1672}.webp",
+        "scenes": [
+          17
+        ]
+      }
+    },
+    {
+      "phase": "7",
+      "slot": "3",
+      "source_id": "127",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_03.webp",
+      "source": "a_photorealistic_close_up_beauty_skincare_scene_a.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_03.webp",
+      "site": {
+        "decision": "published",
+        "id": "velmora-03",
+        "public": "/assets/portfolio/velmora-03-{480,800,1122}.webp",
+        "scenes": [
+          17
+        ]
+      }
+    },
+    {
+      "phase": "7",
+      "slot": "4",
+      "source_id": "116",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_04.webp",
+      "source": "a_high_end_product_photography_scene_a_serene_na.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_04.webp",
+      "site": {
+        "decision": "published",
+        "id": "velmora-04",
+        "public": "/assets/portfolio/velmora-04-{480,800,1200,1672}.webp",
+        "scenes": [
+          17
+        ]
+      }
+    },
+    {
+      "phase": "7",
+      "slot": "5",
+      "source_id": "130",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_05.webp",
+      "source": "a_photorealistic_studio_lit_product_still_life_on.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_05.webp",
+      "site": {
+        "decision": "published",
+        "id": "velmora-05",
+        "public": "/assets/portfolio/velmora-05-{480,800,1122}.webp",
+        "scenes": [
+          17
+        ]
+      }
+    },
+    {
+      "phase": "7",
+      "slot": "6",
+      "source_id": "123",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_06.webp",
+      "source": "a_hyper_realistic_cinematic_restaurant_food_photo.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_06.webp",
+      "site": {
+        "decision": "published",
+        "id": "ember-oak-01",
+        "public": "/assets/portfolio/ember-oak-01-{480,800,1122}.webp",
+        "scenes": [
+          18
+        ]
+      }
+    },
+    {
+      "phase": "7",
+      "slot": "7",
+      "source_id": "15",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_07.webp",
+      "source": "a_cinematic_close_up_restaurant_kitchen_scene_a_f.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_07.webp",
+      "site": {
+        "decision": "published",
+        "id": "ember-oak-02",
+        "public": "/assets/portfolio/ember-oak-02-{480,800,1122}.webp",
+        "scenes": [
+          18
+        ]
+      }
+    },
+    {
+      "phase": "7",
+      "slot": "8",
+      "source_id": "133",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_08.webp",
+      "source": "a_richly_lit_moody_interior_restaurant_scene_ups.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_08.webp",
+      "site": {
+        "decision": "published",
+        "id": "ember-oak-03",
+        "public": "/assets/portfolio/ember-oak-03-{480,800,1122}.webp",
+        "scenes": [
+          18
+        ]
+      }
+    },
+    {
+      "phase": "7",
+      "slot": "9",
+      "source_id": "140",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_09.webp",
+      "source": "a_warm_cinematic_restaurant_scene_a_cozy_upscal.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_09.webp",
+      "site": {
+        "decision": "published",
+        "id": "ember-oak-04",
+        "public": "/assets/portfolio/ember-oak-04-{480,800,1122}.webp",
+        "scenes": [
+          18
+        ]
+      }
+    },
+    {
+      "phase": "7",
+      "slot": "10",
+      "source_id": "101",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_10.webp",
+      "source": "a_close_up_cinematic_studio_tabletop_food_packagi.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_10.webp",
+      "site": {
+        "decision": "published",
+        "id": "ember-oak-05",
+        "public": "/assets/portfolio/ember-oak-05-{480,800,1122}.webp",
+        "scenes": [
+          18
+        ]
+      }
+    },
+    {
+      "phase": "7",
+      "slot": "11",
+      "source_id": "72",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_11.webp",
+      "source": "a_cinematic_urban_streetwear_portrait_advertisemen.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_11.webp",
+      "site": {
+        "decision": "published",
+        "id": "northvale-01",
+        "public": "/assets/portfolio/northvale-01-{480,800,1122}.webp",
+        "scenes": [
+          19
+        ]
+      }
+    },
+    {
+      "phase": "7",
+      "slot": "12",
+      "source_id": "60",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_12.webp",
+      "source": "a_cinematic_outdoor_fashion_portrait_in_a_modern_c.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_12.webp",
+      "site": {
+        "decision": "published",
+        "id": "northvale-02",
+        "public": "/assets/portfolio/northvale-02-{480,800,1122}.webp",
+        "scenes": [
+          19
+        ]
+      }
+    },
+    {
+      "phase": "7",
+      "slot": "13",
+      "source_id": "102",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_13.webp",
+      "source": "a_crisp_cinematic_street_style_photo_of_a_single.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_13.webp",
+      "site": {
+        "decision": "published",
+        "id": "northvale-03",
+        "public": "/assets/portfolio/northvale-03-{480,800,1122}.webp",
+        "scenes": [
+          19
+        ]
+      }
+    },
+    {
+      "phase": "7",
+      "slot": "14",
+      "source_id": "126",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_14.webp",
+      "source": "a_minimalist_studio_product_photo_scene_a_modern.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_14.webp",
+      "site": {
+        "decision": "published",
+        "id": "northvale-04",
+        "public": "/assets/portfolio/northvale-04-{480,800,1122}.webp",
+        "scenes": [
+          19
+        ]
+      }
+    },
+    {
+      "phase": "7",
+      "slot": "15",
+      "source_id": "118",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_15.webp",
+      "source": "a_high_quality_fashion_portrait_scene_a_young_adu.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_15.webp",
+      "site": {
+        "decision": "published",
+        "id": "northvale-05",
+        "public": "/assets/portfolio/northvale-05-{480,800,1122}.webp",
+        "scenes": [
+          19
+        ]
+      }
+    },
+    {
+      "phase": "7",
+      "slot": "16",
+      "source_id": "64",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_16.webp",
+      "source": "a_cinematic_product_studio_shot_of_a_matte_black_o.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_16.webp",
+      "site": {
+        "decision": "published",
+        "id": "axent-01",
+        "public": "/assets/portfolio/axent-01-{480,800,1200,1672}.webp",
+        "scenes": [
+          20
+        ]
+      }
+    },
+    {
+      "phase": "7",
+      "slot": "17",
+      "source_id": "105",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_17.webp",
+      "source": "a_dramatic_product_shot_scene_close_up_of_matte_b.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_17.webp",
+      "site": {
+        "decision": "published",
+        "id": "axent-02",
+        "public": "/assets/portfolio/axent-02-{480,800,1200,1672}.webp",
+        "scenes": [
+          20
+        ]
+      }
+    },
+    {
+      "phase": "7",
+      "slot": "18",
+      "source_id": "61",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_18.webp",
+      "source": "a_cinematic_photorealistic_product_shot_scene_a.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_18.webp",
+      "site": {
+        "decision": "published",
+        "id": "axent-03",
+        "public": "/assets/portfolio/axent-03-{480,800,1200,1672}.webp",
+        "scenes": [
+          20
+        ]
+      }
+    },
+    {
+      "phase": "7",
+      "slot": "19",
+      "source_id": "108",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_19.webp",
+      "source": "a_high_contrast_cinematic_product_shot_of_over_ea.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_19.webp",
+      "site": {
+        "decision": "published",
+        "id": "axent-04",
+        "public": "/assets/portfolio/axent-04-{480,800,1200,1672}.webp",
+        "scenes": [
+          20
+        ]
+      }
+    },
+    {
+      "phase": "7",
+      "slot": "20",
+      "source_id": "131",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_20.webp",
+      "source": "a_polished_product_advertisement_scene_a_close_w.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_20.webp",
+      "site": {
+        "decision": "published",
+        "id": "axent-05",
+        "public": "/assets/portfolio/axent-05-{480,800,1200,1672}.webp",
+        "scenes": [
+          20
+        ]
+      }
+    },
+    {
+      "phase": "7",
+      "slot": "21",
+      "source_id": "139",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_21.webp",
+      "source": "a_stunning_wideshot_exterior_of_a_modern_luxury_hi.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_21.webp",
+      "site": {
+        "decision": "published",
+        "id": "westhaven-01",
+        "public": "/assets/portfolio/westhaven-01-{480,800,1200,1672}.webp",
+        "scenes": [
+          21
+        ]
+      }
+    },
+    {
+      "phase": "7",
+      "slot": "22",
+      "source_id": "1",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_22.webp",
+      "source": "a_bright_luxurious_modern_living_room_interior_in.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_22.webp",
+      "site": {
+        "decision": "published",
+        "id": "westhaven-02",
+        "public": "/assets/portfolio/westhaven-02-{480,800,1200,1672}.webp",
+        "scenes": [
+          21
+        ]
+      }
+    },
+    {
+      "phase": "7",
+      "slot": "23",
+      "source_id": "",
+      "status": "candidate",
+      "optimized_path": "",
+      "source": "a_wide_cinematic_aerial_drone_view_of_the_same_mo.png",
+      "note": "New candidate; verify property continuity",
+      "path": "assets/candidates/phase_07/07_23.webp",
+      "site": {
+        "decision": "published",
+        "id": "westhaven-03",
+        "public": "/assets/portfolio/westhaven-03-{480,800,1200,1672}.webp",
+        "scenes": [
+          21
+        ]
+      }
+    },
+    {
+      "phase": "7",
+      "slot": "24",
+      "source_id": "115",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_24.webp",
+      "source": "a_high_end_modern_luxury_estate_exterior_at_golden.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_24.webp",
+      "site": {
+        "decision": "published",
+        "id": "westhaven-04",
+        "public": "/assets/portfolio/westhaven-04-{480,800,1200,1672}.webp",
+        "scenes": [
+          21
+        ]
+      }
+    },
+    {
+      "phase": "7",
+      "slot": "25",
+      "source_id": "16",
+      "status": "correction",
+      "optimized_path": "phase_07/07_25.webp",
+      "source": "a_cinematic_commercial_gym_fitness_branding_photo.png",
+      "note": "Prior audit correction required",
+      "path": "review/phase_07/07_25.webp",
+      "site": {
+        "decision": "review-only"
+      }
+    },
+    {
+      "phase": "7",
+      "slot": "26",
+      "source_id": "103",
+      "status": "correction",
+      "optimized_path": "phase_07/07_26.webp",
+      "source": "a_dramatic_cinematic_gym_brand_photoshoot_scene.png",
+      "note": "Prior audit correction required",
+      "path": "review/phase_07/07_26.webp",
+      "site": {
+        "decision": "review-only"
+      }
+    },
+    {
+      "phase": "7",
+      "slot": "27",
+      "source_id": "104",
+      "status": "correction",
+      "optimized_path": "phase_07/07_27.webp",
+      "source": "a_dramatic_high_detail_promotional_gym_athletic_s.png",
+      "note": "Prior audit correction required",
+      "path": "review/phase_07/07_27.webp",
+      "site": {
+        "decision": "review-only"
+      }
+    },
+    {
+      "phase": "7",
+      "slot": "28",
+      "source_id": "63",
+      "status": "correction",
+      "optimized_path": "phase_07/07_28.webp",
+      "source": "a_cinematic_product_still_life_gym_scene_a_close.png",
+      "note": "Prior audit correction required",
+      "path": "review/phase_07/07_28.webp",
+      "site": {
+        "decision": "review-only"
+      }
+    },
+    {
+      "phase": "7",
+      "slot": "29",
+      "source_id": "125",
+      "status": "correction",
+      "optimized_path": "phase_07/07_29.webp",
+      "source": "a_luxurious_product_advertisement_scene_close_up.png",
+      "note": "Prior audit correction required",
+      "path": "review/phase_07/07_29.webp",
+      "site": {
+        "decision": "review-only"
+      }
+    },
+    {
+      "phase": "7",
+      "slot": "30",
+      "source_id": "",
+      "status": "correction",
+      "optimized_path": "",
+      "source": "a_hyper_realistic_close_up_luxury_product_shot_th.png",
+      "note": "Verify watch geometry and dial consistency",
+      "path": "review/phase_07/07_30.webp",
+      "site": {
+        "decision": "review-only"
+      }
+    },
+    {
+      "phase": "7",
+      "slot": "31",
+      "source_id": "",
+      "status": "correction",
+      "optimized_path": "",
+      "source": "a_cinematic_ultra_detailed_luxury_lifestyle_close.png",
+      "note": "Verify watch geometry and dial consistency",
+      "path": "review/phase_07/07_31.webp",
+      "site": {
+        "decision": "review-only"
+      }
+    },
+    {
+      "phase": "7",
+      "slot": "32",
+      "source_id": "",
+      "status": "correction",
+      "optimized_path": "",
+      "source": "a_luxurious_product_still_life_scene_a_close_up.png",
+      "note": "Verify watch geometry and dial consistency",
+      "path": "review/phase_07/07_32.webp",
+      "site": {
+        "decision": "review-only"
+      }
+    },
+    {
+      "phase": "7",
+      "slot": "33",
+      "source_id": "77",
+      "status": "correction",
+      "optimized_path": "phase_07/07_33.webp",
+      "source": "a_clean_high_end_ui_product_screenshot_of_a_saas.png",
+      "note": "Prior audit correction required",
+      "path": "review/phase_07/07_33.webp",
+      "site": {
+        "decision": "review-only"
+      }
+    },
+    {
+      "phase": "7",
+      "slot": "34",
+      "source_id": "83",
+      "status": "correction",
+      "optimized_path": "phase_07/07_34.webp",
+      "source": "a_clean_modern_saas_dashboard_screenshot_for_cla.png",
+      "note": "Prior audit correction required",
+      "path": "review/phase_07/07_34.webp",
+      "site": {
+        "decision": "review-only"
+      }
+    },
+    {
+      "phase": "7",
+      "slot": "35",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "7",
+      "slot": "36",
+      "source_id": "73",
+      "status": "correction",
+      "optimized_path": "phase_07/07_36.webp",
+      "source": "a_clean_bright_product_landing_style_promotional.png",
+      "note": "Prior audit correction required",
+      "path": "review/phase_07/07_36.webp",
+      "site": {
+        "decision": "review-only"
+      }
+    },
+    {
+      "phase": "8",
+      "slot": "1",
+      "source_id": "37",
+      "status": "candidate",
+      "optimized_path": "phase_08/08_01.webp",
+      "source": "a_cinematic_high_detail_3d_neon_tech_scene_a_sle.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_08/08_01.webp",
+      "site": {
+        "decision": "blocked",
+        "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05)."
+      }
+    },
+    {
+      "phase": "8",
+      "slot": "2",
+      "source_id": "14",
+      "status": "candidate",
+      "optimized_path": "phase_08/08_02.webp",
+      "source": "a_cinematic_cinematic_sci_fi_studio_scene_continu.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_08/08_02.webp",
+      "site": {
+        "decision": "blocked",
+        "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05)."
+      }
+    },
+    {
+      "phase": "8",
+      "slot": "3",
+      "source_id": "55",
+      "status": "candidate",
+      "optimized_path": "phase_08/08_03.webp",
+      "source": "a_cinematic_neon_lit_creative_editing_studio_scen.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_08/08_03.webp",
+      "site": {
+        "decision": "blocked",
+        "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05)."
+      }
+    },
+    {
+      "phase": "8",
+      "slot": "4",
+      "source_id": "56",
+      "status": "candidate",
+      "optimized_path": "phase_08/08_04.webp",
+      "source": "a_cinematic_neon_lit_creative_office_scene_for_al.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_08/08_04.webp",
+      "site": {
+        "decision": "published",
+        "id": "svc-web-team",
+        "public": "/assets/services/svc-web-team-{480,800,1200,1672}.webp",
+        "scenes": [
+          33
+        ]
+      }
+    },
+    {
+      "phase": "8",
+      "slot": "5",
+      "source_id": "47",
+      "status": "candidate",
+      "optimized_path": "phase_08/08_05.webp",
+      "source": "a_cinematic_high_detail_studio_desk_workspace_for.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_08/08_05.webp",
+      "site": {
+        "decision": "published",
+        "id": "svc-web-desk",
+        "public": "/assets/services/svc-web-desk-{480,800,1200,1672}.webp",
+        "scenes": [
+          27,
+          33
+        ]
+      }
+    },
+    {
+      "phase": "8",
+      "slot": "6",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "8",
+      "slot": "7",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "8",
+      "slot": "8",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "9",
+      "slot": "1",
+      "source_id": "",
+      "status": "correction",
+      "optimized_path": "",
+      "source": "a_polished_desktop_browser_screenshot_hero_landi.png",
+      "note": "Desktop/mobile branding mismatch and unsupported claims",
+      "path": "review/phase_09/09_01.webp",
+      "site": {
+        "decision": "review-only"
+      }
+    },
+    {
+      "phase": "9",
+      "slot": "2",
+      "source_id": "",
+      "status": "correction",
+      "optimized_path": "",
+      "source": "a_realistic_product_mockup_a_close_up_smartphone.png",
+      "note": "Desktop/mobile branding mismatch and unsupported claims",
+      "path": "review/phase_09/09_02.webp",
+      "site": {
+        "decision": "review-only"
+      }
+    },
+    {
+      "phase": "9",
+      "slot": "3",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "9",
+      "slot": "4",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "9",
+      "slot": "5",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "9",
+      "slot": "6",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "9",
+      "slot": "7",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "9",
+      "slot": "8",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "9",
+      "slot": "9",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "9",
+      "slot": "10",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "9",
+      "slot": "11",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "9",
+      "slot": "12",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "9",
+      "slot": "13",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "9",
+      "slot": "14",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "9",
+      "slot": "15",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "9",
+      "slot": "16",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "10",
+      "slot": "1",
+      "source_id": "20",
+      "status": "candidate",
+      "optimized_path": "phase_10/10_01.webp",
+      "source": "a_cinematic_futuristic_3d_digital_shop_scene_in_a.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_10/10_01.webp",
+      "site": {
+        "decision": "blocked",
+        "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05)."
+      }
+    },
+    {
+      "phase": "10",
+      "slot": "2",
+      "source_id": "21",
+      "status": "candidate",
+      "optimized_path": "phase_10/10_02.webp",
+      "source": "a_cinematic_futuristic_3d_digital_shop_scene_in_t.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_10/10_02.webp",
+      "site": {
+        "decision": "blocked",
+        "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05)."
+      }
+    },
+    {
+      "phase": "10",
+      "slot": "3",
+      "source_id": "54",
+      "status": "candidate",
+      "optimized_path": "phase_10/10_03.webp",
+      "source": "a_cinematic_neon_lit_3d_studio_scene_for_alderwel.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_10/10_03.webp",
+      "site": {
+        "decision": "blocked",
+        "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05)."
+      }
+    },
+    {
+      "phase": "10",
+      "slot": "4",
+      "source_id": "51",
+      "status": "candidate",
+      "optimized_path": "phase_10/10_04.webp",
+      "source": "a_cinematic_neon_3d_scene_a_sleek_futuristic_di.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_10/10_04.webp",
+      "site": {
+        "decision": "blocked",
+        "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05)."
+      }
+    },
+    {
+      "phase": "10",
+      "slot": "5",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "10",
+      "slot": "6",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "10",
+      "slot": "7",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "10",
+      "slot": "8",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "11",
+      "slot": "1",
+      "source_id": "32",
+      "status": "candidate",
+      "optimized_path": "phase_11/11_01.webp",
+      "source": "a_cinematic_futuristic_studio_scene_a_sleek_lapt.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_11/11_01.webp",
+      "site": {
+        "decision": "blocked",
+        "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05)."
+      }
+    },
+    {
+      "phase": "11",
+      "slot": "2",
+      "source_id": "46",
+      "status": "candidate",
+      "optimized_path": "phase_11/11_02.webp",
+      "source": "a_cinematic_high_detail_promotional_scene_a_slee.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_11/11_02.webp",
+      "site": {
+        "decision": "blocked",
+        "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05)."
+      }
+    },
+    {
+      "phase": "11",
+      "slot": "3",
+      "source_id": "62",
+      "status": "candidate",
+      "optimized_path": "phase_11/11_03.webp",
+      "source": "a_cinematic_product_photography_studio_scene_for.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_11/11_03.webp",
+      "site": {
+        "decision": "published",
+        "id": "svc-photo-set",
+        "public": "/assets/services/svc-photo-set-{480,800,1200,1672}.webp",
+        "scenes": [
+          34
+        ]
+      }
+    },
+    {
+      "phase": "11",
+      "slot": "4",
+      "source_id": "114",
+      "status": "candidate",
+      "optimized_path": "phase_11/11_04.webp",
+      "source": "a_high_end_commercial_product_photography_studio_s.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_11/11_04.webp",
+      "site": {
+        "decision": "blocked",
+        "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05)."
+      }
+    },
+    {
+      "phase": "11",
+      "slot": "5",
+      "source_id": "45",
+      "status": "candidate",
+      "optimized_path": "phase_11/11_05.webp",
+      "source": "a_cinematic_high_detail_production_studio_scene_f.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_11/11_05.webp",
+      "site": {
+        "decision": "published",
+        "id": "svc-film-set",
+        "public": "/assets/services/svc-film-set-{480,800,1200,1672}.webp",
+        "scenes": [
+          34
+        ]
+      }
+    },
+    {
+      "phase": "11",
+      "slot": "6",
+      "source_id": "69",
+      "status": "candidate",
+      "optimized_path": "phase_11/11_06.webp",
+      "source": "a_cinematic_ultra_detailed_3d_cg_scene_of_a_futur.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_11/11_06.webp",
+      "site": {
+        "decision": "published",
+        "id": "svc-studio-wall",
+        "public": "/assets/services/svc-studio-wall-{480,800,1200,1672}.webp",
+        "scenes": [
+          32
+        ]
+      }
+    },
+    {
+      "phase": "11",
+      "slot": "7",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "11",
+      "slot": "8",
+      "source_id": "145",
+      "status": "candidate",
+      "optimized_path": "phase_11/11_08.webp",
+      "source": "cinematic_3d_digital_marketing_studio_scene_a_fu.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_11/11_08.webp",
+      "site": {
+        "decision": "blocked",
+        "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05)."
+      }
+    },
+    {
+      "phase": "12",
+      "slot": "1",
+      "source_id": "52",
+      "status": "candidate",
+      "optimized_path": "phase_12/12_01.webp",
+      "source": "a_cinematic_neon_3d_scene_the_orbit_a_style_a_l.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_12/12_01.webp",
+      "site": {
+        "decision": "blocked",
+        "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05)."
+      }
+    },
+    {
+      "phase": "12",
+      "slot": "2",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    },
+    {
+      "phase": "12",
+      "slot": "3",
+      "source_id": "39",
+      "status": "candidate",
+      "optimized_path": "phase_12/12_03.webp",
+      "source": "a_cinematic_high_detail_3d_sci_fi_landscape_scene.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_12/12_03.webp",
+      "site": {
+        "decision": "published",
+        "id": "cin-return",
+        "public": "/assets/cinematic/cin-return-{480,800,1200,1672}.webp",
+        "scenes": [
+          37
+        ]
+      }
+    },
+    {
+      "phase": "12",
+      "slot": "4",
+      "source_id": "25",
+      "status": "candidate",
+      "optimized_path": "phase_12/12_04.webp",
+      "source": "a_cinematic_futuristic_dark_studio_background_a_d.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_12/12_04.webp",
+      "site": {
+        "decision": "published",
+        "id": "cin-backdrop",
+        "public": "/assets/cinematic/cin-backdrop-{480,800,1200,1672}.webp",
+        "scenes": [
+          36,
+          37
+        ]
+      }
+    },
+    {
+      "phase": "12",
+      "slot": "5",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": "",
+      "site": {
+        "decision": "missing — code fallback"
+      }
+    }
+  ],
+  "videos": [
+    {
+      "id": "V01-take-1",
+      "source": "Energy_spark_reveals_logo_26203f9e.mp4",
+      "path": "review/v01-take-1.mp4",
+      "status": "correction",
+      "note": "640x360; 8 seconds; alternate logo geometry and visible watermark; muted optimized review copy"
+    },
+    {
+      "id": "V01-take-2",
+      "source": "Energy_spark_reveals_logo_75200216.mp4",
+      "path": "review/v01-take-2.mp4",
+      "status": "correction",
+      "note": "640x360; 8 seconds; alternate logo geometry and visible watermark; muted optimized review copy"
+    }
+  ],
+  "brand_references": [
+    "assets/brand/facebook-cover(1).webp",
+    "assets/brand/profile-1080(1).webp"
+  ],
+  "site_registry": "src/data/site/assets.generated.json (generated by npm run assets:build)",
+  "updated": "2026-12-04"
+}

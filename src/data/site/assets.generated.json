@@ -1,0 +1,1872 @@
+{
+  "assets": {
+    "brand-lockup": {
+      "id": "brand-lockup",
+      "group": "brand",
+      "source": "assets/candidates/phase_01/01_01.webp",
+      "base": "/assets/brand/brand-lockup",
+      "width": 1640,
+      "height": 624,
+      "widths": [
+        480,
+        800,
+        1200,
+        1640
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 6864
+        },
+        {
+          "width": 800,
+          "bytes": 11640
+        },
+        {
+          "width": 1200,
+          "bytes": 18056
+        },
+        {
+          "width": 1640,
+          "bytes": 31454
+        }
+      ],
+      "color": "#080818",
+      "alt": "Alderwell Creative logo: the folded-ribbon Orbit-A beside the wordmark",
+      "scenes": [
+        4,
+        36
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Original brand reference (Facebook cover)."
+    },
+    "brand-roundel": {
+      "id": "brand-roundel",
+      "group": "brand",
+      "source": "assets/candidates/phase_01/01_02.webp",
+      "base": "/assets/brand/brand-roundel",
+      "width": 1080,
+      "height": 1080,
+      "widths": [
+        480,
+        800,
+        1080
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 15152
+        },
+        {
+          "width": 800,
+          "bytes": 25772
+        },
+        {
+          "width": 1080,
+          "bytes": 37282
+        }
+      ],
+      "color": "#080818",
+      "alt": "Alderwell Creative roundel: the Orbit-A above the wordmark inside a glowing ring",
+      "scenes": [
+        4,
+        16,
+        36
+      ],
+      "status": "approved",
+      "priority": "high",
+      "note": "Original brand reference (profile image)."
+    },
+    "cin-spark-white": {
+      "id": "cin-spark-white",
+      "group": "cinematic",
+      "source": "assets/candidates/phase_02/02_01.webp",
+      "base": "/assets/cinematic/cin-spark-white",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 1066
+        },
+        {
+          "width": 800,
+          "bytes": 2308
+        },
+        {
+          "width": 1200,
+          "bytes": 4448
+        },
+        {
+          "width": 1672,
+          "bytes": 9004
+        }
+      ],
+      "color": "#080808",
+      "alt": "",
+      "scenes": [
+        1
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Decorative. No logo."
+    },
+    "cin-spark-magenta": {
+      "id": "cin-spark-magenta",
+      "group": "cinematic",
+      "source": "assets/candidates/phase_02/02_05.webp",
+      "base": "/assets/cinematic/cin-spark-magenta",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 964
+        },
+        {
+          "width": 800,
+          "bytes": 2192
+        },
+        {
+          "width": 1200,
+          "bytes": 4026
+        },
+        {
+          "width": 1672,
+          "bytes": 7420
+        }
+      ],
+      "color": "#080808",
+      "alt": "",
+      "scenes": [
+        2
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Decorative. No logo."
+    },
+    "cin-energy-trail": {
+      "id": "cin-energy-trail",
+      "group": "cinematic",
+      "source": "assets/candidates/phase_02/02_02.webp",
+      "base": "/assets/cinematic/cin-energy-trail",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 9648
+        },
+        {
+          "width": 800,
+          "bytes": 20774
+        },
+        {
+          "width": 1200,
+          "bytes": 36144
+        },
+        {
+          "width": 1672,
+          "bytes": 71774
+        }
+      ],
+      "color": "#080818",
+      "alt": "",
+      "scenes": [
+        3,
+        6
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Decorative. No logo."
+    },
+    "cin-energy-swirl": {
+      "id": "cin-energy-swirl",
+      "group": "cinematic",
+      "source": "assets/candidates/phase_02/02_03.webp",
+      "base": "/assets/cinematic/cin-energy-swirl",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 13692
+        },
+        {
+          "width": 800,
+          "bytes": 29822
+        },
+        {
+          "width": 1200,
+          "bytes": 52644
+        },
+        {
+          "width": 1672,
+          "bytes": 106256
+        }
+      ],
+      "color": "#080818",
+      "alt": "",
+      "scenes": [
+        3
+      ],
+      "status": "approved",
+      "priority": "high",
+      "note": "Decorative. No logo."
+    },
+    "cin-energy-ring": {
+      "id": "cin-energy-ring",
+      "group": "cinematic",
+      "source": "assets/candidates/phase_02/02_04.webp",
+      "base": "/assets/cinematic/cin-energy-ring",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 12848
+        },
+        {
+          "width": 800,
+          "bytes": 28940
+        },
+        {
+          "width": 1200,
+          "bytes": 51372
+        },
+        {
+          "width": 1672,
+          "bytes": 102024
+        }
+      ],
+      "color": "#080818",
+      "alt": "",
+      "scenes": [
+        9
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Decorative ring of light. No logo."
+    },
+    "cin-logo-hero": {
+      "id": "cin-logo-hero",
+      "group": "cinematic",
+      "source": "assets/candidates/phase_03/03_01.webp",
+      "base": "/assets/cinematic/cin-logo-hero",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 6952
+        },
+        {
+          "width": 800,
+          "bytes": 13202
+        },
+        {
+          "width": 1200,
+          "bytes": 21900
+        },
+        {
+          "width": 1672,
+          "bytes": 39840
+        }
+      ],
+      "color": "#080808",
+      "alt": "The Alderwell Orbit-A rendered as a glowing ribbon on a reflective floor",
+      "scenes": [
+        5
+      ],
+      "status": "approved",
+      "priority": "high",
+      "note": "Logo geometry matches the original Orbit-A."
+    },
+    "cin-logo-close": {
+      "id": "cin-logo-close",
+      "group": "cinematic",
+      "source": "assets/candidates/phase_03/03_04.webp",
+      "base": "/assets/cinematic/cin-logo-close",
+      "width": 1536,
+      "height": 1024,
+      "widths": [
+        480,
+        800,
+        1200,
+        1536
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 9770
+        },
+        {
+          "width": 800,
+          "bytes": 18340
+        },
+        {
+          "width": 1200,
+          "bytes": 30116
+        },
+        {
+          "width": 1536,
+          "bytes": 42194
+        }
+      ],
+      "color": "#080808",
+      "alt": "Close view of the Alderwell Orbit-A ribbon",
+      "scenes": [
+        16
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Logo geometry matches the original Orbit-A."
+    },
+    "cin-portal-path": {
+      "id": "cin-portal-path",
+      "group": "cinematic",
+      "source": "assets/candidates/phase_04/04_01.webp",
+      "base": "/assets/cinematic/cin-portal-path",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 13646
+        },
+        {
+          "width": 800,
+          "bytes": 29164
+        },
+        {
+          "width": 1200,
+          "bytes": 49964
+        },
+        {
+          "width": 1672,
+          "bytes": 96588
+        }
+      ],
+      "color": "#180838",
+      "alt": "A glowing path winding across dark water toward a ring of light",
+      "scenes": [
+        8
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Simplified ribbon mark without the orbit; acceptable at this scale."
+    },
+    "cin-logo-ring": {
+      "id": "cin-logo-ring",
+      "group": "cinematic",
+      "source": "assets/candidates/phase_04/04_05.webp",
+      "base": "/assets/cinematic/cin-logo-ring",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 17822
+        },
+        {
+          "width": 800,
+          "bytes": 41114
+        },
+        {
+          "width": 1200,
+          "bytes": 76678
+        },
+        {
+          "width": 1672,
+          "bytes": 156182
+        }
+      ],
+      "color": "#080818",
+      "alt": "The Alderwell Orbit-A inside a ring of energy",
+      "scenes": [
+        36
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Logo geometry matches the original Orbit-A."
+    },
+    "cin-swoosh": {
+      "id": "cin-swoosh",
+      "group": "cinematic",
+      "source": "assets/candidates/phase_05/05_04.webp",
+      "base": "/assets/cinematic/cin-swoosh",
+      "width": 1536,
+      "height": 1024,
+      "widths": [
+        480,
+        800,
+        1200,
+        1536
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 5968
+        },
+        {
+          "width": 800,
+          "bytes": 11536
+        },
+        {
+          "width": 1200,
+          "bytes": 19522
+        },
+        {
+          "width": 1536,
+          "bytes": 27622
+        }
+      ],
+      "color": "#080808",
+      "alt": "",
+      "scenes": [
+        13,
+        16
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Decorative orbital swoosh from the mark."
+    },
+    "cin-return": {
+      "id": "cin-return",
+      "group": "cinematic",
+      "source": "assets/candidates/phase_12/12_03.webp",
+      "base": "/assets/cinematic/cin-return",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 15318
+        },
+        {
+          "width": 800,
+          "bytes": 31064
+        },
+        {
+          "width": 1200,
+          "bytes": 52828
+        },
+        {
+          "width": 1672,
+          "bytes": 101062
+        }
+      ],
+      "color": "#181838",
+      "alt": "The Alderwell Creative logo beside a stone ring that opens onto a sunrise",
+      "scenes": [
+        37
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Simplified ribbon mark without the orbit; wordmark correct."
+    },
+    "cin-backdrop": {
+      "id": "cin-backdrop",
+      "group": "cinematic",
+      "source": "assets/candidates/phase_12/12_04.webp",
+      "base": "/assets/cinematic/cin-backdrop",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 5438
+        },
+        {
+          "width": 800,
+          "bytes": 11096
+        },
+        {
+          "width": 1200,
+          "bytes": 18676
+        },
+        {
+          "width": 1672,
+          "bytes": 36274
+        }
+      ],
+      "color": "#080818",
+      "alt": "",
+      "scenes": [
+        36,
+        37
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Decorative backdrop. No logo."
+    },
+    "cin-passage-ring": {
+      "id": "cin-passage-ring",
+      "group": "cinematic",
+      "source": "assets/legacy/passage-ring.webp",
+      "base": "/assets/cinematic/cin-passage-ring",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 11476
+        },
+        {
+          "width": 800,
+          "bytes": 22030
+        },
+        {
+          "width": 1200,
+          "bytes": 36348
+        },
+        {
+          "width": 1672,
+          "bytes": 65956
+        }
+      ],
+      "color": "#080818",
+      "alt": "",
+      "scenes": [
+        9,
+        10
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "From the earlier asset package; Orbit-A geometry correct. Decorative in the portal sequence."
+    },
+    "cin-passage-tunnel": {
+      "id": "cin-passage-tunnel",
+      "group": "cinematic",
+      "source": "assets/legacy/passage-tunnel.webp",
+      "base": "/assets/cinematic/cin-passage-tunnel",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 11480
+        },
+        {
+          "width": 800,
+          "bytes": 22046
+        },
+        {
+          "width": 1200,
+          "bytes": 35750
+        },
+        {
+          "width": 1672,
+          "bytes": 63270
+        }
+      ],
+      "color": "#080828",
+      "alt": "",
+      "scenes": [
+        10
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "From the earlier asset package. Decorative in the portal sequence."
+    },
+    "velmora-01": {
+      "id": "velmora-01",
+      "group": "portfolio",
+      "source": "assets/candidates/phase_07/07_01.webp",
+      "base": "/assets/portfolio/velmora-01",
+      "width": 1122,
+      "height": 1402,
+      "widths": [
+        480,
+        800,
+        1122
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 23594
+        },
+        {
+          "width": 800,
+          "bytes": 49404
+        },
+        {
+          "width": 1122,
+          "bytes": 88256
+        }
+      ],
+      "color": "#a89878",
+      "alt": "Green glass serum dropper and a jar of cream on a travertine block",
+      "scenes": [
+        17
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": ""
+    },
+    "velmora-02": {
+      "id": "velmora-02",
+      "group": "portfolio",
+      "source": "assets/candidates/phase_07/07_02.webp",
+      "base": "/assets/portfolio/velmora-02",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 20200
+        },
+        {
+          "width": 800,
+          "bytes": 42864
+        },
+        {
+          "width": 1200,
+          "bytes": 75210
+        },
+        {
+          "width": 1672,
+          "bytes": 146892
+        }
+      ],
+      "color": "#a89888",
+      "alt": "Serum bottle and open cream jar on travertine with white blossoms",
+      "scenes": [
+        17
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": ""
+    },
+    "velmora-03": {
+      "id": "velmora-03",
+      "group": "portfolio",
+      "source": "assets/candidates/phase_07/07_03.webp",
+      "base": "/assets/portfolio/velmora-03",
+      "width": 1122,
+      "height": 1402,
+      "widths": [
+        480,
+        800,
+        1122
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 30136
+        },
+        {
+          "width": 800,
+          "bytes": 60214
+        },
+        {
+          "width": 1122,
+          "bytes": 100558
+        }
+      ],
+      "color": "#d8a888",
+      "alt": "A woman applying serum with a dropper in soft daylight",
+      "scenes": [
+        17
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": ""
+    },
+    "velmora-04": {
+      "id": "velmora-04",
+      "group": "portfolio",
+      "source": "assets/candidates/phase_07/07_04.webp",
+      "base": "/assets/portfolio/velmora-04",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 23022
+        },
+        {
+          "width": 800,
+          "bytes": 49400
+        },
+        {
+          "width": 1200,
+          "bytes": 86632
+        },
+        {
+          "width": 1672,
+          "bytes": 174130
+        }
+      ],
+      "color": "#787868",
+      "alt": "Serum and cream jar ringed by a splash of water",
+      "scenes": [
+        17
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": ""
+    },
+    "velmora-05": {
+      "id": "velmora-05",
+      "group": "portfolio",
+      "source": "assets/candidates/phase_07/07_05.webp",
+      "base": "/assets/portfolio/velmora-05",
+      "width": 1122,
+      "height": 1402,
+      "widths": [
+        480,
+        800,
+        1122
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 34044
+        },
+        {
+          "width": 800,
+          "bytes": 72454
+        },
+        {
+          "width": 1122,
+          "bytes": 127944
+        }
+      ],
+      "color": "#a88868",
+      "alt": "Skincare set with carton and linen pouch on a stone ledge",
+      "scenes": [
+        17
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": ""
+    },
+    "ember-oak-01": {
+      "id": "ember-oak-01",
+      "group": "portfolio",
+      "source": "assets/candidates/phase_07/07_06.webp",
+      "base": "/assets/portfolio/ember-oak-01",
+      "width": 1122,
+      "height": 1402,
+      "widths": [
+        480,
+        800,
+        1122
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 38310
+        },
+        {
+          "width": 800,
+          "bytes": 79736
+        },
+        {
+          "width": 1122,
+          "bytes": 131690
+        }
+      ],
+      "color": "#080808",
+      "alt": "A cheeseburger with fries on a dark plate in a candle-lit dining room",
+      "scenes": [
+        18
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": ""
+    },
+    "ember-oak-02": {
+      "id": "ember-oak-02",
+      "group": "portfolio",
+      "source": "assets/candidates/phase_07/07_07.webp",
+      "base": "/assets/portfolio/ember-oak-02",
+      "width": 1122,
+      "height": 1402,
+      "widths": [
+        480,
+        800,
+        1122
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 42472
+        },
+        {
+          "width": 800,
+          "bytes": 85314
+        },
+        {
+          "width": 1122,
+          "bytes": 141404
+        }
+      ],
+      "color": "#080808",
+      "alt": "A chef finishing a burger with salt beside an open flame",
+      "scenes": [
+        18
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": ""
+    },
+    "ember-oak-03": {
+      "id": "ember-oak-03",
+      "group": "portfolio",
+      "source": "assets/candidates/phase_07/07_08.webp",
+      "base": "/assets/portfolio/ember-oak-03",
+      "width": 1122,
+      "height": 1402,
+      "widths": [
+        480,
+        800,
+        1122
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 45492
+        },
+        {
+          "width": 800,
+          "bytes": 95882
+        },
+        {
+          "width": 1122,
+          "bytes": 159100
+        }
+      ],
+      "color": "#180808",
+      "alt": "Restaurant interior with rust velvet seating and brass pendant lights",
+      "scenes": [
+        18
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": ""
+    },
+    "ember-oak-04": {
+      "id": "ember-oak-04",
+      "group": "portfolio",
+      "source": "assets/candidates/phase_07/07_09.webp",
+      "base": "/assets/portfolio/ember-oak-04",
+      "width": 1122,
+      "height": 1402,
+      "widths": [
+        480,
+        800,
+        1122
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 39680
+        },
+        {
+          "width": 800,
+          "bytes": 74692
+        },
+        {
+          "width": 1122,
+          "bytes": 114238
+        }
+      ],
+      "color": "#080808",
+      "alt": "Friends laughing over burgers at a wooden table",
+      "scenes": [
+        18
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": ""
+    },
+    "ember-oak-05": {
+      "id": "ember-oak-05",
+      "group": "portfolio",
+      "source": "assets/candidates/phase_07/07_10.webp",
+      "base": "/assets/portfolio/ember-oak-05",
+      "width": 1122,
+      "height": 1402,
+      "widths": [
+        480,
+        800,
+        1122
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 28606
+        },
+        {
+          "width": 800,
+          "bytes": 61912
+        },
+        {
+          "width": 1122,
+          "bytes": 115520
+        }
+      ],
+      "color": "#180808",
+      "alt": "Ember & Oak takeaway bag, burger box, fries and sauce bottle",
+      "scenes": [
+        18
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": ""
+    },
+    "northvale-01": {
+      "id": "northvale-01",
+      "group": "portfolio",
+      "source": "assets/candidates/phase_07/07_11.webp",
+      "base": "/assets/portfolio/northvale-01",
+      "width": 1122,
+      "height": 1402,
+      "widths": [
+        480,
+        800,
+        1122
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 21406
+        },
+        {
+          "width": 800,
+          "bytes": 42814
+        },
+        {
+          "width": 1122,
+          "bytes": 71152
+        }
+      ],
+      "color": "#080808",
+      "alt": "A man in a black hoodie and cargo trousers walking past concrete architecture",
+      "scenes": [
+        19
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": ""
+    },
+    "northvale-02": {
+      "id": "northvale-02",
+      "group": "portfolio",
+      "source": "assets/candidates/phase_07/07_12.webp",
+      "base": "/assets/portfolio/northvale-02",
+      "width": 1122,
+      "height": 1402,
+      "widths": [
+        480,
+        800,
+        1122
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 21952
+        },
+        {
+          "width": 800,
+          "bytes": 44894
+        },
+        {
+          "width": 1122,
+          "bytes": 75904
+        }
+      ],
+      "color": "#080808",
+      "alt": "A man seated on a concrete ledge in a black technical jacket",
+      "scenes": [
+        19
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": ""
+    },
+    "northvale-03": {
+      "id": "northvale-03",
+      "group": "portfolio",
+      "source": "assets/candidates/phase_07/07_13.webp",
+      "base": "/assets/portfolio/northvale-03",
+      "width": 1122,
+      "height": 1402,
+      "widths": [
+        480,
+        800,
+        1122
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 26108
+        },
+        {
+          "width": 800,
+          "bytes": 55990
+        },
+        {
+          "width": 1122,
+          "bytes": 99274
+        }
+      ],
+      "color": "#181818",
+      "alt": "Street portrait: black overshirt and stone wide-leg trousers",
+      "scenes": [
+        19
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": ""
+    },
+    "northvale-04": {
+      "id": "northvale-04",
+      "group": "portfolio",
+      "source": "assets/candidates/phase_07/07_14.webp",
+      "base": "/assets/portfolio/northvale-04",
+      "width": 1122,
+      "height": 1402,
+      "widths": [
+        480,
+        800,
+        1122
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 22096
+        },
+        {
+          "width": 800,
+          "bytes": 45284
+        },
+        {
+          "width": 1122,
+          "bytes": 77748
+        }
+      ],
+      "color": "#080808",
+      "alt": "Black hoodie and cargo trousers on a rail with cap, trainers and folded knitwear",
+      "scenes": [
+        19
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": ""
+    },
+    "northvale-05": {
+      "id": "northvale-05",
+      "group": "portfolio",
+      "source": "assets/candidates/phase_07/07_15.webp",
+      "base": "/assets/portfolio/northvale-05",
+      "width": 1122,
+      "height": 1402,
+      "widths": [
+        480,
+        800,
+        1122
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 18656
+        },
+        {
+          "width": 800,
+          "bytes": 39506
+        },
+        {
+          "width": 1122,
+          "bytes": 69358
+        }
+      ],
+      "color": "#080808",
+      "alt": "A man reclining on concrete steps in an all-black outfit",
+      "scenes": [
+        19
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": ""
+    },
+    "axent-01": {
+      "id": "axent-01",
+      "group": "portfolio",
+      "source": "assets/candidates/phase_07/07_16.webp",
+      "base": "/assets/portfolio/axent-01",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 14362
+        },
+        {
+          "width": 800,
+          "bytes": 31100
+        },
+        {
+          "width": 1200,
+          "bytes": 55248
+        },
+        {
+          "width": 1672,
+          "bytes": 110862
+        }
+      ],
+      "color": "#080808",
+      "alt": "Matte-black AXENT headphones on volcanic rock in front of an orange disc",
+      "scenes": [
+        20
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": ""
+    },
+    "axent-02": {
+      "id": "axent-02",
+      "group": "portfolio",
+      "source": "assets/candidates/phase_07/07_17.webp",
+      "base": "/assets/portfolio/axent-02",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 11906
+        },
+        {
+          "width": 800,
+          "bytes": 24608
+        },
+        {
+          "width": 1200,
+          "bytes": 42756
+        },
+        {
+          "width": 1672,
+          "bytes": 84218
+        }
+      ],
+      "color": "#080808",
+      "alt": "AXENT headphones beside their box, lit in orange",
+      "scenes": [
+        20
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": ""
+    },
+    "axent-03": {
+      "id": "axent-03",
+      "group": "portfolio",
+      "source": "assets/candidates/phase_07/07_18.webp",
+      "base": "/assets/portfolio/axent-03",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 15008
+        },
+        {
+          "width": 800,
+          "bytes": 28910
+        },
+        {
+          "width": 1200,
+          "bytes": 48676
+        },
+        {
+          "width": 1672,
+          "bytes": 93394
+        }
+      ],
+      "color": "#080808",
+      "alt": "AXENT headphones on a desk at dusk with a city skyline behind",
+      "scenes": [
+        20
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": ""
+    },
+    "axent-04": {
+      "id": "axent-04",
+      "group": "portfolio",
+      "source": "assets/candidates/phase_07/07_19.webp",
+      "base": "/assets/portfolio/axent-04",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 12810
+        },
+        {
+          "width": 800,
+          "bytes": 27766
+        },
+        {
+          "width": 1200,
+          "bytes": 50506
+        },
+        {
+          "width": 1672,
+          "bytes": 106918
+        }
+      ],
+      "color": "#080808",
+      "alt": "Close view of the AXENT ear cup against dark rock",
+      "scenes": [
+        20
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": ""
+    },
+    "axent-05": {
+      "id": "axent-05",
+      "group": "portfolio",
+      "source": "assets/candidates/phase_07/07_20.webp",
+      "base": "/assets/portfolio/axent-05",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 13894
+        },
+        {
+          "width": 800,
+          "bytes": 27898
+        },
+        {
+          "width": 1200,
+          "bytes": 49256
+        },
+        {
+          "width": 1672,
+          "bytes": 99488
+        }
+      ],
+      "color": "#080808",
+      "alt": "AXENT headphones with a mug, notebook and phone on a dark desk",
+      "scenes": [
+        20
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": ""
+    },
+    "westhaven-01": {
+      "id": "westhaven-01",
+      "group": "portfolio",
+      "source": "assets/candidates/phase_07/07_21.webp",
+      "base": "/assets/portfolio/westhaven-01",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 31010
+        },
+        {
+          "width": 800,
+          "bytes": 74928
+        },
+        {
+          "width": 1200,
+          "bytes": 140570
+        },
+        {
+          "width": 1672,
+          "bytes": 310922
+        }
+      ],
+      "color": "#080808",
+      "alt": "A modern two-storey home at sunset behind a Westhaven Estates stone sign",
+      "scenes": [
+        21
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": ""
+    },
+    "westhaven-02": {
+      "id": "westhaven-02",
+      "group": "portfolio",
+      "source": "assets/candidates/phase_07/07_22.webp",
+      "base": "/assets/portfolio/westhaven-02",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 24296
+        },
+        {
+          "width": 800,
+          "bytes": 55738
+        },
+        {
+          "width": 1200,
+          "bytes": 102718
+        },
+        {
+          "width": 1672,
+          "bytes": 228806
+        }
+      ],
+      "color": "#986848",
+      "alt": "Double-height living room opening onto a terrace and hills",
+      "scenes": [
+        21
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": ""
+    },
+    "westhaven-03": {
+      "id": "westhaven-03",
+      "group": "portfolio",
+      "source": "assets/candidates/phase_07/07_23.webp",
+      "base": "/assets/portfolio/westhaven-03",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 34316
+        },
+        {
+          "width": 800,
+          "bytes": 84794
+        },
+        {
+          "width": 1200,
+          "bytes": 160822
+        },
+        {
+          "width": 1672,
+          "bytes": 368738
+        }
+      ],
+      "color": "#080808",
+      "alt": "Aerial view of a hillside home with pool and gardens at sunset",
+      "scenes": [
+        21
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": ""
+    },
+    "westhaven-04": {
+      "id": "westhaven-04",
+      "group": "portfolio",
+      "source": "assets/candidates/phase_07/07_24.webp",
+      "base": "/assets/portfolio/westhaven-04",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 30296
+        },
+        {
+          "width": 800,
+          "bytes": 65996
+        },
+        {
+          "width": 1200,
+          "bytes": 116106
+        },
+        {
+          "width": 1672,
+          "bytes": 233720
+        }
+      ],
+      "color": "#080808",
+      "alt": "Poolside terrace with loungers looking over a valley at dusk",
+      "scenes": [
+        21
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": ""
+    },
+    "svc-web-team": {
+      "id": "svc-web-team",
+      "group": "services",
+      "source": "assets/candidates/phase_08/08_04.webp",
+      "base": "/assets/services/svc-web-team",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 20142
+        },
+        {
+          "width": 800,
+          "bytes": 39440
+        },
+        {
+          "width": 1200,
+          "bytes": 64118
+        },
+        {
+          "width": 1672,
+          "bytes": 115914
+        }
+      ],
+      "color": "#080808",
+      "alt": "Two designers reviewing a website layout on a large monitor",
+      "scenes": [
+        33
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Simplified ribbon mark appears small on set dressing."
+    },
+    "svc-web-desk": {
+      "id": "svc-web-desk",
+      "group": "services",
+      "source": "assets/candidates/phase_08/08_05.webp",
+      "base": "/assets/services/svc-web-desk",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 19670
+        },
+        {
+          "width": 800,
+          "bytes": 39296
+        },
+        {
+          "width": 1200,
+          "bytes": 66136
+        },
+        {
+          "width": 1672,
+          "bytes": 128934
+        }
+      ],
+      "color": "#080818",
+      "alt": "A desk with a monitor showing a responsive website on three screen sizes",
+      "scenes": [
+        27,
+        33
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Simplified ribbon mark appears small on set dressing."
+    },
+    "svc-photo-set": {
+      "id": "svc-photo-set",
+      "group": "services",
+      "source": "assets/candidates/phase_11/11_03.webp",
+      "base": "/assets/services/svc-photo-set",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 18378
+        },
+        {
+          "width": 800,
+          "bytes": 35108
+        },
+        {
+          "width": 1200,
+          "bytes": 56506
+        },
+        {
+          "width": 1672,
+          "bytes": 99252
+        }
+      ],
+      "color": "#080808",
+      "alt": "A perfume bottle on a mirrored plinth being photographed in a studio",
+      "scenes": [
+        34
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Simplified ribbon mark on the studio wall."
+    },
+    "svc-film-set": {
+      "id": "svc-film-set",
+      "group": "services",
+      "source": "assets/candidates/phase_11/11_05.webp",
+      "base": "/assets/services/svc-film-set",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 22658
+        },
+        {
+          "width": 800,
+          "bytes": 43932
+        },
+        {
+          "width": 1200,
+          "bytes": 70420
+        },
+        {
+          "width": 1672,
+          "bytes": 122018
+        }
+      ],
+      "color": "#080808",
+      "alt": "A cinema camera pointed at a lit studio stage beside an edit desk",
+      "scenes": [
+        34
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Simplified ribbon mark on the studio wall."
+    },
+    "svc-studio-wall": {
+      "id": "svc-studio-wall",
+      "group": "services",
+      "source": "assets/candidates/phase_11/11_06.webp",
+      "base": "/assets/services/svc-studio-wall",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 24356
+        },
+        {
+          "width": 800,
+          "bytes": 50280
+        },
+        {
+          "width": 1200,
+          "bytes": 85624
+        },
+        {
+          "width": 1672,
+          "bytes": 156000
+        }
+      ],
+      "color": "#080808",
+      "alt": "A designer at a curved desk under a wall of service panels",
+      "scenes": [
+        32
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Wall logo matches the original Orbit-A."
+    }
+  },
+  "blocked": [
+    {
+      "source": "assets/candidates/phase_03/03_02.webp",
+      "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05).",
+      "exists": true
+    },
+    {
+      "source": "assets/candidates/phase_03/03_03.webp",
+      "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05).",
+      "exists": true
+    },
+    {
+      "source": "assets/candidates/phase_04/04_02.webp",
+      "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05).",
+      "exists": true
+    },
+    {
+      "source": "assets/candidates/phase_04/04_03.webp",
+      "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05).",
+      "exists": true
+    },
+    {
+      "source": "assets/candidates/phase_04/04_04.webp",
+      "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05).",
+      "exists": true
+    },
+    {
+      "source": "assets/candidates/phase_04/04_06.webp",
+      "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05).",
+      "exists": true
+    },
+    {
+      "source": "assets/candidates/phase_05/05_01.webp",
+      "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05).",
+      "exists": true
+    },
+    {
+      "source": "assets/candidates/phase_05/05_02.webp",
+      "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05).",
+      "exists": true
+    },
+    {
+      "source": "assets/candidates/phase_05/05_03.webp",
+      "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05).",
+      "exists": true
+    },
+    {
+      "source": "assets/candidates/phase_06/06_01.webp",
+      "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05).",
+      "exists": true
+    },
+    {
+      "source": "assets/candidates/phase_08/08_01.webp",
+      "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05).",
+      "exists": true
+    },
+    {
+      "source": "assets/candidates/phase_08/08_02.webp",
+      "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05).",
+      "exists": true
+    },
+    {
+      "source": "assets/candidates/phase_08/08_03.webp",
+      "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05).",
+      "exists": true
+    },
+    {
+      "source": "assets/candidates/phase_10/10_01.webp",
+      "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05).",
+      "exists": true
+    },
+    {
+      "source": "assets/candidates/phase_10/10_02.webp",
+      "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05).",
+      "exists": true
+    },
+    {
+      "source": "assets/candidates/phase_10/10_03.webp",
+      "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05).",
+      "exists": true
+    },
+    {
+      "source": "assets/candidates/phase_10/10_04.webp",
+      "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05).",
+      "exists": true
+    },
+    {
+      "source": "assets/candidates/phase_11/11_01.webp",
+      "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05).",
+      "exists": true
+    },
+    {
+      "source": "assets/candidates/phase_11/11_02.webp",
+      "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05).",
+      "exists": true
+    },
+    {
+      "source": "assets/candidates/phase_11/11_04.webp",
+      "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05).",
+      "exists": true
+    },
+    {
+      "source": "assets/candidates/phase_11/11_08.webp",
+      "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05).",
+      "exists": true
+    },
+    {
+      "source": "assets/candidates/phase_12/12_01.webp",
+      "reason": "Shows a pointed triangular A instead of the original folded-ribbon Orbit-A (brand lock, section 05).",
+      "exists": true
+    }
+  ],
+  "review": [
+    "review/phase_03/03_05.webp",
+    "review/phase_07/07_25.webp",
+    "review/phase_07/07_26.webp",
+    "review/phase_07/07_27.webp",
+    "review/phase_07/07_28.webp",
+    "review/phase_07/07_29.webp",
+    "review/phase_07/07_30.webp",
+    "review/phase_07/07_31.webp",
+    "review/phase_07/07_32.webp",
+    "review/phase_07/07_33.webp",
+    "review/phase_07/07_34.webp",
+    "review/phase_07/07_36.webp",
+    "review/phase_09/09_01.webp",
+    "review/phase_09/09_02.webp",
+    "review/v01-take-1.mp4",
+    "review/v01-take-2.mp4"
+  ]
+}

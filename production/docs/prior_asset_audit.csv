@@ -1,0 +1,150 @@
+id,source,width,height,mode,status,reason
+0,a_4_panel_collage_of_luxury_watch_product_campaign.png,1536,1024,RGB,reject,collage or multi-panel asset
+1,a_bright_luxurious_modern_living_room_interior_in.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+2,a_cinematic_16_9_high_detail_3d_sci_fi_scene_a_gl.png,1672,941,RGB,reserve,alternate composition or unassigned
+3,a_cinematic_3d_digital_studio_scene_a_glossy_dark.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+4,a_cinematic_3d_futuristic_gallery_interior_scene.png,1672,941,RGB,reserve,alternate composition or unassigned
+5,a_cinematic_3d_futuristic_gallery_scene_a_dark_g.png,1672,941,RGB,reserve,alternate composition or unassigned
+6,a_cinematic_3d_glossy_scene_for_alderwell_creativ.png,1672,941,RGB,reserve,alternate composition or unassigned
+7,a_cinematic_3d_logo_scene_a_large_glowing_styliz.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+8,a_cinematic_3d_neon_digital_gallery_scene_a_dark.png,1672,941,RGB,reserve,alternate composition or unassigned
+9,a_cinematic_3d_neon_tech_showcase_scene_a_futuris.png,1672,941,RGB,reserve,alternate composition or unassigned
+10,a_cinematic_3d_sci_fi_digital_scene_the_glowing_o.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+11,a_cinematic_3d_studio_render_a_sleek_dark_futuris.png,1672,941,RGB,reserve,alternate composition or unassigned
+12,a_cinematic_3d_tech_gallery_scene_a_dark_futuris.png,1672,941,RGB,reserve,alternate composition or unassigned
+13,a_cinematic_abstract_sci_fi_scene_a_dark_deep_nav.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+14,a_cinematic_cinematic_sci_fi_studio_scene_continu.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+15,a_cinematic_close_up_restaurant_kitchen_scene_a_f.png,1122,1402,RGB,candidate,selected for provisional slot; visual QA pending
+16,a_cinematic_commercial_gym_fitness_branding_photo.png,1672,941,RGB,correction,cross-image brand or UI consistency needs review
+17,a_cinematic_cyber_glow_3d_scene_a_sleek_laptop_o.png,1672,941,RGB,reserve,alternate composition or unassigned
+18,a_cinematic_dark_sci_fi_abstract_scene_a_nearly_b.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+19,a_cinematic_detailed_studio_scene_a_futuristic_c.png,1672,941,RGB,reserve,alternate composition or unassigned
+20,a_cinematic_futuristic_3d_digital_shop_scene_in_a.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+21,a_cinematic_futuristic_3d_digital_shop_scene_in_t.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+22,a_cinematic_futuristic_3d_digital_studio_scene_in.png,1672,941,RGB,reserve,alternate composition or unassigned
+23,a_cinematic_futuristic_3d_render_of_a_digital_sho.png,1672,941,RGB,reserve,alternate composition or unassigned
+24,a_cinematic_futuristic_creative_studio_scene_a_da.png,1672,941,RGB,reserve,alternate composition or unassigned
+25,a_cinematic_futuristic_dark_studio_background_a_d.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+26,a_cinematic_futuristic_digital_studio_scene_a_da.png,1672,941,RGB,reserve,alternate composition or unassigned
+27,a_cinematic_futuristic_gallery_scene_a_dark_glos.png,1672,941,RGB,reserve,alternate composition or unassigned
+28,a_cinematic_futuristic_office_scene_a_wide_high.png,1672,941,RGB,reserve,alternate composition or unassigned
+29,a_cinematic_futuristic_sci_fi_3d_scene_the_orbit.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+30,a_cinematic_futuristic_studio_scene_a_dark_glos.png,1672,941,RGB,reserve,alternate composition or unassigned
+31,a_cinematic_futuristic_studio_scene_a_large_styli.png,1672,941,RGB,reserve,alternate composition or unassigned
+32,a_cinematic_futuristic_studio_scene_a_sleek_lapt.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+33,a_cinematic_high_detail_3d_digital_scene_a_moder.png,1672,941,RGB,reserve,alternate composition or unassigned
+34,a_cinematic_high_detail_3d_digital_scene_of_a_lap.png,1672,941,RGB,reserve,alternate composition or unassigned
+35,a_cinematic_high_detail_3d_neon_sci_fi_scene_a_d.png,1672,941,RGB,reserve,alternate composition or unassigned
+36,a_cinematic_high_detail_3d_neon_studio_scene_a_c.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+37,a_cinematic_high_detail_3d_neon_tech_scene_a_sle.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+38,a_cinematic_high_detail_3d_rendered_scene_of_a_sl.png,1672,941,RGB,reserve,alternate composition or unassigned
+39,a_cinematic_high_detail_3d_sci_fi_landscape_scene.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+40,a_cinematic_high_detail_3d_sci_fi_neon_scene_the.png,1672,941,RGB,reserve,alternate composition or unassigned
+41,a_cinematic_high_detail_3d_studio_scene_a_modern.png,1672,941,RGB,reserve,alternate composition or unassigned
+42,a_cinematic_high_detail_3d_style_scene_in_alderwe.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+43,a_cinematic_high_detail_abstract_sci_fi_scene_a.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+44,a_cinematic_high_detail_digital_branding_hero_sce.png,1672,941,RGB,reserve,alternate composition or unassigned
+45,a_cinematic_high_detail_production_studio_scene_f.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+46,a_cinematic_high_detail_promotional_scene_a_slee.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+47,a_cinematic_high_detail_studio_desk_workspace_for.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+48,a_cinematic_high_end_3d_render_of_a_futuristic_st.png,1672,941,RGB,reserve,alternate composition or unassigned
+49,a_cinematic_high_end_3d_rendered_workspace_produc.png,1672,941,RGB,reserve,alternate composition or unassigned
+50,a_cinematic_high_tech_digital_workspace_scene_in.png,1672,941,RGB,reserve,alternate composition or unassigned
+51,a_cinematic_neon_3d_scene_a_sleek_futuristic_di.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+52,a_cinematic_neon_3d_scene_the_orbit_a_style_a_l.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+53,a_cinematic_neon_brand_scene_a_sleek_dark_midnigh.png,1672,941,RGB,reserve,alternate composition or unassigned
+54,a_cinematic_neon_lit_3d_studio_scene_for_alderwel.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+55,a_cinematic_neon_lit_creative_editing_studio_scen.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+56,a_cinematic_neon_lit_creative_office_scene_for_al.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+57,a_cinematic_neon_sci_fi_digital_artwork_a_glowing.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+58,a_cinematic_neon_tech_scene_a_dark_glossy_studio.png,1672,941,RGB,reserve,alternate composition or unassigned
+59,a_cinematic_neon_tech_scene_a_sleek_laptop_on_a_g.png,1672,941,RGB,reserve,alternate composition or unassigned
+60,a_cinematic_outdoor_fashion_portrait_in_a_modern_c.png,1122,1402,RGB,candidate,selected for provisional slot; visual QA pending
+61,a_cinematic_photorealistic_product_shot_scene_a.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+62,a_cinematic_product_photography_studio_scene_for.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+63,a_cinematic_product_still_life_gym_scene_a_close.png,1536,1024,RGB,correction,cross-image brand or UI consistency needs review
+64,a_cinematic_product_studio_shot_of_a_matte_black_o.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+65,a_cinematic_realistic_product_hero_scene_a_sleek.png,1672,941,RGB,reserve,alternate composition or unassigned
+66,a_cinematic_realistic_studio_scene_a_sleek_lapto.png,1672,941,RGB,reserve,alternate composition or unassigned
+67,a_cinematic_sci_fi_digital_scene_a_glowing_tunnel.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+68,a_cinematic_series_of_8_images_2_rows_of_4_in_a.png,1672,941,RGB,reject,collage or multi-panel asset
+69,a_cinematic_ultra_detailed_3d_cg_scene_of_a_futur.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+70,a_cinematic_ultra_detailed_collage_storyboard_for.png,1672,941,RGB,reject,collage or multi-panel asset
+71,a_cinematic_ultra_detailed_futuristic_creative_st.png,1672,941,RGB,reserve,alternate composition or unassigned
+72,a_cinematic_urban_streetwear_portrait_advertisemen.png,1122,1402,RGB,candidate,selected for provisional slot; visual QA pending
+73,a_clean_bright_product_landing_style_promotional.png,1536,1024,RGB,correction,cross-image brand or UI consistency needs review
+74,a_clean_graphic_composition_on_a_transparent_check.png,1536,1024,RGBA,reserve,alternate composition or unassigned
+75,a_clean_graphic_design_image_on_a_transparent_chec.png,1536,1024,RGB,correction,RGB logo layer; no alpha transparency
+76,a_clean_graphic_design_logo_on_a_transparent_check.png,1536,1024,RGBA,reserve,alternate composition or unassigned
+77,a_clean_high_end_ui_product_screenshot_of_a_saas.png,1672,941,RGB,correction,cross-image brand or UI consistency needs review
+78,a_clean_isolated_logo_image_on_a_transparent_check.png,1536,1024,RGB,correction,RGB logo layer; no alpha transparency
+79,a_clean_isolated_logo_on_a_transparent_checkerboar.png,1536,1024,RGB,correction,RGB logo layer; no alpha transparency
+80,a_clean_isolated_logo_style_3d_ribbon_letter_a.png,1536,1024,RGB,correction,RGB logo layer; no alpha transparency
+81,a_clean_isolated_png_style_graphic_on_a_transparen.png,1536,1024,RGB,correction,RGB logo layer; no alpha transparency
+82,a_clean_isolated_transparent_background_png_of_the.png,1536,1024,RGB,correction,RGB logo layer; no alpha transparency
+83,a_clean_modern_saas_dashboard_screenshot_for_cla.png,1672,941,RGB,correction,cross-image brand or UI consistency needs review
+84,a_clean_photorealistic_product_still_life_scene_i.png,1122,1402,RGB,candidate,selected for provisional slot; visual QA pending
+85,a_clean_png_asset_sheet_style_composite_no_backgr.png,1536,1024,RGBA,reject,collage or multi-panel asset
+86,a_clean_png_composite_sheet_on_transparent_backgro.png,1536,1024,RGBA,reject,collage or multi-panel asset
+87,a_clean_png_style_3d_glossy_ribbon_a_logo_on_a_t.png,1536,1024,RGB,correction,RGB logo layer; no alpha transparency
+88,a_clean_png_style_graphic_on_transparent_checkerbo.png,1536,1024,RGB,correction,RGB logo layer; no alpha transparency
+89,a_clean_png_transparent_background_checkerboard_i.png,1536,1024,RGB,correction,RGB logo layer; no alpha transparency
+90,a_clean_product_asset_sheet_style_image_on_transpa.png,1536,1024,RGBA,reject,collage or multi-panel asset
+91,a_clean_transparent_background_checkerboard_trans.png,1536,1024,RGBA,reject,collage or multi-panel asset
+92,a_clean_transparent_background_png_checkerboard_t.png,1536,1024,RGBA,candidate,selected for provisional slot; visual QA pending
+93,a_clean_transparent_background_png_graphic_of_a_st.png,1536,1024,RGBA,reserve,alternate composition or unassigned
+94,a_clean_transparent_background_png_of_the_alderwel.png,1536,1024,RGB,correction,RGB logo layer; no alpha transparency
+95,a_clean_transparent_png_composition_of_five_glossy.png,1536,1024,RGBA,reject,collage or multi-panel asset
+96,a_clean_transparent_png_composition_on_a_checkerbo.png,1536,1024,RGBA,reject,collage or multi-panel asset
+97,a_clean_transparent_png_like_graphic_on_a_checkerb.png,1536,1024,RGB,correction,RGB logo layer; no alpha transparency
+98,a_clean_transparent_png_rendering_of_a_glossy_neon.png,1536,1024,RGBA,reserve,alternate composition or unassigned
+99,a_clean_transparent_png_style_composition_on_a_che.png,1536,1024,RGBA,reject,collage or multi-panel asset
+100,a_clean_vector_style_logo_on_a_transparent_checker.png,1536,1024,RGBA,reserve,alternate composition or unassigned
+101,a_close_up_cinematic_studio_tabletop_food_packagi.png,1122,1402,RGB,candidate,selected for provisional slot; visual QA pending
+102,a_crisp_cinematic_street_style_photo_of_a_single.png,1122,1402,RGB,candidate,selected for provisional slot; visual QA pending
+103,a_dramatic_cinematic_gym_brand_photoshoot_scene.png,1672,941,RGB,correction,cross-image brand or UI consistency needs review
+104,a_dramatic_high_detail_promotional_gym_athletic_s.png,1536,1024,RGB,correction,cross-image brand or UI consistency needs review
+105,a_dramatic_product_shot_scene_close_up_of_matte_b.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+106,a_futuristic_3d_digital_render_in_a_dark_purple_bl.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+107,a_futuristic_neon_digital_3d_render_a_dark_deep_s.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+108,a_high_contrast_cinematic_product_shot_of_over_ea.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+109,a_high_detail_3d_cgi_digital_neon_energy_ring_scen.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+110,a_high_detail_3d_neon_logo_render_on_a_dark_deep_n.png,1672,941,RGB,reserve,alternate composition or unassigned
+111,a_high_detail_3d_sci_fi_abstract_scene_the_centra.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+112,a_high_detail_cinematic_3d_render_of_the_alderwell.png,1672,941,RGBA,candidate,selected for provisional slot; visual QA pending
+113,a_high_detail_futuristic_3d_sci_fi_render_the_orb.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+114,a_high_end_commercial_product_photography_studio_s.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+115,a_high_end_modern_luxury_estate_exterior_at_golden.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+116,a_high_end_product_photography_scene_a_serene_na.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+117,a_high_quality_3d_glossy_neon_isometric_compositio.png,1536,1024,RGBA,reject,collage or multi-panel asset
+118,a_high_quality_fashion_portrait_scene_a_young_adu.png,1122,1402,RGB,candidate,selected for provisional slot; visual QA pending
+119,a_high_resolution_glossy_3d_neon_logo_on_transpar.png,1536,1024,RGB,correction,RGB logo layer; no alpha transparency
+120,a_high_resolution_glossy_3d_neon_styled_logo_on_a.png,1536,1024,RGBA,candidate,selected for provisional slot; visual QA pending
+121,a_high_resolution_png_graphic_of_the_same_stylized.png,1536,1024,RGB,correction,RGB logo layer; no alpha transparency
+122,a_highly_detailed_futuristic_3d_tech_scene_of_the.png,1672,941,RGB,reserve,alternate composition or unassigned
+123,a_hyper_realistic_cinematic_restaurant_food_photo.png,1122,1402,RGB,candidate,selected for provisional slot; visual QA pending
+124,a_luxurious_product_advertisement_scene_a_close_u.png,1536,1024,RGB,reject,watch changed to chronograph
+125,a_luxurious_product_advertisement_scene_close_up.png,1672,941,RGB,correction,cross-image brand or UI consistency needs review
+126,a_minimalist_studio_product_photo_scene_a_modern.png,1122,1402,RGB,candidate,selected for provisional slot; visual QA pending
+127,a_photorealistic_close_up_beauty_skincare_scene_a.png,1122,1402,RGB,candidate,selected for provisional slot; visual QA pending
+128,a_photorealistic_luxury_modern_kitchen_and_dining.png,1672,941,RGB,reserve,alternate composition or unassigned
+129,a_photorealistic_luxury_skincare_product_still_lif.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+130,a_photorealistic_studio_lit_product_still_life_on.png,1122,1402,RGB,candidate,selected for provisional slot; visual QA pending
+131,a_polished_product_advertisement_scene_a_close_w.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+132,a_premium_3d_neon_logo_render_on_a_dark_nearly_bl.png,1672,941,RGB,reserve,alternate composition or unassigned
+133,a_richly_lit_moody_interior_restaurant_scene_ups.png,1122,1402,RGB,candidate,selected for provisional slot; visual QA pending
+134,a_single_glowing_3d_glossy_orbital_ribbon_swoosh_r.png,1536,1024,RGB,correction,RGB logo layer; no alpha transparency
+135,a_single_isolated_glowing_orbital_ribbon_ellipse_r.png,1536,1024,RGB,correction,RGB logo layer; no alpha transparency
+136,a_sleek_cinematic_3d_studio_scene_with_a_dark_dee.png,1672,941,RGB,reserve,alternate composition or unassigned
+137,a_sleek_cinematic_studio_scene_of_an_alderwell_cr.png,1672,941,RGB,reserve,alternate composition or unassigned
+138,a_sleek_high_contrast_3d_cgi_logo_scene_a_large.png,1672,941,RGB,reserve,alternate composition or unassigned
+139,a_stunning_wideshot_exterior_of_a_modern_luxury_hi.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+140,a_warm_cinematic_restaurant_scene_a_cozy_upscal.png,1122,1402,RGB,candidate,selected for provisional slot; visual QA pending
+141,a_wide_clean_modern_saas_dashboard_screenshot_fo.png,1672,941,RGB,reserve,alternate composition or unassigned
+142,audit_sheet_0.jpg,1200,880,RGB,exclude,"previous audit contact sheet, not production art"
+143,audit_sheet_40.jpg,1000,1000,RGB,exclude,"previous audit contact sheet, not production art"
+144,audit_sheet_80.jpg,1000,875,RGB,exclude,"previous audit contact sheet, not production art"
+145,cinematic_3d_digital_marketing_studio_scene_a_fu.png,1672,941,RGB,candidate,selected for provisional slot; visual QA pending
+146,cinematic_futuristic_studio_scene_a_dark_glossy.png,1672,941,RGB,reserve,alternate composition or unassigned
+147,facebook-cover(1).webp,1640,624,RGB,candidate,selected for provisional slot; visual QA pending
+148,profile-1080(1).webp,1080,1080,RGB,candidate,selected for provisional slot; visual QA pending

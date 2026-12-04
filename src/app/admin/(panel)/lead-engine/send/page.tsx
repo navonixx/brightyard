@@ -97,7 +97,7 @@ async function Send({ searchParams }: { searchParams: SP }) {
         <>
           <section className="card p-5">
             <h2 className="font-semibold">Send a test first</h2>
-            <p className="text-sm text-muted">Sends the next email draft to an address you choose (a friend's Gmail or Outlook is best) so you can see whether it lands in the Inbox or Spam.</p>
+            <p className="text-sm text-muted">Sends the next email draft to an address you choose (a friend&apos;s Gmail or Outlook is best) so you can see whether it lands in the Inbox or Spam.</p>
             <ActionForm action={leSendTest} className="mt-3 flex flex-wrap items-end gap-2">
               <input name="to" type="email" required placeholder="friend@gmail.com" className="input max-w-xs" />
               <SubmitButton className="btn-ghost" pendingText="Sending…">Send test</SubmitButton>

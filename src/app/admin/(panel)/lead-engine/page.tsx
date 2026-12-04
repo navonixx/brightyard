@@ -43,7 +43,10 @@ async function Dashboard({ searchParams }: { searchParams: SP }) {
     getSettings(),
   ]);
   const me = { name: settings.senderName, company: "Alderwell Creative", site: "", address: settings.businessAddress };
-  const days = (d: unknown) => Math.max(1, Math.round((Date.now() - new Date(String(d)).getTime()) / 86_400_000));
+  // Request-time server render: reading the clock here is intended.
+  // eslint-disable-next-line react-hooks/purity
+  const now = Date.now();
+  const days = (d: unknown) => Math.max(1, Math.round((now - new Date(String(d)).getTime()) / 86_400_000));
   const followUps: FollowUpItem[] = due.map((l) => {
     const d = followUpDraft(l, l.step, me);
     return { id: l.id, name: l.name, email: l.email!, step: l.step, subject: d.subject, body: d.body, sentAgo: `${days(l.contacted_at)} days ago` };
@@ -61,7 +64,7 @@ async function Dashboard({ searchParams }: { searchParams: SP }) {
 
       <section className="card p-5">
         <h2 className="font-semibold">📬 Follow-ups due today {followUps.length ? `(${followUps.length})` : ""}</h2>
-        <p className="mb-2 text-sm text-muted">People you emailed who haven't replied: a short nudge after 3 days, a last one after 7. Mark a lead “replied” to stop them.</p>
+        <p className="mb-2 text-sm text-muted">People you emailed who haven&apos;t replied: a short nudge after 3 days, a last one after 7. Mark a lead “replied” to stop them.</p>
         <LeFollowUps items={followUps} />
       </section>
 

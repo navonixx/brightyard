@@ -1,0 +1,61 @@
+{
+  "image_slots": {
+    "candidate": 65,
+    "missing": 51,
+    "correction": 14
+  },
+  "approved_verified": 45,
+  "videos": [
+    {
+      "id": "V01-take-1",
+      "source": "Energy_spark_reveals_logo_26203f9e.mp4",
+      "path": "review/v01-take-1.mp4",
+      "status": "correction",
+      "note": "640x360; 8 seconds; alternate logo geometry and visible watermark; muted optimized review copy"
+    },
+    {
+      "id": "V01-take-2",
+      "source": "Energy_spark_reveals_logo_75200216.mp4",
+      "path": "review/v01-take-2.mp4",
+      "status": "correction",
+      "note": "640x360; 8 seconds; alternate logo geometry and visible watermark; muted optimized review copy"
+    }
+  ],
+  "missing_video_sequences": [
+    "V02",
+    "V03",
+    "V04",
+    "V05"
+  ],
+  "website": {
+    "status": "implemented (branch site-cinematic, not deployed)",
+    "routes": [
+      "/",
+      "/work",
+      "/work/[slug] ×8",
+      "/demo/[slug] ×8 concept demos",
+      "/services",
+      "/shop",
+      "/contact",
+      "/privacy",
+      "/terms",
+      "/sitemap.xml",
+      "/robots.txt"
+    ],
+    "chapters_implemented": 9,
+    "scenes_mapped": 37,
+    "demos_functional": 8,
+    "video": "none used — V01 takes are review-only, V02–V05 missing; opening is CSS",
+    "contact": "saves to database (admin → Leads); optional Gmail copy and Telegram alert",
+    "payments": "not configured — shop checkout disabled"
+  },
+  "scene_script": "proposed reconstruction (followed; conflicts with the master prompt resolved in favour of the master prompt, recorded per scene)",
+  "image_slots_after_build": {
+    "approved_published": 45,
+    "blocked_logo_geometry": 22,
+    "review_only_files": 16,
+    "missing_with_code_fallback": 51
+  },
+  "approval_note": "Approved for this build after visual inspection by the developer; owner sign-off still recommended (see BLOCKERS.md #1).",
+  "updated": "2026-12-04"
+}

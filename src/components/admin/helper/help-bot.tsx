@@ -75,12 +75,16 @@ export function HelpBot() {
   }, [text, open]);
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(STORE);
-      if (saved) setMsgs(JSON.parse(saved));
-    } catch {
-      /* private mode: start fresh */
-    }
+    // Restore saved messages after mount (localStorage is browser-only).
+    const t = setTimeout(() => {
+      try {
+        const saved = localStorage.getItem(STORE);
+        if (saved) setMsgs(JSON.parse(saved));
+      } catch {
+        /* private mode: start fresh */
+      }
+    }, 0);
+    return () => clearTimeout(t);
   }, []);
   useEffect(() => {
     try {

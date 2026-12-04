@@ -24,6 +24,8 @@ async function Compose({ searchParams }: { searchParams: SP }) {
   await requireAdmin();
   const id = Number((await searchParams).id) || null;
   const post = id ? (await sq<Post>("SELECT * FROM so_posts WHERE id = $1", [id]))[0] : undefined;
+  // Request-time server render: reading the clock here is intended.
+  // eslint-disable-next-line react-hooks/purity
   const tomorrow = dateToEastern(new Date(Date.now() + 86_400_000)).slice(0, 10);
   const initial = {
     id: post?.id ?? null,
