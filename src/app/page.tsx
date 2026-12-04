@@ -1,6 +1,6 @@
 import { Logo } from "@/components/logo";
 import { ArrowUpRight } from "lucide-react";
-import { Studio } from "@/components/home/studio";
+import { ExplodedHero } from "@/components/home/exploded-hero";
 import { Catalog } from "@/components/home/catalog";
 import { demoCards } from "@/lib/studio-catalog";
 import "./studio.css";
@@ -41,7 +41,13 @@ export default function Home() {
         </div>
       </header>
       <main>
-        <Studio featured={demoCards.slice(0, 3)} />
+        <ExplodedHero
+          photos={[
+            "/brand/orbit-pendant.webp",
+            "/work/line-parish/04.webp",
+            "/work/folio-relay/01.webp",
+          ]}
+        />
         <Catalog demos={demoCards} />
       </main>
       <footer className="ac-footer ac-shell">

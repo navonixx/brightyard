@@ -96,7 +96,9 @@ export async function engineStep(budgetMs = 30_000): Promise<EngineStatus> {
   // Start a new batch only while there is time for it to finish inside the 60 s server limit.
   while (Date.now() - started < budgetMs) {
     try {
-      const n = await enrichBatch(36, 36);
+      // On a home connection (running locally) 36 sites at once choke the line and the database
+      // connection drops; 12 at a time keeps it steady. Vercel's network handles the full batch.
+      const n = process.env.VERCEL ? await enrichBatch(36, 36) : await enrichBatch(24, 12);
       checked += n;
       if (!n) break;
     } catch (e) {

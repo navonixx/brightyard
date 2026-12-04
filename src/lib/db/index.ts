@@ -23,7 +23,9 @@ async function init(): Promise<DB> {
   if (url) {
     const { default: postgres } = await import("postgres");
     const { drizzle } = await import("drizzle-orm/postgres-js");
-    const client = postgres(url, { prepare: false, max: 5 });
+    // Close idle connections before Neon suspends the database (~5 min idle), so a woken-up
+    // database never gets stale sockets that hang queries; recycle long-lived ones too.
+    const client = postgres(url, { prepare: false, max: 5, idle_timeout: 20, max_lifetime: 60 * 30, connect_timeout: 15 });
     await client.unsafe(schema.BOOTSTRAP_SQL);
     return drizzle(client, { schema }) as unknown as DB;
   }

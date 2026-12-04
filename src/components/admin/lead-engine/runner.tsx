@@ -41,7 +41,8 @@ export function LeRunner({ initial, step, autoStart = false }: { initial: Stats;
     let n = 0;
     while (!stop.current) {
       try {
-        const r = await step();
+        // A step that never answers (stuck connection) is treated as a failure, so the loop keeps going.
+        const r = await Promise.race([step(), new Promise<never>((_, reject) => setTimeout(() => reject(new Error("Step timed out")), 150_000))]);
         failures = 0;
         setStats(r);
         if (r.log.length) {

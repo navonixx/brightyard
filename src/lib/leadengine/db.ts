@@ -92,7 +92,27 @@ function client(): Promise<Client> {
 /** Parameterised SQL → rows. Works on both Postgres (postgres.js) and local PGlite. */
 export async function q<T = Record<string, unknown>>(sql: string, params: unknown[] = []): Promise<T[]> {
   const c = await client();
-  if (c.unsafe) return (await c.unsafe(sql, params as never[])) as T[];
+  if (c.unsafe) {
+    // A stuck connection must not freeze the whole engine: give up after 45 s (cancelling the
+    // query) so the step fails, the runner retries and the leads are picked up again.
+    const query = c.unsafe(sql, params as never[]) as unknown as PromiseLike<T[]> & { cancel?: () => void };
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    try {
+      return await Promise.race([
+        query,
+        new Promise<never>((_, reject) => {
+          timer = setTimeout(() => {
+            try {
+              query.cancel?.();
+            } catch {}
+            reject(new Error("Database timeout — will retry"));
+          }, 45_000);
+        }),
+      ]);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
   return (await c.query!(sql, params)).rows as T[];
 }
 
