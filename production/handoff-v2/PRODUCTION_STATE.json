@@ -1,0 +1,108 @@
+{
+  "image_slots": {
+    "candidate": 65,
+    "missing_initial": 51,
+    "correction_initial": 14,
+    "generated_from_queue": 48,
+    "missing_remaining": 3,
+    "correction_remaining": 1,
+    "candidate_assets_approved": 0,
+    "correction_generated": 13
+  },
+  "approved_verified": 48,
+  "videos": [
+    {
+      "id": "V01-take-1",
+      "source": "Energy_spark_reveals_logo_26203f9e.mp4",
+      "path": "review/v01-take-1.mp4",
+      "status": "correction",
+      "note": "640x360; 8 seconds; alternate logo geometry and visible watermark; muted optimized review copy"
+    },
+    {
+      "id": "V01-take-2",
+      "source": "Energy_spark_reveals_logo_75200216.mp4",
+      "path": "review/v01-take-2.mp4",
+      "status": "correction",
+      "note": "640x360; 8 seconds; alternate logo geometry and visible watermark; muted optimized review copy"
+    },
+    {
+      "id": "V02-user-render",
+      "source": "Camera_moving_through_portal_int…_1b60285b.mp4",
+      "path": "review/user-rendered-videos/V02_portal_to_gallery.mp4",
+      "status": "rendered_review_only",
+      "note": "Portal-to-gallery; H.264 640x360, 8.04s, AAC; visible lower-right star watermark."
+    },
+    {
+      "id": "V03-user-render",
+      "source": "Assembling_brand_board_in_studio_c973d3fd.mp4",
+      "path": "review/user-rendered-videos/V03_brand_board_assembly.mp4",
+      "status": "rendered_review_only",
+      "note": "Brand board assembly; H.264 640x360, 8.04s, AAC; visible lower-right star watermark."
+    }
+  ],
+  "missing_video_sequences": [
+    "V04",
+    "V05"
+  ],
+  "website": "implemented locally; 37 scene nodes across nine chapters; 8 concept studies and 8 responsive demos; last contact scene normalized into chapter 9",
+  "scene_script": "proposed reconstruction",
+  "case_studies": 8,
+  "responsive_demo_routes": 8,
+  "contact": "server endpoint optional; disabled with explicit 503 when CONTACT_ENDPOINT is not configured",
+  "shop": "sample cart works; checkout disabled until payment integration and deliverables exist",
+  "exact_logo": "Original profile/cover reference found; header mark uses a non-destructive CSS crop of supplied profile artwork. Clean transparent/vector source remains absent; 3 exact-logo image slots, 1 correction, and exact-logo video frames remain blocked.",
+  "video_sequences_status": "User has rendered V01 (two variants), V02 and V03. V01–V03 are review-only due to watermark and/or logo-fidelity concerns; V04 and V05 remain to be rendered. Five Flow prompts and separate frame pairs are prepared.",
+  "route_smoke": "passed after header branding integration: 21/21 routes, 37 scene entries, 61/61 image assets, plus /brand/profile-1080.webp returned 200; contact API without endpoint returns expected 503.",
+  "code_quality": "npm run lint, npm run typecheck, npm run build passed after original brand reference integration.",
+  "visual_browser_test": "blocked: local cloud-browser access policy and missing Chromium binary; no screenshot",
+  "videos_status": "3 of 5 sequences have user-rendered review clips (V01 has two variants); 2 remain to render. New V02/V03 clips are preserved unmodified; both show a lower-right star watermark and remain review-only.",
+  "corrected_verified": 13,
+  "incoming_handoff_audit": {
+    "archive": "Alderwell_Chat_Transfer(1).zip",
+    "reviewed_on": "2026-12-04",
+    "files": 169,
+    "standalone_images": 161,
+    "bundled_contact_sheets": 6,
+    "review_clips": 2,
+    "review": "All 161 standalone images and six supplied contact sheets reviewed; both clips checked and remain review-only.",
+    "new_verified_information": "The supplied original profile and Facebook cover references preserve the rounded ribbon Orbit-A mark and wordmark.",
+    "website_change": "Header now presents the mark from the original profile artwork via CSS crop; no logo redraw or regeneration.",
+    "remaining_logo_block": "Clean transparent/vector master required for separate identity slots, one correction, and video frames."
+  },
+  "brand_source_integration": "Header mark uses /brand/profile-1080.webp, copied unchanged from the supplied original profile reference and cropped with CSS.",
+  "delivery_package_validation": {
+    "verified_on": "2026-12-04",
+    "archives": [
+      "Alderwell_Final_Production.zip",
+      "Alderwell_Website_Source.zip",
+      "Alderwell_Optimized_Assets.zip"
+    ],
+    "integrity": "all three ZIP archives passed testzip; source and final archives include the brand reference header image"
+  },
+  "user_video_review": {
+    "V01_variant_A": "preferred motion reference; not production-approved",
+    "V01_variant_B": "more visible mid-frame logo distortion; not production-approved",
+    "reason": "both are 640x360, ~8 seconds, have alternate A geometry and a lower-right watermark"
+  },
+  "logo_image_generation_attempt": "Four reference-based drafts attempted; none passed exact-geometry review, so none changed the 48/51 missing-slot or 13/14 correction counts.",
+  "video_frame_status": "V01–V05 have usable start/end references; V04 start/end were replaced with Alderwell dark-palette concept frames. End logo frames still use the supplied profile artwork; no final videos rendered.",
+  "flow_frame_pack": {
+    "status": "prepared",
+    "sequences": 5,
+    "frame_files": 10,
+    "notes": "Separate start/end images for all 5 prompts; V04 uses new brand-aligned dark-mode frames. Original profile artwork reused unchanged."
+  },
+  "incoming_user_video_update": {
+    "reviewed_on": "2026-12-04",
+    "new_files": 2,
+    "completed_sequences": [
+      "V02",
+      "V03"
+    ],
+    "remaining_sequences": [
+      "V04",
+      "V05"
+    ],
+    "quality": "Both new clips are 8.04s, 640x360 H.264 with AAC audio. Sampled frames show a lower-right star watermark; tracked as review renders, not final-approved."
+  }
+}

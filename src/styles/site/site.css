@@ -1023,3 +1023,7 @@ select.aw-input {
 .aw-footer li a {
   overflow-wrap: anywhere;
 }
+
+.aw-route-loading {
+  min-height: 100svh;
+}

@@ -1,0 +1,1 @@
+Open WORK_MASTER_PROMPT.md first. Includes previous production package and all 65 outstanding slot instructions. Latest logo candidate included in review; image mode RGBA, not approved. Original source document not verified. Counts remain baseline pending re-audit.

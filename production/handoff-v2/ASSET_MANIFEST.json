@@ -1,0 +1,1547 @@
+{
+  "slots": [
+    {
+      "phase": "1",
+      "slot": "1",
+      "source_id": "147",
+      "status": "candidate",
+      "optimized_path": "phase_01/01_01.webp",
+      "source": "facebook-cover(1).webp",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_01/01_01.webp"
+    },
+    {
+      "phase": "1",
+      "slot": "2",
+      "source_id": "148",
+      "status": "candidate",
+      "optimized_path": "phase_01/01_02.webp",
+      "source": "profile-1080(1).webp",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_01/01_02.webp"
+    },
+    {
+      "phase": "1",
+      "slot": "3",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": ""
+    },
+    {
+      "phase": "1",
+      "slot": "4",
+      "source_id": "generated_20261204_01_04",
+      "status": "generated_qa_pass",
+      "optimized_path": "alderwell-site/public/images/phase_01/01_04.webp",
+      "source": "assets/generated-originals/phase_01/01_04.png",
+      "note": "Isolated pink-purple orbital swoosh motion layer; intentionally not an Orbit-A mark.",
+      "path": "assets/generated-originals/phase_01/01_04.png"
+    },
+    {
+      "phase": "1",
+      "slot": "5",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": ""
+    },
+    {
+      "phase": "1",
+      "slot": "6",
+      "source_id": "",
+      "status": "missing",
+      "optimized_path": "",
+      "source": "",
+      "note": "No assigned source",
+      "path": ""
+    },
+    {
+      "phase": "2",
+      "slot": "1",
+      "source_id": "18",
+      "status": "candidate",
+      "optimized_path": "phase_02/02_01.webp",
+      "source": "a_cinematic_dark_sci_fi_abstract_scene_a_nearly_b.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_02/02_01.webp"
+    },
+    {
+      "phase": "2",
+      "slot": "2",
+      "source_id": "43",
+      "status": "candidate",
+      "optimized_path": "phase_02/02_02.webp",
+      "source": "a_cinematic_high_detail_abstract_sci_fi_scene_a.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_02/02_02.webp"
+    },
+    {
+      "phase": "2",
+      "slot": "3",
+      "source_id": "13",
+      "status": "candidate",
+      "optimized_path": "phase_02/02_03.webp",
+      "source": "a_cinematic_abstract_sci_fi_scene_a_dark_deep_nav.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_02/02_03.webp"
+    },
+    {
+      "phase": "2",
+      "slot": "4",
+      "source_id": "109",
+      "status": "candidate",
+      "optimized_path": "phase_02/02_04.webp",
+      "source": "a_high_detail_3d_cgi_digital_neon_energy_ring_scen.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_02/02_04.webp"
+    },
+    {
+      "phase": "2",
+      "slot": "5",
+      "source_id": "",
+      "status": "candidate",
+      "optimized_path": "",
+      "source": "a_cinematic_ultra_minimalist_space_like_scene_a.png",
+      "note": "New spark frame; provisional slot",
+      "path": "assets/candidates/phase_02/02_05.webp"
+    },
+    {
+      "phase": "2",
+      "slot": "6",
+      "source_id": "",
+      "status": "approved_concept_visual",
+      "optimized_path": "alderwell-site/public/images/phase_02/02_06.webp",
+      "source": "assets/generated-originals/phase_02/02_06.png",
+      "note": "Magenta particle expansion frame; reviewed, no logo/text.",
+      "path": "alderwell-site/public/images/phase_02/02_06.webp"
+    },
+    {
+      "phase": "2",
+      "slot": "7",
+      "source_id": "",
+      "status": "approved_concept_visual",
+      "optimized_path": "alderwell-site/public/images/phase_02/02_07.webp",
+      "source": "assets/generated-originals/phase_02/02_07.png",
+      "note": "Separate brand-color energy ribbons frame; reviewed, no logo/text.",
+      "path": "alderwell-site/public/images/phase_02/02_07.webp"
+    },
+    {
+      "phase": "2",
+      "slot": "8",
+      "source_id": "",
+      "status": "approved_concept_visual",
+      "optimized_path": "alderwell-site/public/images/phase_02/02_08.webp",
+      "source": "assets/generated-originals/phase_02/02_08.png",
+      "note": "Separate energy convergence frame; reviewed, intentionally no logo.",
+      "path": "alderwell-site/public/images/phase_02/02_08.webp"
+    },
+    {
+      "phase": "3",
+      "slot": "1",
+      "source_id": "112",
+      "status": "candidate",
+      "optimized_path": "phase_03/03_01.webp",
+      "source": "a_high_detail_cinematic_3d_render_of_the_alderwell.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_03/03_01.webp"
+    },
+    {
+      "phase": "3",
+      "slot": "2",
+      "source_id": "7",
+      "status": "candidate",
+      "optimized_path": "phase_03/03_02.webp",
+      "source": "a_cinematic_3d_logo_scene_a_large_glowing_styliz.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_03/03_02.webp"
+    },
+    {
+      "phase": "3",
+      "slot": "3",
+      "source_id": "36",
+      "status": "candidate",
+      "optimized_path": "phase_03/03_03.webp",
+      "source": "a_cinematic_high_detail_3d_neon_studio_scene_a_c.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_03/03_03.webp"
+    },
+    {
+      "phase": "3",
+      "slot": "4",
+      "source_id": "120",
+      "status": "candidate",
+      "optimized_path": "phase_03/03_04.webp",
+      "source": "a_high_resolution_glossy_3d_neon_styled_logo_on_a.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_03/03_04.webp"
+    },
+    {
+      "phase": "3",
+      "slot": "5",
+      "source_id": "",
+      "status": "correction",
+      "optimized_path": "",
+      "source": "a_cinematic_3d_neon_logo_scene_a_dark_nearly_bla.png",
+      "note": "Logo geometry differs from original",
+      "path": "review/phase_03/03_05.webp"
+    },
+    {
+      "phase": "3",
+      "slot": "6",
+      "source_id": "",
+      "status": "approved_concept_visual",
+      "optimized_path": "alderwell-site/public/images/phase_03/03_06.webp",
+      "source": "assets/generated-originals/phase_03/03_06.png",
+      "note": "Cinematic hero ambience, no logo or text; reviewed as a standalone background.",
+      "path": "alderwell-site/public/images/phase_03/03_06.webp"
+    },
+    {
+      "phase": "3",
+      "slot": "7",
+      "source_id": "",
+      "status": "approved_concept_visual",
+      "optimized_path": "alderwell-site/public/images/phase_03/03_07.webp",
+      "source": "assets/generated-originals/phase_03/03_07.png",
+      "note": "Layered abstract gallery panels with blank visual blocks; no logo or readable copy; reviewed.",
+      "path": "alderwell-site/public/images/phase_03/03_07.webp"
+    },
+    {
+      "phase": "3",
+      "slot": "8",
+      "source_id": "",
+      "status": "approved_concept_visual",
+      "optimized_path": "alderwell-site/public/images/phase_03/03_08.webp",
+      "source": "assets/generated-originals/phase_03/03_08.png",
+      "note": "Portal invitation transition visual; no logo or text; reviewed.",
+      "path": "alderwell-site/public/images/phase_03/03_08.webp"
+    },
+    {
+      "phase": "4",
+      "slot": "1",
+      "source_id": "42",
+      "status": "candidate",
+      "optimized_path": "phase_04/04_01.webp",
+      "source": "a_cinematic_high_detail_3d_style_scene_in_alderwe.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_04/04_01.webp"
+    },
+    {
+      "phase": "4",
+      "slot": "2",
+      "source_id": "67",
+      "status": "candidate",
+      "optimized_path": "phase_04/04_02.webp",
+      "source": "a_cinematic_sci_fi_digital_scene_a_glowing_tunnel.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_04/04_02.webp"
+    },
+    {
+      "phase": "4",
+      "slot": "3",
+      "source_id": "57",
+      "status": "candidate",
+      "optimized_path": "phase_04/04_03.webp",
+      "source": "a_cinematic_neon_sci_fi_digital_artwork_a_glowing.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_04/04_03.webp"
+    },
+    {
+      "phase": "4",
+      "slot": "4",
+      "source_id": "29",
+      "status": "candidate",
+      "optimized_path": "phase_04/04_04.webp",
+      "source": "a_cinematic_futuristic_sci_fi_3d_scene_the_orbit.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_04/04_04.webp"
+    },
+    {
+      "phase": "4",
+      "slot": "5",
+      "source_id": "107",
+      "status": "candidate",
+      "optimized_path": "phase_04/04_05.webp",
+      "source": "a_futuristic_neon_digital_3d_render_a_dark_deep_s.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_04/04_05.webp"
+    },
+    {
+      "phase": "4",
+      "slot": "6",
+      "source_id": "111",
+      "status": "candidate",
+      "optimized_path": "phase_04/04_06.webp",
+      "source": "a_high_detail_3d_sci_fi_abstract_scene_the_centra.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_04/04_06.webp"
+    },
+    {
+      "phase": "4",
+      "slot": "7",
+      "source_id": "",
+      "status": "approved_concept_visual",
+      "optimized_path": "alderwell-site/public/images/phase_04/04_07.webp",
+      "source": "assets/generated-originals/phase_04/04_07.png",
+      "note": "Portal threshold scene; no logo or text; reviewed.",
+      "path": "alderwell-site/public/images/phase_04/04_07.webp"
+    },
+    {
+      "phase": "4",
+      "slot": "8",
+      "source_id": "",
+      "status": "approved_concept_visual",
+      "optimized_path": "alderwell-site/public/images/phase_04/04_08.webp",
+      "source": "assets/generated-originals/phase_04/04_08.png",
+      "note": "Forward gallery tunnel scene; no logo or text; reviewed.",
+      "path": "alderwell-site/public/images/phase_04/04_08.webp"
+    },
+    {
+      "phase": "4",
+      "slot": "9",
+      "source_id": "",
+      "status": "approved_concept_visual",
+      "optimized_path": "alderwell-site/public/images/phase_04/04_09.webp",
+      "source": "assets/generated-originals/phase_04/04_09.png",
+      "note": "Gallery arrival scene visual; reviewed, no readable text or logo.",
+      "path": "alderwell-site/public/images/phase_04/04_09.webp"
+    },
+    {
+      "phase": "4",
+      "slot": "10",
+      "source_id": "",
+      "status": "approved_concept_visual",
+      "optimized_path": "alderwell-site/public/images/phase_04/04_10.webp",
+      "source": "assets/generated-originals/phase_04/04_10.png",
+      "note": "Wide gallery orientation visual; reviewed, no readable text or logo.",
+      "path": "alderwell-site/public/images/phase_04/04_10.webp"
+    },
+    {
+      "phase": "5",
+      "slot": "1",
+      "source_id": "10",
+      "status": "candidate",
+      "optimized_path": "phase_05/05_01.webp",
+      "source": "a_cinematic_3d_sci_fi_digital_scene_the_glowing_o.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_05/05_01.webp"
+    },
+    {
+      "phase": "5",
+      "slot": "2",
+      "source_id": "106",
+      "status": "candidate",
+      "optimized_path": "phase_05/05_02.webp",
+      "source": "a_futuristic_3d_digital_render_in_a_dark_purple_bl.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_05/05_02.webp"
+    },
+    {
+      "phase": "5",
+      "slot": "3",
+      "source_id": "113",
+      "status": "candidate",
+      "optimized_path": "phase_05/05_03.webp",
+      "source": "a_high_detail_futuristic_3d_sci_fi_render_the_orb.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_05/05_03.webp"
+    },
+    {
+      "phase": "5",
+      "slot": "4",
+      "source_id": "92",
+      "status": "candidate",
+      "optimized_path": "phase_05/05_04.webp",
+      "source": "a_clean_transparent_background_png_checkerboard_t.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_05/05_04.webp"
+    },
+    {
+      "phase": "5",
+      "slot": "5",
+      "source_id": "",
+      "status": "approved_concept_visual",
+      "optimized_path": "alderwell-site/public/images/phase_05/05_05.webp",
+      "source": "assets/generated-originals/phase_05/05_05.png",
+      "note": "Isolated abstract design-component cards; reviewed.",
+      "path": "alderwell-site/public/images/phase_05/05_05.webp"
+    },
+    {
+      "phase": "5",
+      "slot": "6",
+      "source_id": "",
+      "status": "approved_concept_visual",
+      "optimized_path": "alderwell-site/public/images/phase_05/05_06.webp",
+      "source": "assets/generated-originals/phase_05/05_06.png",
+      "note": "Standalone brand material/color swatches; reviewed.",
+      "path": "alderwell-site/public/images/phase_05/05_06.webp"
+    },
+    {
+      "phase": "5",
+      "slot": "7",
+      "source_id": "",
+      "status": "approved_concept_visual",
+      "optimized_path": "alderwell-site/public/images/phase_05/05_07.webp",
+      "source": "assets/generated-originals/phase_05/05_07.png",
+      "note": "Typography specimen with only Aa; reviewed.",
+      "path": "alderwell-site/public/images/phase_05/05_07.webp"
+    },
+    {
+      "phase": "5",
+      "slot": "8",
+      "source_id": "generated_20261204_05_08",
+      "status": "generated_qa_pass",
+      "optimized_path": "alderwell-site/public/images/phase_05/05_08.webp",
+      "source": "assets/generated-originals/phase_05/05_08.png",
+      "note": "Assembled brand system concept, separate single scene image.",
+      "path": "assets/generated-originals/phase_05/05_08.png"
+    },
+    {
+      "phase": "6",
+      "slot": "1",
+      "source_id": "3",
+      "status": "candidate",
+      "optimized_path": "phase_06/06_01.webp",
+      "source": "a_cinematic_3d_digital_studio_scene_a_glossy_dark.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_06/06_01.webp"
+    },
+    {
+      "phase": "6",
+      "slot": "2",
+      "source_id": "",
+      "status": "approved_concept_visual",
+      "optimized_path": "alderwell-site/public/images/phase_06/06_02.webp",
+      "source": "assets/generated-originals/phase_06/06_02.png",
+      "note": "Standalone VELMORA skincare concept image; no logo or text; reviewed.",
+      "path": "alderwell-site/public/images/phase_06/06_02.webp"
+    },
+    {
+      "phase": "6",
+      "slot": "3",
+      "source_id": "",
+      "status": "approved_concept_visual",
+      "optimized_path": "alderwell-site/public/images/phase_06/06_03.webp",
+      "source": "assets/generated-originals/phase_06/06_03.png",
+      "note": "Standalone Ember & Oak restaurant concept image; no logo or text; reviewed.",
+      "path": "alderwell-site/public/images/phase_06/06_03.webp"
+    },
+    {
+      "phase": "6",
+      "slot": "4",
+      "source_id": "",
+      "status": "approved_concept_visual",
+      "optimized_path": "alderwell-site/public/images/phase_06/06_04.webp",
+      "source": "assets/generated-originals/phase_06/06_04.png",
+      "note": "Standalone NORTHVALE fashion concept image; no logo or text; reviewed.",
+      "path": "alderwell-site/public/images/phase_06/06_04.webp"
+    },
+    {
+      "phase": "6",
+      "slot": "5",
+      "source_id": "",
+      "status": "approved_concept_visual",
+      "optimized_path": "alderwell-site/public/images/phase_06/06_05.webp",
+      "source": "assets/generated-originals/phase_06/06_05.png",
+      "note": "Standalone AXENT headphone concept image; no logo or text; reviewed.",
+      "path": "alderwell-site/public/images/phase_06/06_05.webp"
+    },
+    {
+      "phase": "6",
+      "slot": "6",
+      "source_id": "",
+      "status": "approved_concept_visual",
+      "optimized_path": "alderwell-site/public/images/phase_06/06_06.webp",
+      "source": "assets/generated-originals/phase_06/06_06.png",
+      "note": "Standalone Westhaven home exterior concept image; correct mapping confirmed; reviewed.",
+      "path": "alderwell-site/public/images/phase_06/06_06.webp"
+    },
+    {
+      "phase": "6",
+      "slot": "7",
+      "source_id": "",
+      "status": "approved_concept_visual",
+      "optimized_path": "alderwell-site/public/images/phase_06/06_07.webp",
+      "source": "assets/generated-originals/phase_06/06_07.png",
+      "note": "Standalone FORGE training concept image; correct mapping confirmed; reviewed.",
+      "path": "alderwell-site/public/images/phase_06/06_07.webp"
+    },
+    {
+      "phase": "6",
+      "slot": "8",
+      "source_id": "",
+      "status": "approved_concept_visual",
+      "optimized_path": "alderwell-site/public/images/phase_06/06_08.webp",
+      "source": "assets/generated-originals/phase_06/06_08.png",
+      "note": "Standalone AUREVANT watch concept image; correct mapping confirmed; reviewed.",
+      "path": "alderwell-site/public/images/phase_06/06_08.webp"
+    },
+    {
+      "phase": "6",
+      "slot": "9",
+      "source_id": "",
+      "status": "approved_concept_visual",
+      "optimized_path": "alderwell-site/public/images/phase_06/06_09.svg",
+      "source": "assets/generated-originals/phase_06/06_09.svg",
+      "note": "Code-built illustrative dashboard shell; contains no performance metrics; reviewed.",
+      "path": "alderwell-site/public/images/phase_06/06_09.svg"
+    },
+    {
+      "phase": "7",
+      "slot": "1",
+      "source_id": "84",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_01.webp",
+      "source": "a_clean_photorealistic_product_still_life_scene_i.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_01.webp"
+    },
+    {
+      "phase": "7",
+      "slot": "2",
+      "source_id": "129",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_02.webp",
+      "source": "a_photorealistic_luxury_skincare_product_still_lif.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_02.webp"
+    },
+    {
+      "phase": "7",
+      "slot": "3",
+      "source_id": "127",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_03.webp",
+      "source": "a_photorealistic_close_up_beauty_skincare_scene_a.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_03.webp"
+    },
+    {
+      "phase": "7",
+      "slot": "4",
+      "source_id": "116",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_04.webp",
+      "source": "a_high_end_product_photography_scene_a_serene_na.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_04.webp"
+    },
+    {
+      "phase": "7",
+      "slot": "5",
+      "source_id": "130",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_05.webp",
+      "source": "a_photorealistic_studio_lit_product_still_life_on.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_05.webp"
+    },
+    {
+      "phase": "7",
+      "slot": "6",
+      "source_id": "123",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_06.webp",
+      "source": "a_hyper_realistic_cinematic_restaurant_food_photo.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_06.webp"
+    },
+    {
+      "phase": "7",
+      "slot": "7",
+      "source_id": "15",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_07.webp",
+      "source": "a_cinematic_close_up_restaurant_kitchen_scene_a_f.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_07.webp"
+    },
+    {
+      "phase": "7",
+      "slot": "8",
+      "source_id": "133",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_08.webp",
+      "source": "a_richly_lit_moody_interior_restaurant_scene_ups.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_08.webp"
+    },
+    {
+      "phase": "7",
+      "slot": "9",
+      "source_id": "140",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_09.webp",
+      "source": "a_warm_cinematic_restaurant_scene_a_cozy_upscal.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_09.webp"
+    },
+    {
+      "phase": "7",
+      "slot": "10",
+      "source_id": "101",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_10.webp",
+      "source": "a_close_up_cinematic_studio_tabletop_food_packagi.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_10.webp"
+    },
+    {
+      "phase": "7",
+      "slot": "11",
+      "source_id": "72",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_11.webp",
+      "source": "a_cinematic_urban_streetwear_portrait_advertisemen.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_11.webp"
+    },
+    {
+      "phase": "7",
+      "slot": "12",
+      "source_id": "60",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_12.webp",
+      "source": "a_cinematic_outdoor_fashion_portrait_in_a_modern_c.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_12.webp"
+    },
+    {
+      "phase": "7",
+      "slot": "13",
+      "source_id": "102",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_13.webp",
+      "source": "a_crisp_cinematic_street_style_photo_of_a_single.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_13.webp"
+    },
+    {
+      "phase": "7",
+      "slot": "14",
+      "source_id": "126",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_14.webp",
+      "source": "a_minimalist_studio_product_photo_scene_a_modern.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_14.webp"
+    },
+    {
+      "phase": "7",
+      "slot": "15",
+      "source_id": "118",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_15.webp",
+      "source": "a_high_quality_fashion_portrait_scene_a_young_adu.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_15.webp"
+    },
+    {
+      "phase": "7",
+      "slot": "16",
+      "source_id": "64",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_16.webp",
+      "source": "a_cinematic_product_studio_shot_of_a_matte_black_o.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_16.webp"
+    },
+    {
+      "phase": "7",
+      "slot": "17",
+      "source_id": "105",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_17.webp",
+      "source": "a_dramatic_product_shot_scene_close_up_of_matte_b.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_17.webp"
+    },
+    {
+      "phase": "7",
+      "slot": "18",
+      "source_id": "61",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_18.webp",
+      "source": "a_cinematic_photorealistic_product_shot_scene_a.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_18.webp"
+    },
+    {
+      "phase": "7",
+      "slot": "19",
+      "source_id": "108",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_19.webp",
+      "source": "a_high_contrast_cinematic_product_shot_of_over_ea.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_19.webp"
+    },
+    {
+      "phase": "7",
+      "slot": "20",
+      "source_id": "131",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_20.webp",
+      "source": "a_polished_product_advertisement_scene_a_close_w.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_20.webp"
+    },
+    {
+      "phase": "7",
+      "slot": "21",
+      "source_id": "139",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_21.webp",
+      "source": "a_stunning_wideshot_exterior_of_a_modern_luxury_hi.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_21.webp"
+    },
+    {
+      "phase": "7",
+      "slot": "22",
+      "source_id": "1",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_22.webp",
+      "source": "a_bright_luxurious_modern_living_room_interior_in.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_22.webp"
+    },
+    {
+      "phase": "7",
+      "slot": "23",
+      "source_id": "",
+      "status": "candidate",
+      "optimized_path": "",
+      "source": "a_wide_cinematic_aerial_drone_view_of_the_same_mo.png",
+      "note": "New candidate; verify property continuity",
+      "path": "assets/candidates/phase_07/07_23.webp"
+    },
+    {
+      "phase": "7",
+      "slot": "24",
+      "source_id": "115",
+      "status": "candidate",
+      "optimized_path": "phase_07/07_24.webp",
+      "source": "a_high_end_modern_luxury_estate_exterior_at_golden.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_07/07_24.webp"
+    },
+    {
+      "phase": "7",
+      "slot": "25",
+      "source_id": "16",
+      "status": "corrected_qa_pass",
+      "optimized_path": "phase_07/07_25.webp",
+      "source": "a_cinematic_commercial_gym_fitness_branding_photo.png",
+      "note": "Corrected FORGE athletic hero photo; charcoal/olive styling, removed unsupported logo typography. Original preserved at review/phase_07/07_25.webp.",
+      "path": "review/phase_07/07_25.webp",
+      "corrected_path": "assets/corrections/phase_07/07_25.png",
+      "corrected_optimized_path": "alderwell-site/public/images/corrections/phase_07/07_25.webp"
+    },
+    {
+      "phase": "7",
+      "slot": "26",
+      "source_id": "103",
+      "status": "corrected_qa_pass",
+      "optimized_path": "phase_07/07_26.webp",
+      "source": "a_dramatic_cinematic_gym_brand_photoshoot_scene.png",
+      "note": "Corrected FORGE workout image; consistent charcoal/olive campaign styling, no claims or logos. Original preserved at review/phase_07/07_26.webp.",
+      "path": "review/phase_07/07_26.webp",
+      "corrected_path": "assets/corrections/phase_07/07_26.png",
+      "corrected_optimized_path": "alderwell-site/public/images/corrections/phase_07/07_26.webp"
+    },
+    {
+      "phase": "7",
+      "slot": "27",
+      "source_id": "104",
+      "status": "corrected_qa_pass",
+      "optimized_path": "phase_07/07_27.webp",
+      "source": "a_dramatic_high_detail_promotional_gym_athletic_s.png",
+      "note": "Corrected FORGE lifestyle image; coordinated apparel palette, no visible brand claims. Original preserved at review/phase_07/07_27.webp.",
+      "path": "review/phase_07/07_27.webp",
+      "corrected_path": "assets/corrections/phase_07/07_27.png",
+      "corrected_optimized_path": "alderwell-site/public/images/corrections/phase_07/07_27.webp"
+    },
+    {
+      "phase": "7",
+      "slot": "28",
+      "source_id": "63",
+      "status": "corrected_qa_pass",
+      "optimized_path": "phase_07/07_28.webp",
+      "source": "a_cinematic_product_still_life_gym_scene_a_close.png",
+      "note": "Corrected FORGE accessories image; matching charcoal/olive product family with blank surfaces. Original preserved at review/phase_07/07_28.webp.",
+      "path": "review/phase_07/07_28.webp",
+      "corrected_path": "assets/corrections/phase_07/07_28.png",
+      "corrected_optimized_path": "alderwell-site/public/images/corrections/phase_07/07_28.webp"
+    },
+    {
+      "phase": "7",
+      "slot": "29",
+      "source_id": "125",
+      "status": "corrected_qa_pass",
+      "optimized_path": "phase_07/07_29.webp",
+      "source": "a_luxurious_product_advertisement_scene_close_up.png",
+      "note": "Corrected AUREVANT hero: consistent gold bracelet and black three-hand dial. Original preserved at review/phase_07/07_29.webp.",
+      "path": "review/phase_07/07_29.webp",
+      "corrected_path": "assets/corrections/phase_07/07_29.png",
+      "corrected_optimized_path": "alderwell-site/public/images/corrections/phase_07/07_29.webp"
+    },
+    {
+      "phase": "7",
+      "slot": "30",
+      "source_id": "",
+      "status": "corrected_qa_pass",
+      "optimized_path": "",
+      "source": "a_hyper_realistic_close_up_luxury_product_shot_th.png",
+      "note": "Corrected AUREVANT macro: same case, black dial and gold indices. Original preserved at review/phase_07/07_30.webp.",
+      "path": "review/phase_07/07_30.webp",
+      "corrected_path": "assets/corrections/phase_07/07_30.png",
+      "corrected_optimized_path": "alderwell-site/public/images/corrections/phase_07/07_30.webp"
+    },
+    {
+      "phase": "7",
+      "slot": "31",
+      "source_id": "",
+      "status": "corrected_qa_pass",
+      "optimized_path": "",
+      "source": "a_cinematic_ultra_detailed_luxury_lifestyle_close.png",
+      "note": "Corrected AUREVANT lifestyle: coordinated gold watch and black dial, no alternate model. Original preserved at review/phase_07/07_31.webp.",
+      "path": "review/phase_07/07_31.webp",
+      "corrected_path": "assets/corrections/phase_07/07_31.png",
+      "corrected_optimized_path": "alderwell-site/public/images/corrections/phase_07/07_31.webp"
+    },
+    {
+      "phase": "7",
+      "slot": "32",
+      "source_id": "",
+      "status": "corrected_qa_pass",
+      "optimized_path": "",
+      "source": "a_luxurious_product_still_life_scene_a_close_up.png",
+      "note": "Corrected AUREVANT packaging: consistent watch with blank packaging; no generated logo/text. Original preserved at review/phase_07/07_32.webp.",
+      "path": "review/phase_07/07_32.webp",
+      "corrected_path": "assets/corrections/phase_07/07_32.png",
+      "corrected_optimized_path": "alderwell-site/public/images/corrections/phase_07/07_32.webp"
+    },
+    {
+      "phase": "7",
+      "slot": "33",
+      "source_id": "77",
+      "status": "corrected_qa_pass",
+      "optimized_path": "phase_07/07_33.webp",
+      "source": "a_clean_high_end_ui_product_screenshot_of_a_saas.png",
+      "note": "Corrected ClarityOS dashboard overview: green brand system, no numeric metrics or personal data. Original preserved at review/phase_07/07_33.webp.",
+      "path": "review/phase_07/07_33.webp",
+      "corrected_path": "assets/corrections/phase_07/07_33.png",
+      "corrected_optimized_path": "alderwell-site/public/images/corrections/phase_07/07_33.webp"
+    },
+    {
+      "phase": "7",
+      "slot": "34",
+      "source_id": "83",
+      "status": "corrected_qa_pass",
+      "optimized_path": "phase_07/07_34.webp",
+      "source": "a_clean_modern_saas_dashboard_screenshot_for_cla.png",
+      "note": "Corrected ClarityOS task board: green and off-white UI with blank cards, no names or claims. Original preserved at review/phase_07/07_34.webp.",
+      "path": "review/phase_07/07_34.webp",
+      "corrected_path": "assets/corrections/phase_07/07_34.png",
+      "corrected_optimized_path": "alderwell-site/public/images/corrections/phase_07/07_34.webp"
+    },
+    {
+      "phase": "7",
+      "slot": "35",
+      "source_id": "generated_20261204_07_35",
+      "status": "generated_qa_pass",
+      "optimized_path": "alderwell-site/public/images/phase_07/07_35.webp",
+      "source": "assets/generated-originals/phase_07/07_35.png",
+      "note": "ClarityOS dashboard device preview concept; visual fit checked against supplied green interface family.",
+      "path": "assets/generated-originals/phase_07/07_35.png"
+    },
+    {
+      "phase": "7",
+      "slot": "36",
+      "source_id": "73",
+      "status": "corrected_qa_pass",
+      "optimized_path": "phase_07/07_36.webp",
+      "source": "a_clean_bright_product_landing_style_promotional.png",
+      "note": "Corrected ClarityOS promo page: consistent green system, blank copy zones and no claims. Original preserved at review/phase_07/07_36.webp.",
+      "path": "review/phase_07/07_36.webp",
+      "corrected_path": "assets/corrections/phase_07/07_36.png",
+      "corrected_optimized_path": "alderwell-site/public/images/corrections/phase_07/07_36.webp"
+    },
+    {
+      "phase": "8",
+      "slot": "1",
+      "source_id": "37",
+      "status": "candidate",
+      "optimized_path": "phase_08/08_01.webp",
+      "source": "a_cinematic_high_detail_3d_neon_tech_scene_a_sle.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_08/08_01.webp"
+    },
+    {
+      "phase": "8",
+      "slot": "2",
+      "source_id": "14",
+      "status": "candidate",
+      "optimized_path": "phase_08/08_02.webp",
+      "source": "a_cinematic_cinematic_sci_fi_studio_scene_continu.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_08/08_02.webp"
+    },
+    {
+      "phase": "8",
+      "slot": "3",
+      "source_id": "55",
+      "status": "candidate",
+      "optimized_path": "phase_08/08_03.webp",
+      "source": "a_cinematic_neon_lit_creative_editing_studio_scen.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_08/08_03.webp"
+    },
+    {
+      "phase": "8",
+      "slot": "4",
+      "source_id": "56",
+      "status": "candidate",
+      "optimized_path": "phase_08/08_04.webp",
+      "source": "a_cinematic_neon_lit_creative_office_scene_for_al.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_08/08_04.webp"
+    },
+    {
+      "phase": "8",
+      "slot": "5",
+      "source_id": "47",
+      "status": "candidate",
+      "optimized_path": "phase_08/08_05.webp",
+      "source": "a_cinematic_high_detail_studio_desk_workspace_for.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_08/08_05.webp"
+    },
+    {
+      "phase": "8",
+      "slot": "6",
+      "source_id": "generated_20261204_08_06",
+      "status": "generated_qa_pass",
+      "optimized_path": "alderwell-site/public/images/phase_08/08_06.webp",
+      "source": "assets/generated-originals/phase_08/08_06.png",
+      "note": "Abstract code-to-component transformation concept.",
+      "path": "assets/generated-originals/phase_08/08_06.png"
+    },
+    {
+      "phase": "8",
+      "slot": "7",
+      "source_id": "generated_20261204_08_07",
+      "status": "generated_qa_pass",
+      "optimized_path": "alderwell-site/public/images/phase_08/08_07.webp",
+      "source": "assets/generated-originals/phase_08/08_07.png",
+      "note": "Responsive desktop and mobile web layout concept.",
+      "path": "assets/generated-originals/phase_08/08_07.png"
+    },
+    {
+      "phase": "8",
+      "slot": "8",
+      "source_id": "generated_20261204_08_08",
+      "status": "generated_qa_pass",
+      "optimized_path": "alderwell-site/public/images/phase_08/08_08.webp",
+      "source": "assets/generated-originals/phase_08/08_08.png",
+      "note": "Finished website showcase concept.",
+      "path": "assets/generated-originals/phase_08/08_08.png"
+    },
+    {
+      "phase": "9",
+      "slot": "1",
+      "source_id": "",
+      "status": "corrected_qa_pass",
+      "optimized_path": "",
+      "source": "a_polished_desktop_browser_screenshot_hero_landi.png",
+      "note": "Corrected VELMORA desktop mockup: coordinated sage/cream palette, matching amber product packaging, no claims or metrics. Original preserved at review/phase_09/09_01.webp.",
+      "path": "review/phase_09/09_01.webp",
+      "corrected_path": "assets/corrections/phase_09/09_01.png",
+      "corrected_optimized_path": "alderwell-site/public/images/corrections/phase_09/09_01.webp"
+    },
+    {
+      "phase": "9",
+      "slot": "2",
+      "source_id": "",
+      "status": "corrected_qa_pass",
+      "optimized_path": "",
+      "source": "a_realistic_product_mockup_a_close_up_smartphone.png",
+      "note": "Corrected VELMORA mobile mockup: coordinated with desktop palette and same product family, no claims or metrics. Original preserved at review/phase_09/09_02.webp.",
+      "path": "review/phase_09/09_02.webp",
+      "corrected_path": "assets/corrections/phase_09/09_02.png",
+      "corrected_optimized_path": "alderwell-site/public/images/corrections/phase_09/09_02.webp"
+    },
+    {
+      "phase": "9",
+      "slot": "3",
+      "source_id": "generated_20261204_09_03",
+      "status": "generated_qa_pass",
+      "optimized_path": "alderwell-site/public/images/phase_09/09_03.webp",
+      "source": "assets/generated-originals/phase_09/09_03.png",
+      "note": "Ember & Oak desktop website concept visual, fictional brand.",
+      "path": "assets/generated-originals/phase_09/09_03.png"
+    },
+    {
+      "phase": "9",
+      "slot": "4",
+      "source_id": "generated_20261204_09_04",
+      "status": "generated_qa_pass",
+      "optimized_path": "alderwell-site/public/images/phase_09/09_04.webp",
+      "source": "assets/generated-originals/phase_09/09_04.png",
+      "note": "Ember & Oak mobile website concept visual, fictional brand.",
+      "path": "assets/generated-originals/phase_09/09_04.png"
+    },
+    {
+      "phase": "9",
+      "slot": "5",
+      "source_id": "generated_20261204_09_05",
+      "status": "generated_qa_pass",
+      "optimized_path": "alderwell-site/public/images/phase_09/09_05.webp",
+      "source": "assets/generated-originals/phase_09/09_05.png",
+      "note": "NORTHVALE desktop shop website concept visual, fictional brand.",
+      "path": "assets/generated-originals/phase_09/09_05.png"
+    },
+    {
+      "phase": "9",
+      "slot": "6",
+      "source_id": "generated_20261204_09_06",
+      "status": "generated_qa_pass",
+      "optimized_path": "alderwell-site/public/images/phase_09/09_06.webp",
+      "source": "assets/generated-originals/phase_09/09_06.png",
+      "note": "NORTHVALE mobile website concept visual, fictional brand.",
+      "path": "assets/generated-originals/phase_09/09_06.png"
+    },
+    {
+      "phase": "9",
+      "slot": "7",
+      "source_id": "generated_20261204_09_07",
+      "status": "generated_qa_pass",
+      "optimized_path": "alderwell-site/public/images/phase_09/09_07.webp",
+      "source": "assets/generated-originals/phase_09/09_07.png",
+      "note": "AXENT Audio desktop ecommerce concept visual, fictional brand.",
+      "path": "assets/generated-originals/phase_09/09_07.png"
+    },
+    {
+      "phase": "9",
+      "slot": "8",
+      "source_id": "generated_20261204_09_08",
+      "status": "generated_qa_pass",
+      "optimized_path": "alderwell-site/public/images/phase_09/09_08.webp",
+      "source": "assets/generated-originals/phase_09/09_08.png",
+      "note": "AXENT Audio mobile ecommerce concept visual, fictional brand.",
+      "path": "assets/generated-originals/phase_09/09_08.png"
+    },
+    {
+      "phase": "9",
+      "slot": "9",
+      "source_id": "generated_20261204_09_09",
+      "status": "generated_qa_pass",
+      "optimized_path": "alderwell-site/public/images/phase_09/09_09.webp",
+      "source": "assets/generated-originals/phase_09/09_09.png",
+      "note": "Westhaven Estates desktop property website concept visual.",
+      "path": "assets/generated-originals/phase_09/09_09.png"
+    },
+    {
+      "phase": "9",
+      "slot": "10",
+      "source_id": "generated_20261204_09_10",
+      "status": "generated_qa_pass",
+      "optimized_path": "alderwell-site/public/images/phase_09/09_10.webp",
+      "source": "assets/generated-originals/phase_09/09_10.png",
+      "note": "Westhaven Estates mobile property website concept visual.",
+      "path": "assets/generated-originals/phase_09/09_10.png"
+    },
+    {
+      "phase": "9",
+      "slot": "11",
+      "source_id": "generated_20261204_09_11",
+      "status": "generated_qa_pass",
+      "optimized_path": "alderwell-site/public/images/phase_09/09_11.webp",
+      "source": "assets/generated-originals/phase_09/09_11.png",
+      "note": "FORGE Athletics desktop ecommerce concept visual.",
+      "path": "assets/generated-originals/phase_09/09_11.png"
+    },
+    {
+      "phase": "9",
+      "slot": "12",
+      "source_id": "generated_20261204_09_12",
+      "status": "generated_qa_pass",
+      "optimized_path": "alderwell-site/public/images/phase_09/09_12.webp",
+      "source": "assets/generated-originals/phase_09/09_12.png",
+      "note": "FORGE Athletics mobile website concept visual.",
+      "path": "assets/generated-originals/phase_09/09_12.png"
+    },
+    {
+      "phase": "9",
+      "slot": "13",
+      "source_id": "generated_20261204_09_13",
+      "status": "generated_qa_pass",
+      "optimized_path": "alderwell-site/public/images/phase_09/09_13.webp",
+      "source": "assets/generated-originals/phase_09/09_13.png",
+      "note": "AUREVANT desktop watch ecommerce concept visual.",
+      "path": "assets/generated-originals/phase_09/09_13.png"
+    },
+    {
+      "phase": "9",
+      "slot": "14",
+      "source_id": "generated_20261204_09_14",
+      "status": "generated_qa_pass",
+      "optimized_path": "alderwell-site/public/images/phase_09/09_14.webp",
+      "source": "assets/generated-originals/phase_09/09_14.png",
+      "note": "AUREVANT mobile watch ecommerce concept visual.",
+      "path": "assets/generated-originals/phase_09/09_14.png"
+    },
+    {
+      "phase": "9",
+      "slot": "15",
+      "source_id": "generated_20261204_09_15",
+      "status": "generated_qa_pass",
+      "optimized_path": "alderwell-site/public/images/phase_09/09_15.webp",
+      "source": "assets/generated-originals/phase_09/09_15.png",
+      "note": "ClarityOS desktop dashboard concept visual, green interface.",
+      "path": "assets/generated-originals/phase_09/09_15.png"
+    },
+    {
+      "phase": "9",
+      "slot": "16",
+      "source_id": "generated_20261204_09_16",
+      "status": "generated_qa_pass",
+      "optimized_path": "alderwell-site/public/images/phase_09/09_16.webp",
+      "source": "assets/generated-originals/phase_09/09_16.png",
+      "note": "ClarityOS mobile dashboard concept visual, green interface.",
+      "path": "assets/generated-originals/phase_09/09_16.png"
+    },
+    {
+      "phase": "10",
+      "slot": "1",
+      "source_id": "20",
+      "status": "candidate",
+      "optimized_path": "phase_10/10_01.webp",
+      "source": "a_cinematic_futuristic_3d_digital_shop_scene_in_a.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_10/10_01.webp"
+    },
+    {
+      "phase": "10",
+      "slot": "2",
+      "source_id": "21",
+      "status": "candidate",
+      "optimized_path": "phase_10/10_02.webp",
+      "source": "a_cinematic_futuristic_3d_digital_shop_scene_in_t.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_10/10_02.webp"
+    },
+    {
+      "phase": "10",
+      "slot": "3",
+      "source_id": "54",
+      "status": "candidate",
+      "optimized_path": "phase_10/10_03.webp",
+      "source": "a_cinematic_neon_lit_3d_studio_scene_for_alderwel.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_10/10_03.webp"
+    },
+    {
+      "phase": "10",
+      "slot": "4",
+      "source_id": "51",
+      "status": "candidate",
+      "optimized_path": "phase_10/10_04.webp",
+      "source": "a_cinematic_neon_3d_scene_a_sleek_futuristic_di.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_10/10_04.webp"
+    },
+    {
+      "phase": "10",
+      "slot": "5",
+      "source_id": "",
+      "status": "approved_concept_visual",
+      "optimized_path": "alderwell-site/public/images/phase_10/10_05.webp",
+      "source": "assets/generated-originals/phase_10/10_05.png",
+      "note": "Website-template mockup image; explicitly illustrative, no files for sale.",
+      "path": "alderwell-site/public/images/phase_10/10_05.webp"
+    },
+    {
+      "phase": "10",
+      "slot": "6",
+      "source_id": "",
+      "status": "approved_concept_visual",
+      "optimized_path": "alderwell-site/public/images/phase_10/10_06.webp",
+      "source": "assets/generated-originals/phase_10/10_06.png",
+      "note": "Social-template mockup image; explicitly illustrative, no files for sale.",
+      "path": "alderwell-site/public/images/phase_10/10_06.webp"
+    },
+    {
+      "phase": "10",
+      "slot": "7",
+      "source_id": "generated_20261204_10_07",
+      "status": "generated_qa_pass",
+      "optimized_path": "alderwell-site/public/images/phase_10/10_07.webp",
+      "source": "assets/generated-originals/phase_10/10_07.png",
+      "note": "Fictional brand workbook product preview; no real client content.",
+      "path": "assets/generated-originals/phase_10/10_07.png"
+    },
+    {
+      "phase": "10",
+      "slot": "8",
+      "source_id": "generated_20261204_10_08",
+      "status": "generated_qa_pass",
+      "optimized_path": "alderwell-site/public/images/phase_10/10_08.webp",
+      "source": "assets/generated-originals/phase_10/10_08.png",
+      "note": "Digital product display concept artwork; no purchase/download function implied.",
+      "path": "assets/generated-originals/phase_10/10_08.png"
+    },
+    {
+      "phase": "11",
+      "slot": "1",
+      "source_id": "32",
+      "status": "candidate",
+      "optimized_path": "phase_11/11_01.webp",
+      "source": "a_cinematic_futuristic_studio_scene_a_sleek_lapt.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_11/11_01.webp"
+    },
+    {
+      "phase": "11",
+      "slot": "2",
+      "source_id": "46",
+      "status": "candidate",
+      "optimized_path": "phase_11/11_02.webp",
+      "source": "a_cinematic_high_detail_promotional_scene_a_slee.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_11/11_02.webp"
+    },
+    {
+      "phase": "11",
+      "slot": "3",
+      "source_id": "62",
+      "status": "candidate",
+      "optimized_path": "phase_11/11_03.webp",
+      "source": "a_cinematic_product_photography_studio_scene_for.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_11/11_03.webp"
+    },
+    {
+      "phase": "11",
+      "slot": "4",
+      "source_id": "114",
+      "status": "candidate",
+      "optimized_path": "phase_11/11_04.webp",
+      "source": "a_high_end_commercial_product_photography_studio_s.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_11/11_04.webp"
+    },
+    {
+      "phase": "11",
+      "slot": "5",
+      "source_id": "45",
+      "status": "candidate",
+      "optimized_path": "phase_11/11_05.webp",
+      "source": "a_cinematic_high_detail_production_studio_scene_f.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_11/11_05.webp"
+    },
+    {
+      "phase": "11",
+      "slot": "6",
+      "source_id": "69",
+      "status": "candidate",
+      "optimized_path": "phase_11/11_06.webp",
+      "source": "a_cinematic_ultra_detailed_3d_cg_scene_of_a_futur.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_11/11_06.webp"
+    },
+    {
+      "phase": "11",
+      "slot": "7",
+      "source_id": "generated_20261204_11_07",
+      "status": "generated_qa_pass",
+      "optimized_path": "alderwell-site/public/images/phase_11/11_07.webp",
+      "source": "assets/generated-originals/phase_11/11_07.png",
+      "note": "Three-stage creative process visual; illustrative concept, no claims.",
+      "path": "assets/generated-originals/phase_11/11_07.png"
+    },
+    {
+      "phase": "11",
+      "slot": "8",
+      "source_id": "145",
+      "status": "candidate",
+      "optimized_path": "phase_11/11_08.webp",
+      "source": "cinematic_3d_digital_marketing_studio_scene_a_fu.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_11/11_08.webp"
+    },
+    {
+      "phase": "12",
+      "slot": "1",
+      "source_id": "52",
+      "status": "candidate",
+      "optimized_path": "phase_12/12_01.webp",
+      "source": "a_cinematic_neon_3d_scene_the_orbit_a_style_a_l.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_12/12_01.webp"
+    },
+    {
+      "phase": "12",
+      "slot": "2",
+      "source_id": "generated_20261204_12_02",
+      "status": "generated_qa_pass",
+      "optimized_path": "alderwell-site/public/images/phase_12/12_02.webp",
+      "source": "assets/generated-originals/phase_12/12_02.png",
+      "note": "Portfolio energy convergence visual, no logo.",
+      "path": "assets/generated-originals/phase_12/12_02.png"
+    },
+    {
+      "phase": "12",
+      "slot": "3",
+      "source_id": "39",
+      "status": "candidate",
+      "optimized_path": "phase_12/12_03.webp",
+      "source": "a_cinematic_high_detail_3d_sci_fi_landscape_scene.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_12/12_03.webp"
+    },
+    {
+      "phase": "12",
+      "slot": "4",
+      "source_id": "25",
+      "status": "candidate",
+      "optimized_path": "phase_12/12_04.webp",
+      "source": "a_cinematic_futuristic_dark_studio_background_a_d.png",
+      "note": "Prior audit candidate; visual approval pending",
+      "path": "assets/candidates/phase_12/12_04.webp"
+    },
+    {
+      "phase": "12",
+      "slot": "5",
+      "source_id": "generated_20261204_12_05",
+      "status": "generated_qa_pass",
+      "optimized_path": "alderwell-site/public/images/phase_12/12_05.webp",
+      "source": "assets/generated-originals/phase_12/12_05.png",
+      "note": "Dark magenta closing background frame, no text/logo.",
+      "path": "assets/generated-originals/phase_12/12_05.png"
+    }
+  ],
+  "videos": [
+    {
+      "id": "V01-take-1",
+      "source": "Energy_spark_reveals_logo_26203f9e.mp4",
+      "path": "review/v01-take-1.mp4",
+      "status": "correction",
+      "note": "640x360; 8 seconds; alternate logo geometry and visible watermark; muted optimized review copy",
+      "frame_references": {
+        "start": "assets/video-frames/V01_start_spark.png",
+        "end": null,
+        "note": "Verified Orbit-A end frame unavailable."
+      },
+      "final_status": "rendered_review_only; alternate sharp-A geometry and visible lower-right watermark"
+    },
+    {
+      "id": "V01-take-2",
+      "source": "Energy_spark_reveals_logo_75200216.mp4",
+      "path": "review/v01-take-2.mp4",
+      "status": "correction",
+      "note": "640x360; 8 seconds; alternate logo geometry and visible watermark; muted optimized review copy",
+      "frame_references": {
+        "start": "assets/video-frames/V01_start_spark.png",
+        "end": null,
+        "note": "Verified Orbit-A end frame unavailable."
+      },
+      "final_status": "rendered_review_only; alternate sharp-A geometry and visible lower-right watermark"
+    },
+    {
+      "id": "V02-user-render-portal",
+      "source": "Camera_moving_through_portal_int…_1b60285b.mp4",
+      "path": "review/user-rendered-videos/V02_portal_to_gallery.mp4",
+      "status": "rendered_review_only",
+      "duration_seconds": 8.04,
+      "resolution": "640x360",
+      "codec": "h264",
+      "audio": "AAC",
+      "size_bytes": 2255948,
+      "sequence": "V02 — Orbit portal to creative gallery",
+      "assessment": "Matches portal-to-gallery sequence; dark neon gallery and Alderwell lockup are visible. A generated star watermark appears at lower-right in sampled frames; use as review render, not clean final master."
+    },
+    {
+      "id": "V03-user-render-brand-board",
+      "source": "Assembling_brand_board_in_studio_c973d3fd.mp4",
+      "path": "review/user-rendered-videos/V03_brand_board_assembly.mp4",
+      "status": "rendered_review_only",
+      "duration_seconds": 8.04,
+      "resolution": "640x360",
+      "codec": "h264",
+      "audio": "AAC",
+      "size_bytes": 2011651,
+      "sequence": "V03 — Brand elements assemble",
+      "assessment": "Matches brand-board assembly sequence; Alderwell palette swatches and packaging/design panels are visible. A generated star watermark appears at lower-right in sampled frames; use as review render, not clean final master."
+    }
+  ],
+  "brand_references": [
+    "assets/brand/facebook-cover(1).webp",
+    "assets/brand/profile-1080(1).webp"
+  ],
+  "production_notes": {
+    "generated_assets_batch": "2026-12-04",
+    "approved_generated_phase_06_slots": [
+      "06_02",
+      "06_03",
+      "06_04",
+      "06_05",
+      "06_06",
+      "06_07",
+      "06_08",
+      "06_09"
+    ],
+    "original_logo": "Original brand reference images (profile and Facebook cover) are preserved. Header mark is shown as a CSS crop from the supplied profile artwork without redrawing it; a clean transparent/vector master is still absent, so remaining logo-specific production slots stay blocked.",
+    "all_other_candidates": "Unapproved; preserved without production use",
+    "approved_generated_slots": [
+      "02_06",
+      "02_07",
+      "02_08",
+      "03_06",
+      "03_07",
+      "03_08",
+      "04_07",
+      "04_08",
+      "04_09",
+      "04_10",
+      "05_05",
+      "05_06",
+      "05_07",
+      "06_02",
+      "06_03",
+      "06_04",
+      "06_05",
+      "06_06",
+      "06_07",
+      "06_08",
+      "06_09",
+      "10_05",
+      "10_06"
+    ],
+    "approved_generated_count": 23,
+    "brand_reference_in_site": {
+      "source": "assets/brand/profile-1080(1).webp",
+      "site_path": "alderwell-site/public/brand/profile-1080.webp",
+      "usage": "header mark crop from supplied original brand artwork; source image retained unchanged"
+    }
+  },
+  "incoming_handoff_audit": {
+    "archive": "Alderwell_Chat_Transfer(1).zip",
+    "reviewed_on": "2026-12-04",
+    "inventory": {
+      "total_files": 169,
+      "standalone_images": 161,
+      "provided_contact_sheets": 6,
+      "review_clips": 2,
+      "formats": {
+        ".webp": 167,
+        ".mp4": 2
+      }
+    },
+    "review": "All 161 individual images reviewed in five generated full-inventory sheets; six bundled contact sheets reviewed; both V01 clips confirmed as watermarked alternate-geometry 640x360 8-second samples.",
+    "brand_references": "Original profile and Facebook cover included and retained in assets/brand. Profile artwork visibly contains the requested rounded ribbon Orbit-A form and wordmark.",
+    "disposition": "Unmapped variants remain reference-only. Correct production images preserved; no source/correction asset regenerated.",
+    "result": "Header now uses a CSS crop of the supplied profile artwork as the mark. A clean transparent/vector master is still needed for independent logo assets and exact-logo video frame production."
+  },
+  "delivery_validation": {
+    "verified_on": "2026-12-04",
+    "archives": [
+      "Alderwell_Final_Production.zip",
+      "Alderwell_Website_Source.zip",
+      "Alderwell_Optimized_Assets.zip"
+    ],
+    "zip_integrity": "passed for all three archives"
+  },
+  "user_video_variants": [
+    {
+      "id": "V01-variant-A-75200216",
+      "source": "Energy_spark_reveals_logo_75200216(1).mp4",
+      "path": "review/user-video-variants/V01_variant_A_75200216.mp4",
+      "status": "review_only",
+      "duration_seconds": 8.04,
+      "resolution": "640x360",
+      "codec": "h264",
+      "size_bytes": 2599428,
+      "assessment": "Preferred motion reference; spark transition is smoother and final hold steadier; alternate A geometry and visible lower-right watermark prevent final approval."
+    },
+    {
+      "id": "V01-variant-B-26203f9e",
+      "source": "Energy_spark_reveals_logo_26203f9e(1).mp4",
+      "path": "review/user-video-variants/V01_variant_B_26203f9e.mp4",
+      "status": "review_only",
+      "duration_seconds": 8.04,
+      "resolution": "640x360",
+      "codec": "h264",
+      "size_bytes": 2522919,
+      "assessment": "More visible logo distortion in mid-frames; alternate A geometry and visible lower-right watermark prevent final approval."
+    }
+  ],
+  "logo_generation_attempts": [
+    {
+      "slot": "01_03",
+      "path": "review/logo-attempts/01_03_reference_cutout_attempt.png",
+      "status": "rejected_geometry_mismatch",
+      "reason": "Reference-based output changes the exact ribbon apex and orbit path; not a clean exact master."
+    },
+    {
+      "slot": "01_05",
+      "path": "review/logo-attempts/01_05_stage_attempt.png",
+      "status": "review_only",
+      "reason": "Cinematic stage draft; generated logo representation cannot be certified pixel-identical to source artwork."
+    },
+    {
+      "slot": "01_06",
+      "path": "review/logo-attempts/01_06_monochrome_attempt.png",
+      "status": "rejected_geometry_mismatch",
+      "reason": "Monochrome render alters ribbon contours and orbit geometry."
+    },
+    {
+      "slot": "03_05",
+      "path": "review/logo-attempts/03_05_scene_attempt.png",
+      "status": "review_only",
+      "reason": "Scene draft re-renders the source lockup; cannot certify exact mark and wordmark fidelity."
+    }
+  ],
+  "prepared_video_frames": [
+    {
+      "id": "V04_start_components_alderwell",
+      "path": "assets/video-frames/V04_start_components_alderwell.png",
+      "status": "video_reference_frame",
+      "note": "Brand-aligned dark-mode code-to-browser start frame; no logo or readable copy."
+    },
+    {
+      "id": "V04_end_website_alderwell",
+      "path": "assets/video-frames/V04_end_website_alderwell.png",
+      "status": "video_reference_frame",
+      "note": "Brand-aligned dark-mode site end frame; blank logo area, no readable claims or copy."
+    },
+    {
+      "id": "V01_start_spark",
+      "path": "assets/video-frames/V01_start_spark.png",
+      "status": "video_reference_frame",
+      "note": "Existing clean spark image used as V01 start frame; preferred over the watermark-bearing extracted user-video frame."
+    }
+  ],
+  "flow_frame_pack": {
+    "archive": "Alderwell_Flow_Frames_and_Prompts.zip",
+    "sequences": 5,
+    "separate_frame_files": 10,
+    "disposition": "References for user-rendered Flow videos; no rendered video is claimed."
+  },
+  "incoming_user_video_update": {
+    "reviewed_on": "2026-12-04",
+    "new_files": 2,
+    "sequences_rendered": [
+      "V02",
+      "V03"
+    ],
+    "sequence_status": "V01–V03 have user-rendered review clips; V04 and V05 remain unrendered.",
+    "quality": "Both new clips are H.264 640x360, 8.04 seconds with AAC audio. Sampled frames show a recurring lower-right star watermark. Preserved unmodified as review copies; not approved as clean final masters."
+  }
+}

@@ -49,3 +49,12 @@ next-env.d.ts
 # playwright
 /test-results/
 /playwright-report/
+
+# Large production media: kept locally and in the delivery ZIP, not in git
+/production/handoff-v2/assets/
+/production/handoff-v2/review/
+/production/review/user-rendered-videos/
+/production/review/user-video-variants/
+/production/review/logo-attempts/
+/production/review/latest-logo-candidate.png
+/production/flow-frame-pack/frames/

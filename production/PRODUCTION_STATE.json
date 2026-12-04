@@ -1,61 +1,85 @@
 {
+  "updated": "2026-12-04",
+  "checkpoint": "Handoff v2 (Alderwell_Final_Production(2).zip) integrated into the website; hero redesigned.",
   "image_slots": {
     "candidate": 65,
-    "missing": 51,
-    "correction": 14
+    "missing_initial": 51,
+    "correction_initial": 14,
+    "generated_from_queue": 48,
+    "missing_remaining": 3,
+    "correction_remaining": 1,
+    "candidate_assets_approved": 0,
+    "correction_generated": 13
   },
-  "approved_verified": 45,
+  "website_asset_registry": {
+    "approved_published": 78,
+    "blocked_logo_geometry": 22,
+    "not_used_with_reason": 28,
+    "review_only_files": 25,
+    "exact_logo_slots_blocked": 3,
+    "exact_logo_correction_blocked": 1
+  },
   "videos": [
     {
-      "id": "V01-take-1",
-      "source": "Energy_spark_reveals_logo_26203f9e.mp4",
-      "path": "review/v01-take-1.mp4",
-      "status": "correction",
-      "note": "640x360; 8 seconds; alternate logo geometry and visible watermark; muted optimized review copy"
+      "id": "V01",
+      "status": "rendered_review_only",
+      "files": [
+        "review/user-video-variants/V01_variant_A_75200216.mp4",
+        "review/user-video-variants/V01_variant_B_26203f9e.mp4",
+        "review/v01-take-1.mp4",
+        "review/v01-take-2.mp4"
+      ],
+      "note": "640x360, ~8 s. Sharp-A geometry differs from the Orbit-A and a lower-right star watermark is visible. Variant A is the better motion reference."
     },
     {
-      "id": "V01-take-2",
-      "source": "Energy_spark_reveals_logo_75200216.mp4",
-      "path": "review/v01-take-2.mp4",
-      "status": "correction",
-      "note": "640x360; 8 seconds; alternate logo geometry and visible watermark; muted optimized review copy"
+      "id": "V02",
+      "status": "rendered_review_only",
+      "files": [
+        "review/user-rendered-videos/V02_portal_to_gallery.mp4"
+      ],
+      "note": "H.264 640x360, 8.04 s, AAC. Opens on the original roundel, pushes through the portal into a neon gallery. Lower-right star watermark. Matches its prompt; not a clean final master."
+    },
+    {
+      "id": "V03",
+      "status": "rendered_review_only",
+      "files": [
+        "review/user-rendered-videos/V03_brand_board_assembly.mp4"
+      ],
+      "note": "H.264 640x360, 8.04 s, AAC. Interface elements resolve into a brand-kit flat lay. Lower-right star watermark. Matches its prompt; not a clean final master."
+    },
+    {
+      "id": "V04",
+      "status": "not_rendered",
+      "frames": [
+        "flow-frame-pack/frames/V04/start.png",
+        "flow-frame-pack/frames/V04/end.png"
+      ],
+      "note": "Code becomes a responsive website. Prompt in VIDEO_PROMPTS.md."
+    },
+    {
+      "id": "V05",
+      "status": "not_rendered",
+      "frames": [
+        "flow-frame-pack/frames/V05/start.png",
+        "flow-frame-pack/frames/V05/end-profile-lockup.webp"
+      ],
+      "note": "Portfolio resolves to the Alderwell mark. Prompt in VIDEO_PROMPTS.md."
     }
   ],
-  "missing_video_sequences": [
-    "V02",
-    "V03",
-    "V04",
-    "V05"
-  ],
+  "videos_summary": "3 of 5 sequences have user-rendered review clips (V01 has two variants plus two earlier takes); V04 and V05 remain unrendered. No clean final-approved video exists. No video is served by the website.",
   "website": {
-    "status": "implemented (branch site-cinematic, not deployed)",
-    "routes": [
-      "/",
-      "/work",
-      "/work/[slug] ×8",
-      "/demo/[slug] ×8 concept demos",
-      "/services",
-      "/shop",
-      "/contact",
-      "/privacy",
-      "/terms",
-      "/sitemap.xml",
-      "/robots.txt"
-    ],
-    "chapters_implemented": 9,
-    "scenes_mapped": 37,
-    "demos_functional": 8,
-    "video": "none used — V01 takes are review-only, V02–V05 missing; opening is CSS",
-    "contact": "saves to database (admin → Leads); optional Gmail copy and Telegram alert",
-    "payments": "not configured — shop checkout disabled"
+    "status": "implemented; branch site-cinematic; NOT deployed",
+    "codebase": "e:/mind/brightyard (Next.js 16.4, React 19.3) — the tested implementation. The handoff's website-source/ (a separate ~100-line build) is preserved in the delivery ZIP for reference only.",
+    "chapters": 9,
+    "scenes": 37,
+    "concept_case_studies": 8,
+    "functional_demos": 8,
+    "hero": "Redesigned 2026-12-04: Orbit-A + energy horizon (02_08), orbit of the eight concept brands, line-mask headline, services ticker, pointer parallax, 175vh scroll-out on wide screens.",
+    "contact": "Server-validated enquiry saved to the admin Leads database; optional Gmail copy (GMAIL_USER/GMAIL_APP_PASSWORD). The handoff's CONTACT_ENDPOINT design is not used.",
+    "shop": "Sample listings; cart works; checkout disabled (no payment provider)."
   },
-  "scene_script": "proposed reconstruction (followed; conflicts with the master prompt resolved in favour of the master prompt, recorded per scene)",
-  "image_slots_after_build": {
-    "approved_published": 45,
-    "blocked_logo_geometry": 22,
-    "review_only_files": 16,
-    "missing_with_code_fallback": 51
-  },
-  "approval_note": "Approved for this build after visual inspection by the developer; owner sign-off still recommended (see BLOCKERS.md #1).",
-  "updated": "2026-12-04"
+  "verification": "see TEST_RESULTS.md and PERFORMANCE_REPORT.md for the latest run",
+  "scene_script": "proposed reconstruction (followed)",
+  "exact_logo": "Original profile/cover reference found; header mark uses a non-destructive CSS crop of supplied profile artwork. Clean transparent/vector source remains absent; 3 exact-logo image slots, 1 correction, and exact-logo video frames remain blocked.",
+  "previous_handoff_state": "handoff-v2/PRODUCTION_STATE.json"
 }

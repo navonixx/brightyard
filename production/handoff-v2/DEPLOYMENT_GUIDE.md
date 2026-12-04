@@ -1,0 +1,2 @@
+# Deployment guide
+Extract ZIP into project workspace. Use supported stable Next.js/React versions verified via npm dist-tags. Install dependencies, configure server-only contact/payment secrets in .env.local, run npm run lint (or configured eslint), npm run typecheck, npm run build, npm start. Test mobile and desktop, then deploy to a Node-compatible host. Do not publish review assets or fictional claims. No credentials or hosting configuration supplied.

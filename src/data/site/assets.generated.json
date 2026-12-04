@@ -1537,6 +1537,1326 @@
       "priority": "lazy",
       "note": ""
     },
+    "forge-01": {
+      "id": "forge-01",
+      "group": "portfolio",
+      "source": "assets/corrections/phase_07/07_25.webp",
+      "base": "/assets/portfolio/forge-01",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 11894
+        },
+        {
+          "width": 800,
+          "bytes": 22322
+        },
+        {
+          "width": 1200,
+          "bytes": 36736
+        },
+        {
+          "width": 1672,
+          "bytes": 71232
+        }
+      ],
+      "color": "#181818",
+      "alt": "An athlete in olive training wear taping her wrists in a daylight gym",
+      "scenes": [
+        22
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Handoff v2 correction; no logo shown."
+    },
+    "forge-02": {
+      "id": "forge-02",
+      "group": "portfolio",
+      "source": "assets/corrections/phase_07/07_26.webp",
+      "base": "/assets/portfolio/forge-02",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 7270
+        },
+        {
+          "width": 800,
+          "bytes": 14838
+        },
+        {
+          "width": 1200,
+          "bytes": 26108
+        },
+        {
+          "width": 1672,
+          "bytes": 51376
+        }
+      ],
+      "color": "#181818",
+      "alt": "An athlete lifting a kettlebell from a squat in a dark gym",
+      "scenes": [
+        22
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Handoff v2 correction."
+    },
+    "forge-03": {
+      "id": "forge-03",
+      "group": "portfolio",
+      "source": "assets/corrections/phase_07/07_27.webp",
+      "base": "/assets/portfolio/forge-03",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 19920
+        },
+        {
+          "width": 800,
+          "bytes": 40616
+        },
+        {
+          "width": 1200,
+          "bytes": 67194
+        },
+        {
+          "width": 1672,
+          "bytes": 130396
+        }
+      ],
+      "color": "#181818",
+      "alt": "An athlete resting on a riverside path at sunrise with the city behind",
+      "scenes": [
+        22
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Handoff v2 correction."
+    },
+    "forge-04": {
+      "id": "forge-04",
+      "group": "portfolio",
+      "source": "assets/corrections/phase_07/07_28.webp",
+      "base": "/assets/portfolio/forge-04",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 7206
+        },
+        {
+          "width": 800,
+          "bytes": 19576
+        },
+        {
+          "width": 1200,
+          "bytes": 45598
+        },
+        {
+          "width": 1672,
+          "bytes": 149924
+        }
+      ],
+      "color": "#181818",
+      "alt": "Black and olive training kit: bottle, duffel, gloves and towel on stone blocks",
+      "scenes": [
+        22
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Handoff v2 correction."
+    },
+    "forge-05": {
+      "id": "forge-05",
+      "group": "portfolio",
+      "source": "assets/generated/phase_06/06_07.webp",
+      "base": "/assets/portfolio/forge-05",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 12136
+        },
+        {
+          "width": 800,
+          "bytes": 23886
+        },
+        {
+          "width": 1200,
+          "bytes": 41518
+        },
+        {
+          "width": 1672,
+          "bytes": 82766
+        }
+      ],
+      "color": "#080808",
+      "alt": "An athlete chalking her hands beside a loaded barbell",
+      "scenes": [
+        22
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Handoff v2 generated industry tile."
+    },
+    "aurevant-01": {
+      "id": "aurevant-01",
+      "group": "portfolio",
+      "source": "assets/corrections/phase_07/07_29.webp",
+      "base": "/assets/portfolio/aurevant-01",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 14284
+        },
+        {
+          "width": 800,
+          "bytes": 32274
+        },
+        {
+          "width": 1200,
+          "bytes": 58404
+        },
+        {
+          "width": 1672,
+          "bytes": 122140
+        }
+      ],
+      "color": "#080808",
+      "alt": "A gold watch with a black dial resting on dark rock",
+      "scenes": [
+        23
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Handoff v2 correction; dial verified consistent across the set."
+    },
+    "aurevant-02": {
+      "id": "aurevant-02",
+      "group": "portfolio",
+      "source": "assets/corrections/phase_07/07_30.webp",
+      "base": "/assets/portfolio/aurevant-02",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 15318
+        },
+        {
+          "width": 800,
+          "bytes": 30396
+        },
+        {
+          "width": 1200,
+          "bytes": 50774
+        },
+        {
+          "width": 1672,
+          "bytes": 100194
+        }
+      ],
+      "color": "#180808",
+      "alt": "Close view of the gold case, baton indices and crown",
+      "scenes": [
+        23
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Handoff v2 correction."
+    },
+    "aurevant-03": {
+      "id": "aurevant-03",
+      "group": "portfolio",
+      "source": "assets/corrections/phase_07/07_31.webp",
+      "base": "/assets/portfolio/aurevant-03",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 8690
+        },
+        {
+          "width": 800,
+          "bytes": 20926
+        },
+        {
+          "width": 1200,
+          "bytes": 45646
+        },
+        {
+          "width": 1672,
+          "bytes": 102434
+        }
+      ],
+      "color": "#080808",
+      "alt": "The gold watch on a wrist in a dark suit, city lights behind",
+      "scenes": [
+        23
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Handoff v2 correction."
+    },
+    "aurevant-04": {
+      "id": "aurevant-04",
+      "group": "portfolio",
+      "source": "assets/corrections/phase_07/07_32.webp",
+      "base": "/assets/portfolio/aurevant-04",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 9800
+        },
+        {
+          "width": 800,
+          "bytes": 20026
+        },
+        {
+          "width": 1200,
+          "bytes": 35208
+        },
+        {
+          "width": 1672,
+          "bytes": 74276
+        }
+      ],
+      "color": "#281818",
+      "alt": "The gold watch on a cushion in an open black presentation box",
+      "scenes": [
+        23
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Handoff v2 correction."
+    },
+    "ember-oak-06": {
+      "id": "ember-oak-06",
+      "group": "portfolio",
+      "source": "assets/generated/phase_06/06_03.webp",
+      "base": "/assets/portfolio/ember-oak-06",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 28062
+        },
+        {
+          "width": 800,
+          "bytes": 56798
+        },
+        {
+          "width": 1200,
+          "bytes": 95660
+        },
+        {
+          "width": 1672,
+          "bytes": 180516
+        }
+      ],
+      "color": "#180808",
+      "alt": "A busy wood-fired dining room with steak, pizza and wine on the table",
+      "scenes": [
+        18
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Handoff v2 generated."
+    },
+    "ember-oak-07": {
+      "id": "ember-oak-07",
+      "group": "portfolio",
+      "source": "assets/generated/phase_09/09_03.webp",
+      "base": "/assets/portfolio/ember-oak-07",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 26350
+        },
+        {
+          "width": 800,
+          "bytes": 57844
+        },
+        {
+          "width": 1200,
+          "bytes": 101186
+        },
+        {
+          "width": 1672,
+          "bytes": 199162
+        }
+      ],
+      "color": "#180808",
+      "alt": "Sliced steak with roasted carrots and red wine by the fire",
+      "scenes": [
+        18
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Handoff v2 generated."
+    },
+    "northvale-06": {
+      "id": "northvale-06",
+      "group": "portfolio",
+      "source": "assets/generated/phase_06/06_04.webp",
+      "base": "/assets/portfolio/northvale-06",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 22868
+        },
+        {
+          "width": 800,
+          "bytes": 46912
+        },
+        {
+          "width": 1200,
+          "bytes": 78956
+        },
+        {
+          "width": 1672,
+          "bytes": 147930
+        }
+      ],
+      "color": "#080808",
+      "alt": "A man in a black technical jacket on a rain-wet city street at dusk",
+      "scenes": [
+        19
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Handoff v2 generated."
+    },
+    "axent-06": {
+      "id": "axent-06",
+      "group": "portfolio",
+      "source": "assets/generated/phase_06/06_05.webp",
+      "base": "/assets/portfolio/axent-06",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 8642
+        },
+        {
+          "width": 800,
+          "bytes": 20578
+        },
+        {
+          "width": 1200,
+          "bytes": 38674
+        },
+        {
+          "width": 1672,
+          "bytes": 89044
+        }
+      ],
+      "color": "#181818",
+      "alt": "Black headphones with copper accents on volcanic rock",
+      "scenes": [
+        20
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Handoff v2 generated."
+    },
+    "westhaven-05": {
+      "id": "westhaven-05",
+      "group": "portfolio",
+      "source": "assets/generated/phase_06/06_06.webp",
+      "base": "/assets/portfolio/westhaven-05",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 33502
+        },
+        {
+          "width": 800,
+          "bytes": 78184
+        },
+        {
+          "width": 1200,
+          "bytes": 146620
+        },
+        {
+          "width": 1672,
+          "bytes": 318910
+        }
+      ],
+      "color": "#281808",
+      "alt": "A single-storey stone house with a pool and lit terrace at sunset",
+      "scenes": [
+        21
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Handoff v2 generated."
+    },
+    "ind-beauty": {
+      "id": "ind-beauty",
+      "group": "industry",
+      "source": "assets/generated/phase_06/06_02.webp",
+      "base": "/assets/industry/ind-beauty",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 11906
+        },
+        {
+          "width": 800,
+          "bytes": 25746
+        },
+        {
+          "width": 1200,
+          "bytes": 45458
+        },
+        {
+          "width": 1672,
+          "bytes": 92614
+        }
+      ],
+      "color": "#c8a888",
+      "alt": "A serum bottle and cream jar on travertine in morning light",
+      "scenes": [
+        12
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Handoff v2 generated."
+    },
+    "ind-watches": {
+      "id": "ind-watches",
+      "group": "industry",
+      "source": "assets/generated/phase_06/06_08.webp",
+      "base": "/assets/industry/ind-watches",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 19480
+        },
+        {
+          "width": 800,
+          "bytes": 42496
+        },
+        {
+          "width": 1200,
+          "bytes": 75614
+        },
+        {
+          "width": 1672,
+          "bytes": 158130
+        }
+      ],
+      "color": "#181818",
+      "alt": "A steel skeleton watch on dark stone",
+      "scenes": [
+        12
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Handoff v2 generated; industry tile only (AUREVANT is gold)."
+    },
+    "cin-spark-particles": {
+      "id": "cin-spark-particles",
+      "group": "cinematic",
+      "source": "assets/generated/phase_02/02_06.webp",
+      "base": "/assets/cinematic/cin-spark-particles",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 9220
+        },
+        {
+          "width": 800,
+          "bytes": 25252
+        },
+        {
+          "width": 1200,
+          "bytes": 50958
+        },
+        {
+          "width": 1672,
+          "bytes": 110938
+        }
+      ],
+      "color": "#080818",
+      "alt": "",
+      "scenes": [
+        2
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Handoff v2 generated. Decorative."
+    },
+    "cin-energy-waves": {
+      "id": "cin-energy-waves",
+      "group": "cinematic",
+      "source": "assets/generated/phase_02/02_07.webp",
+      "base": "/assets/cinematic/cin-energy-waves",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 12436
+        },
+        {
+          "width": 800,
+          "bytes": 24590
+        },
+        {
+          "width": 1200,
+          "bytes": 40542
+        },
+        {
+          "width": 1672,
+          "bytes": 73950
+        }
+      ],
+      "color": "#080818",
+      "alt": "",
+      "scenes": [
+        6
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Handoff v2 generated. Decorative."
+    },
+    "cin-energy-horizon": {
+      "id": "cin-energy-horizon",
+      "group": "cinematic",
+      "source": "assets/generated/phase_02/02_08.webp",
+      "base": "/assets/cinematic/cin-energy-horizon",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 13520
+        },
+        {
+          "width": 800,
+          "bytes": 28662
+        },
+        {
+          "width": 1200,
+          "bytes": 48952
+        },
+        {
+          "width": 1672,
+          "bytes": 95166
+        }
+      ],
+      "color": "#080828",
+      "alt": "",
+      "scenes": [
+        5
+      ],
+      "status": "approved",
+      "priority": "high",
+      "note": "Handoff v2 generated. Hero background."
+    },
+    "cin-floating-panels": {
+      "id": "cin-floating-panels",
+      "group": "cinematic",
+      "source": "assets/generated/phase_03/03_07.webp",
+      "base": "/assets/cinematic/cin-floating-panels",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 9304
+        },
+        {
+          "width": 800,
+          "bytes": 16916
+        },
+        {
+          "width": 1200,
+          "bytes": 27640
+        },
+        {
+          "width": 1672,
+          "bytes": 47614
+        }
+      ],
+      "color": "#181828",
+      "alt": "",
+      "scenes": [
+        7
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Handoff v2 generated. Decorative."
+    },
+    "cin-neon-arch": {
+      "id": "cin-neon-arch",
+      "group": "cinematic",
+      "source": "assets/generated/phase_03/03_08.webp",
+      "base": "/assets/cinematic/cin-neon-arch",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 12800
+        },
+        {
+          "width": 800,
+          "bytes": 26696
+        },
+        {
+          "width": 1200,
+          "bytes": 45686
+        },
+        {
+          "width": 1672,
+          "bytes": 88266
+        }
+      ],
+      "color": "#080818",
+      "alt": "",
+      "scenes": [
+        9
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Handoff v2 generated. Decorative."
+    },
+    "cin-portal-arch": {
+      "id": "cin-portal-arch",
+      "group": "cinematic",
+      "source": "assets/generated/phase_04/04_07.webp",
+      "base": "/assets/cinematic/cin-portal-arch",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 11612
+        },
+        {
+          "width": 800,
+          "bytes": 24854
+        },
+        {
+          "width": 1200,
+          "bytes": 42610
+        },
+        {
+          "width": 1672,
+          "bytes": 83048
+        }
+      ],
+      "color": "#181828",
+      "alt": "",
+      "scenes": [
+        8
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Handoff v2 generated. Decorative."
+    },
+    "cin-neon-tunnel": {
+      "id": "cin-neon-tunnel",
+      "group": "cinematic",
+      "source": "assets/generated/phase_04/04_08.webp",
+      "base": "/assets/cinematic/cin-neon-tunnel",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 16048
+        },
+        {
+          "width": 800,
+          "bytes": 32440
+        },
+        {
+          "width": 1200,
+          "bytes": 54022
+        },
+        {
+          "width": 1672,
+          "bytes": 99114
+        }
+      ],
+      "color": "#080828",
+      "alt": "",
+      "scenes": [
+        10
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Handoff v2 generated. Decorative."
+    },
+    "cin-neon-gallery": {
+      "id": "cin-neon-gallery",
+      "group": "cinematic",
+      "source": "assets/generated/phase_04/04_09.webp",
+      "base": "/assets/cinematic/cin-neon-gallery",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 13586
+        },
+        {
+          "width": 800,
+          "bytes": 27450
+        },
+        {
+          "width": 1200,
+          "bytes": 48320
+        },
+        {
+          "width": 1672,
+          "bytes": 96554
+        }
+      ],
+      "color": "#080808",
+      "alt": "",
+      "scenes": [
+        11
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Handoff v2 generated. Decorative."
+    },
+    "anat-elements": {
+      "id": "anat-elements",
+      "group": "cinematic",
+      "source": "assets/generated/phase_05/05_05.webp",
+      "base": "/assets/cinematic/anat-elements",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 6300
+        },
+        {
+          "width": 800,
+          "bytes": 11836
+        },
+        {
+          "width": 1200,
+          "bytes": 19118
+        },
+        {
+          "width": 1672,
+          "bytes": 35700
+        }
+      ],
+      "color": "#080818",
+      "alt": "Interface elements — a chart card, a photo tile, a checklist, a button and a grid — glowing on a dark ground",
+      "scenes": [
+        13
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Handoff v2 generated."
+    },
+    "anat-swatches": {
+      "id": "anat-swatches",
+      "group": "cinematic",
+      "source": "assets/generated/phase_05/05_06.webp",
+      "base": "/assets/cinematic/anat-swatches",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 8060
+        },
+        {
+          "width": 800,
+          "bytes": 18592
+        },
+        {
+          "width": 1200,
+          "bytes": 36446
+        },
+        {
+          "width": 1672,
+          "bytes": 85090
+        }
+      ],
+      "color": "#080818",
+      "alt": "Material swatches in pink, magenta, purple, blue and cyan standing on a reflective floor",
+      "scenes": [
+        14
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Handoff v2 generated."
+    },
+    "anat-type": {
+      "id": "anat-type",
+      "group": "cinematic",
+      "source": "assets/generated/phase_05/05_07.webp",
+      "base": "/assets/cinematic/anat-type",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 6178
+        },
+        {
+          "width": 800,
+          "bytes": 11206
+        },
+        {
+          "width": 1200,
+          "bytes": 17480
+        },
+        {
+          "width": 1672,
+          "bytes": 31312
+        }
+      ],
+      "color": "#080818",
+      "alt": "A typography specimen: a large serif Aa framed by gradient letterforms",
+      "scenes": [
+        15
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Handoff v2 generated."
+    },
+    "anat-kit": {
+      "id": "anat-kit",
+      "group": "cinematic",
+      "source": "assets/generated/phase_05/05_08.webp",
+      "base": "/assets/cinematic/anat-kit",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 14444
+        },
+        {
+          "width": 800,
+          "bytes": 28282
+        },
+        {
+          "width": 1200,
+          "bytes": 48436
+        },
+        {
+          "width": 1672,
+          "bytes": 104430
+        }
+      ],
+      "color": "#181828",
+      "alt": "A brand kit laid flat: boxes, bag, envelopes, cards and colour chips in the Alderwell palette",
+      "scenes": [
+        16
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Handoff v2 generated."
+    },
+    "svc-code-ui": {
+      "id": "svc-code-ui",
+      "group": "services",
+      "source": "assets/generated/phase_08/08_06.webp",
+      "base": "/assets/services/svc-code-ui",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 8386
+        },
+        {
+          "width": 800,
+          "bytes": 15658
+        },
+        {
+          "width": 1200,
+          "bytes": 26060
+        },
+        {
+          "width": 1672,
+          "bytes": 46168
+        }
+      ],
+      "color": "#080818",
+      "alt": "Lines of code streaming into a floating interface card",
+      "scenes": [
+        25
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Handoff v2 generated."
+    },
+    "svc-responsive": {
+      "id": "svc-responsive",
+      "group": "services",
+      "source": "assets/generated/phase_08/08_07.webp",
+      "base": "/assets/services/svc-responsive",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 8880
+        },
+        {
+          "width": 800,
+          "bytes": 16474
+        },
+        {
+          "width": 1200,
+          "bytes": 25728
+        },
+        {
+          "width": 1672,
+          "bytes": 44466
+        }
+      ],
+      "color": "#081848",
+      "alt": "The same website on a desktop monitor and a phone",
+      "scenes": [
+        27
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Handoff v2 generated."
+    },
+    "shop-templates": {
+      "id": "shop-templates",
+      "group": "services",
+      "source": "assets/generated/phase_10/10_05.webp",
+      "base": "/assets/services/shop-templates",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 7226
+        },
+        {
+          "width": 800,
+          "bytes": 12988
+        },
+        {
+          "width": 1200,
+          "bytes": 21032
+        },
+        {
+          "width": 1672,
+          "bytes": 38530
+        }
+      ],
+      "color": "#280848",
+      "alt": "A website template on a monitor in a violet studio",
+      "scenes": [
+        29
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Handoff v2 generated."
+    },
+    "shop-tablet": {
+      "id": "shop-tablet",
+      "group": "services",
+      "source": "assets/generated/phase_10/10_08.webp",
+      "base": "/assets/services/shop-tablet",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 9866
+        },
+        {
+          "width": 800,
+          "bytes": 18298
+        },
+        {
+          "width": 1200,
+          "bytes": 29976
+        },
+        {
+          "width": 1672,
+          "bytes": 57326
+        }
+      ],
+      "color": "#d8d8f8",
+      "alt": "A design template on a tablet with a palette and toolbar",
+      "scenes": [
+        30
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Handoff v2 generated."
+    },
+    "cin-backdrop-2": {
+      "id": "cin-backdrop-2",
+      "group": "cinematic",
+      "source": "assets/generated/phase_12/12_05.webp",
+      "base": "/assets/cinematic/cin-backdrop-2",
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800,
+        1200,
+        1672
+      ],
+      "files": [
+        {
+          "width": 480,
+          "bytes": 810
+        },
+        {
+          "width": 800,
+          "bytes": 1768
+        },
+        {
+          "width": 1200,
+          "bytes": 3594
+        },
+        {
+          "width": 1672,
+          "bytes": 6568
+        }
+      ],
+      "color": "#080818",
+      "alt": "",
+      "scenes": [
+        37
+      ],
+      "status": "approved",
+      "priority": "lazy",
+      "note": "Handoff v2 generated. Decorative."
+    },
     "svc-web-team": {
       "id": "svc-web-team",
       "group": "services",
@@ -1851,7 +3171,154 @@
       "exists": true
     }
   ],
+  "notUsed": [
+    {
+      "source": "assets/corrections/phase_07/07_33.webp",
+      "reason": "ClarityOS interface rendered in sage green; the ClarityOS identity is signal blue and the site shows its interface as live HTML instead.",
+      "exists": true
+    },
+    {
+      "source": "assets/corrections/phase_07/07_34.webp",
+      "reason": "ClarityOS interface rendered in sage green; the ClarityOS identity is signal blue and the site shows its interface as live HTML instead.",
+      "exists": true
+    },
+    {
+      "source": "assets/corrections/phase_07/07_36.webp",
+      "reason": "ClarityOS interface rendered in sage green; the ClarityOS identity is signal blue and the site shows its interface as live HTML instead.",
+      "exists": true
+    },
+    {
+      "source": "assets/corrections/phase_09/09_01.webp",
+      "reason": "VELMORA storefront mock-up shows amber bottles; VELMORA products are frosted sage glass, and the working demo replaces mock-ups.",
+      "exists": true
+    },
+    {
+      "source": "assets/corrections/phase_09/09_02.webp",
+      "reason": "VELMORA storefront mock-up shows amber bottles; VELMORA products are frosted sage glass, and the working demo replaces mock-ups.",
+      "exists": true
+    },
+    {
+      "source": "assets/generated/phase_09/09_04.webp",
+      "reason": "Website mock-up that does not match the built concept demo; the site links to the working demos instead of pictures of them.",
+      "exists": true
+    },
+    {
+      "source": "assets/generated/phase_09/09_05.webp",
+      "reason": "Website mock-up that does not match the built concept demo; the site links to the working demos instead of pictures of them.",
+      "exists": true
+    },
+    {
+      "source": "assets/generated/phase_09/09_06.webp",
+      "reason": "Website mock-up that does not match the built concept demo; the site links to the working demos instead of pictures of them.",
+      "exists": true
+    },
+    {
+      "source": "assets/generated/phase_09/09_07.webp",
+      "reason": "Website mock-up that does not match the built concept demo; the site links to the working demos instead of pictures of them.",
+      "exists": true
+    },
+    {
+      "source": "assets/generated/phase_09/09_08.webp",
+      "reason": "Website mock-up that does not match the built concept demo; the site links to the working demos instead of pictures of them.",
+      "exists": true
+    },
+    {
+      "source": "assets/generated/phase_09/09_09.webp",
+      "reason": "Website mock-up that does not match the built concept demo; the site links to the working demos instead of pictures of them.",
+      "exists": true
+    },
+    {
+      "source": "assets/generated/phase_09/09_10.webp",
+      "reason": "Website mock-up that does not match the built concept demo; the site links to the working demos instead of pictures of them.",
+      "exists": true
+    },
+    {
+      "source": "assets/generated/phase_09/09_11.webp",
+      "reason": "Website mock-up that does not match the built concept demo; the site links to the working demos instead of pictures of them.",
+      "exists": true
+    },
+    {
+      "source": "assets/generated/phase_09/09_12.webp",
+      "reason": "Website mock-up that does not match the built concept demo; the site links to the working demos instead of pictures of them.",
+      "exists": true
+    },
+    {
+      "source": "assets/generated/phase_09/09_13.webp",
+      "reason": "Website mock-up that does not match the built concept demo; the site links to the working demos instead of pictures of them.",
+      "exists": true
+    },
+    {
+      "source": "assets/generated/phase_09/09_14.webp",
+      "reason": "Website mock-up that does not match the built concept demo; the site links to the working demos instead of pictures of them.",
+      "exists": true
+    },
+    {
+      "source": "assets/generated/phase_09/09_15.webp",
+      "reason": "Website mock-up that does not match the built concept demo; the site links to the working demos instead of pictures of them.",
+      "exists": true
+    },
+    {
+      "source": "assets/generated/phase_09/09_16.webp",
+      "reason": "Website mock-up that does not match the built concept demo; the site links to the working demos instead of pictures of them.",
+      "exists": true
+    },
+    {
+      "source": "assets/generated/phase_07/07_35.webp",
+      "reason": "Website mock-up that does not match the built concept demo; the site links to the working demos instead of pictures of them.",
+      "exists": true
+    },
+    {
+      "source": "assets/generated/phase_12/12_02.webp",
+      "reason": "Energy-industry imagery unrelated to the agency or its portfolio.",
+      "exists": true
+    },
+    {
+      "source": "assets/generated/phase_01/01_04.webp",
+      "reason": "Approved by the handoff but not needed: an equivalent image is already used, or its palette sits outside the brand.",
+      "exists": true
+    },
+    {
+      "source": "assets/generated/phase_03/03_06.webp",
+      "reason": "Approved by the handoff but not needed: an equivalent image is already used, or its palette sits outside the brand.",
+      "exists": true
+    },
+    {
+      "source": "assets/generated/phase_04/04_10.webp",
+      "reason": "Approved by the handoff but not needed: an equivalent image is already used, or its palette sits outside the brand.",
+      "exists": true
+    },
+    {
+      "source": "assets/generated/phase_08/08_08.webp",
+      "reason": "Approved by the handoff but not needed: an equivalent image is already used, or its palette sits outside the brand.",
+      "exists": true
+    },
+    {
+      "source": "assets/generated/phase_10/10_06.webp",
+      "reason": "Approved by the handoff but not needed: an equivalent image is already used, or its palette sits outside the brand.",
+      "exists": true
+    },
+    {
+      "source": "assets/generated/phase_10/10_07.webp",
+      "reason": "Approved by the handoff but not needed: an equivalent image is already used, or its palette sits outside the brand.",
+      "exists": true
+    },
+    {
+      "source": "assets/generated/phase_11/11_07.webp",
+      "reason": "Approved by the handoff but not needed: an equivalent image is already used, or its palette sits outside the brand.",
+      "exists": true
+    },
+    {
+      "source": "assets/generated/phase_06/06_09.svg",
+      "reason": "Grey/green wireframe; ClarityOS is shown as a live interface.",
+      "exists": true
+    }
+  ],
   "review": [
+    "review/latest-logo-candidate.png",
+    "review/logo-attempts/01_03_reference_cutout_attempt.png",
+    "review/logo-attempts/01_05_stage_attempt.png",
+    "review/logo-attempts/01_06_monochrome_attempt.png",
+    "review/logo-attempts/03_05_scene_attempt.png",
     "review/phase_03/03_05.webp",
     "review/phase_07/07_25.webp",
     "review/phase_07/07_26.webp",
@@ -1866,6 +3333,10 @@
     "review/phase_07/07_36.webp",
     "review/phase_09/09_01.webp",
     "review/phase_09/09_02.webp",
+    "review/user-rendered-videos/V02_portal_to_gallery.mp4",
+    "review/user-rendered-videos/V03_brand_board_assembly.mp4",
+    "review/user-video-variants/V01_variant_A_75200216.mp4",
+    "review/user-video-variants/V01_variant_B_26203f9e.mp4",
     "review/v01-take-1.mp4",
     "review/v01-take-2.mp4"
   ]

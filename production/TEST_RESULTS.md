@@ -1,5 +1,27 @@
 # Test results
 
+## Checkpoint v3 — 2026-12-04 (handoff v2 integrated and hero redesigned)
+
+| Check | Result |
+|---|---|
+| `npm run typecheck` | **Pass.** |
+| `npm run lint` | **Pass.** 0 errors, 1 warning, the pre-existing admin warning in `chip-picker.tsx`. |
+| `npm run assets:check` | **Pass.** 78 approved assets present; 22 blocked and 25 review-only files kept out of `/public`. |
+| `npm run build` | **Pass.** |
+| `npm run test:e2e`, run 1 | **164 passed, 0 failed,** 4 skipped by design. |
+| `npm run test:e2e`, final run, after the loading-state fix | **163 passed, 1 failed,** 4 skipped. |
+| Responsive sweep: 16 routes × 9 widths, 320–1920 px | **Pass.** No overflow and no page errors. |
+| Hidden-overflow sweep: 16 routes at 320, 375, 768 and 1440 px | **Pass.** |
+| Client-side navigation from `/work` to `/` | **Pass.** The scroll-scene layout is applied: `html.aw-live`, sticky stages. |
+| Cold-server layout shift: `/work`, `/`, `/work` on a freshly started server, measured twice | **Pass** after the fix. Before it, `/work` scored CLS 0.609. |
+
+- **The final-run failure** was in Firefox: `/demo/northvale` hit "Test timeout of 60000ms exceeded while setting up page", meaning the browser context did not open under load and the page never ran. That test passed 3 out of 3 times when re-run on its own, and it passed in run 1.
+- **New hero states, visually checked:** desktop 1440, the scroll-out at two points, phone 390, tablet 768, the intro playing, and reduced motion.
+
+---
+
+# Earlier results (first website build)
+
 Final run on 2026-12-04, against the production build (`next start`), branch `site-cinematic`. Every result below was actually executed.
 
 ## Static checks

@@ -59,6 +59,42 @@ const APPROVED = [
   ["westhaven-02", c("phase_07/07_22.webp"), "portfolio", [21], "Double-height living room opening onto a terrace and hills", "lazy", ""],
   ["westhaven-03", c("phase_07/07_23.webp"), "portfolio", [21], "Aerial view of a hillside home with pool and gardens at sunset", "lazy", ""],
   ["westhaven-04", c("phase_07/07_24.webp"), "portfolio", [21], "Poolside terrace with loungers looking over a valley at dusk", "lazy", ""],
+  // Concept brands — corrected photography from handoff v2 (2026-12-04).
+  ["forge-01", "assets/corrections/phase_07/07_25.webp", "portfolio", [22], "An athlete in olive training wear taping her wrists in a daylight gym", "lazy", "Handoff v2 correction; no logo shown."],
+  ["forge-02", "assets/corrections/phase_07/07_26.webp", "portfolio", [22], "An athlete lifting a kettlebell from a squat in a dark gym", "lazy", "Handoff v2 correction."],
+  ["forge-03", "assets/corrections/phase_07/07_27.webp", "portfolio", [22], "An athlete resting on a riverside path at sunrise with the city behind", "lazy", "Handoff v2 correction."],
+  ["forge-04", "assets/corrections/phase_07/07_28.webp", "portfolio", [22], "Black and olive training kit: bottle, duffel, gloves and towel on stone blocks", "lazy", "Handoff v2 correction."],
+  ["forge-05", "assets/generated/phase_06/06_07.webp", "portfolio", [22], "An athlete chalking her hands beside a loaded barbell", "lazy", "Handoff v2 generated industry tile."],
+  ["aurevant-01", "assets/corrections/phase_07/07_29.webp", "portfolio", [23], "A gold watch with a black dial resting on dark rock", "lazy", "Handoff v2 correction; dial verified consistent across the set."],
+  ["aurevant-02", "assets/corrections/phase_07/07_30.webp", "portfolio", [23], "Close view of the gold case, baton indices and crown", "lazy", "Handoff v2 correction."],
+  ["aurevant-03", "assets/corrections/phase_07/07_31.webp", "portfolio", [23], "The gold watch on a wrist in a dark suit, city lights behind", "lazy", "Handoff v2 correction."],
+  ["aurevant-04", "assets/corrections/phase_07/07_32.webp", "portfolio", [23], "The gold watch on a cushion in an open black presentation box", "lazy", "Handoff v2 correction."],
+  ["ember-oak-06", "assets/generated/phase_06/06_03.webp", "portfolio", [18], "A busy wood-fired dining room with steak, pizza and wine on the table", "lazy", "Handoff v2 generated."],
+  ["ember-oak-07", "assets/generated/phase_09/09_03.webp", "portfolio", [18], "Sliced steak with roasted carrots and red wine by the fire", "lazy", "Handoff v2 generated."],
+  ["northvale-06", "assets/generated/phase_06/06_04.webp", "portfolio", [19], "A man in a black technical jacket on a rain-wet city street at dusk", "lazy", "Handoff v2 generated."],
+  ["axent-06", "assets/generated/phase_06/06_05.webp", "portfolio", [20], "Black headphones with copper accents on volcanic rock", "lazy", "Handoff v2 generated."],
+  ["westhaven-05", "assets/generated/phase_06/06_06.webp", "portfolio", [21], "A single-storey stone house with a pool and lit terrace at sunset", "lazy", "Handoff v2 generated."],
+  // Industry tiles (scene 12) — handoff v2 generated.
+  ["ind-beauty", "assets/generated/phase_06/06_02.webp", "industry", [12], "A serum bottle and cream jar on travertine in morning light", "lazy", "Handoff v2 generated."],
+  ["ind-watches", "assets/generated/phase_06/06_08.webp", "industry", [12], "A steel skeleton watch on dark stone", "lazy", "Handoff v2 generated; industry tile only (AUREVANT is gold)."],
+  // Cinematic — handoff v2 generated (logo-free).
+  ["cin-spark-particles", "assets/generated/phase_02/02_06.webp", "cinematic", [2], "", "lazy", "Handoff v2 generated. Decorative."],
+  ["cin-energy-waves", "assets/generated/phase_02/02_07.webp", "cinematic", [6], "", "lazy", "Handoff v2 generated. Decorative."],
+  ["cin-energy-horizon", "assets/generated/phase_02/02_08.webp", "cinematic", [5], "", "high", "Handoff v2 generated. Hero background."],
+  ["cin-floating-panels", "assets/generated/phase_03/03_07.webp", "cinematic", [7], "", "lazy", "Handoff v2 generated. Decorative."],
+  ["cin-neon-arch", "assets/generated/phase_03/03_08.webp", "cinematic", [9], "", "lazy", "Handoff v2 generated. Decorative."],
+  ["cin-portal-arch", "assets/generated/phase_04/04_07.webp", "cinematic", [8], "", "lazy", "Handoff v2 generated. Decorative."],
+  ["cin-neon-tunnel", "assets/generated/phase_04/04_08.webp", "cinematic", [10], "", "lazy", "Handoff v2 generated. Decorative."],
+  ["cin-neon-gallery", "assets/generated/phase_04/04_09.webp", "cinematic", [11], "", "lazy", "Handoff v2 generated. Decorative."],
+  ["anat-elements", "assets/generated/phase_05/05_05.webp", "cinematic", [13], "Interface elements — a chart card, a photo tile, a checklist, a button and a grid — glowing on a dark ground", "lazy", "Handoff v2 generated."],
+  ["anat-swatches", "assets/generated/phase_05/05_06.webp", "cinematic", [14], "Material swatches in pink, magenta, purple, blue and cyan standing on a reflective floor", "lazy", "Handoff v2 generated."],
+  ["anat-type", "assets/generated/phase_05/05_07.webp", "cinematic", [15], "A typography specimen: a large serif Aa framed by gradient letterforms", "lazy", "Handoff v2 generated."],
+  ["anat-kit", "assets/generated/phase_05/05_08.webp", "cinematic", [16], "A brand kit laid flat: boxes, bag, envelopes, cards and colour chips in the Alderwell palette", "lazy", "Handoff v2 generated."],
+  ["svc-code-ui", "assets/generated/phase_08/08_06.webp", "services", [25], "Lines of code streaming into a floating interface card", "lazy", "Handoff v2 generated."],
+  ["svc-responsive", "assets/generated/phase_08/08_07.webp", "services", [27], "The same website on a desktop monitor and a phone", "lazy", "Handoff v2 generated."],
+  ["shop-templates", "assets/generated/phase_10/10_05.webp", "services", [29], "A website template on a monitor in a violet studio", "lazy", "Handoff v2 generated."],
+  ["shop-tablet", "assets/generated/phase_10/10_08.webp", "services", [30], "A design template on a tablet with a palette and toolbar", "lazy", "Handoff v2 generated."],
+  ["cin-backdrop-2", "assets/generated/phase_12/12_05.webp", "cinematic", [37], "", "lazy", "Handoff v2 generated. Decorative."],
   // Services
   ["svc-web-team", c("phase_08/08_04.webp"), "services", [33], "Two designers reviewing a website layout on a large monitor", "lazy", "Simplified ribbon mark appears small on set dressing."],
   ["svc-web-desk", c("phase_08/08_05.webp"), "services", [27, 33], "A desk with a monitor showing a responsive website on three screen sizes", "lazy", "Simplified ribbon mark appears small on set dressing."],
@@ -68,6 +104,15 @@ const APPROVED = [
 ];
 
 // Candidates held back after visual inspection, with the reason. Never copied to /public.
+const NOT_USED_V2 = [
+  ...["phase_07/07_33", "phase_07/07_34", "phase_07/07_36"].map((x) => ({ source: `assets/corrections/${x}.webp`, reason: "ClarityOS interface rendered in sage green; the ClarityOS identity is signal blue and the site shows its interface as live HTML instead." })),
+  ...["phase_09/09_01", "phase_09/09_02"].map((x) => ({ source: `assets/corrections/${x}.webp`, reason: "VELMORA storefront mock-up shows amber bottles; VELMORA products are frosted sage glass, and the working demo replaces mock-ups." })),
+  ...["phase_09/09_04", "phase_09/09_05", "phase_09/09_06", "phase_09/09_07", "phase_09/09_08", "phase_09/09_09", "phase_09/09_10", "phase_09/09_11", "phase_09/09_12", "phase_09/09_13", "phase_09/09_14", "phase_09/09_15", "phase_09/09_16", "phase_07/07_35"].map((x) => ({ source: `assets/generated/${x}.webp`, reason: "Website mock-up that does not match the built concept demo; the site links to the working demos instead of pictures of them." })),
+  ...["phase_12/12_02"].map((x) => ({ source: `assets/generated/${x}.webp`, reason: "Energy-industry imagery unrelated to the agency or its portfolio." })),
+  ...["phase_01/01_04", "phase_03/03_06", "phase_04/04_10", "phase_08/08_08", "phase_10/10_06", "phase_10/10_07", "phase_11/11_07"].map((x) => ({ source: `assets/generated/${x}.webp`, reason: "Approved by the handoff but not needed: an equivalent image is already used, or its palette sits outside the brand." })),
+  { source: "assets/generated/phase_06/06_09.svg", reason: "Grey/green wireframe; ClarityOS is shown as a live interface." },
+];
+
 const BLOCKED = [
   ...["phase_03/03_02", "phase_03/03_03", "phase_04/04_02", "phase_04/04_03", "phase_04/04_04", "phase_04/04_06", "phase_05/05_01", "phase_05/05_02", "phase_05/05_03", "phase_06/06_01", "phase_08/08_01", "phase_08/08_02", "phase_08/08_03", "phase_10/10_01", "phase_10/10_02", "phase_10/10_03", "phase_10/10_04", "phase_11/11_01", "phase_11/11_02", "phase_11/11_04", "phase_11/11_08", "phase_12/12_01"].map((p) => ({
     source: c(`${p}.webp`),
@@ -116,6 +161,7 @@ const hex = (n) => n.toString(16).padStart(2, "0");
     };
   }
   const blocked = BLOCKED.map((b) => ({ ...b, exists: fs.existsSync(path.join(SRC, b.source)) }));
+  const notUsed = NOT_USED_V2.map((b) => ({ ...b, exists: fs.existsSync(path.join(SRC, b.source)) }));
   const review = [];
   const walk = (d) => {
     for (const f of fs.readdirSync(d)) {
@@ -125,9 +171,9 @@ const hex = (n) => n.toString(16).padStart(2, "0");
     }
   };
   walk(path.join(SRC, "review"));
-  fs.writeFileSync(path.join(ROOT, "src", "data", "site", "assets.generated.json"), JSON.stringify({ assets: registry, blocked, review }, null, 2) + "\n");
+  fs.writeFileSync(path.join(ROOT, "src", "data", "site", "assets.generated.json"), JSON.stringify({ assets: registry, blocked, notUsed, review }, null, 2) + "\n");
   const total = Object.values(registry).reduce((n, a) => n + a.files.reduce((m, f) => m + f.bytes, 0), 0);
-  console.log(`${Object.keys(registry).length} approved assets, ${blocked.length} blocked, ${review.length} review-only. Published ${(total / 1048576).toFixed(1)} MB across all sizes.`);
+  console.log(`${Object.keys(registry).length} approved assets, ${blocked.length} blocked, ${notUsed.length} not used, ${review.length} review-only. Published ${(total / 1048576).toFixed(1)} MB across all sizes.`);
 })().catch((e) => {
   console.error(e);
   process.exit(1);

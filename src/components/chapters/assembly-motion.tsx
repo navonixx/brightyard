@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { loadGsap, prefersReducedMotion } from "@/lib/site/gsap";
+import { LIVE_QUERY } from "./opening";
 
 /**
  * Scenes 25–26: code lines and the interface parts they describe appear together.
@@ -16,8 +17,7 @@ export function AssemblyMotion() {
 
     loadGsap().then(({ gsap }) => {
       if (cancelled) return;
-      const wide = window.matchMedia("(min-width: 900px) and (min-height: 600px)").matches;
-      if (wide) root.classList.add("is-live");
+      const wide = window.matchMedia(LIVE_QUERY).matches;
       const ctx = gsap.context(() => {
         const q = gsap.utils.selector(root);
         const steps = ["nav", "title", "text", "cta", "media", "cards"];
@@ -42,7 +42,6 @@ export function AssemblyMotion() {
       }, root);
       revert = () => {
         ctx.revert();
-        root.classList.remove("is-live");
       };
     });
 

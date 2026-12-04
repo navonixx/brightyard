@@ -136,7 +136,7 @@ test.describe("reduced motion", () => {
     await page.goto("/");
     await expect(page.getByRole("button", { name: "Skip intro" })).toHaveCount(0);
     await expect(page.locator(".aw-open")).toBeHidden();
-    await expect(page.locator("#journey")).not.toHaveClass(/is-live/);
+    await expect(page.locator("html")).not.toHaveClass(/aw-live/);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   });
 });
@@ -182,21 +182,21 @@ test.describe("portfolio", () => {
   test("case study: lightbox with keyboard, prev/next projects, concept label", async ({ page }) => {
     await page.goto("/work/ember-oak");
     await expect(page.getByText("is a fictional brand")).toBeVisible();
-    await page.getByRole("button", { name: /Open image 1 of 5/ }).click();
+    await page.getByRole("button", { name: /Open image 1 of \d+/ }).click();
     const box = page.getByRole("dialog", { name: /gallery/ });
     await expect(box).toBeVisible();
-    await expect(box).toContainText("1 / 5");
+    await expect(box).toContainText(/1 \/ \d+/);
     await page.keyboard.press("ArrowRight");
-    await expect(box).toContainText("2 / 5");
+    await expect(box).toContainText(/2 \/ \d+/);
     await page.keyboard.press("Escape");
     await expect(box).toBeHidden();
-    await expect(page.getByRole("button", { name: /Open image 1 of 5/ })).toBeFocused();
+    await expect(page.getByRole("button", { name: /Open image 1 of \d+/ })).toBeFocused();
     await page.getByRole("link", { name: /Next project/ }).click();
     await expect(page).toHaveURL(/\/work\/northvale$/);
   });
 
   test("brands without approved photography show drawn artwork, not a broken image", async ({ page }) => {
-    await page.goto("/work/aurevant");
+    await page.goto("/work/clarityos");
     await expect(page.getByRole("img", { name: /drawn in code/ }).first()).toBeVisible();
     const broken = await page.$$eval("img", (imgs) => imgs.filter((i) => i.complete && i.naturalWidth === 0).length);
     expect(broken).toBe(0);

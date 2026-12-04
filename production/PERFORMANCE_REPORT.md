@@ -2,6 +2,38 @@
 
 **Status:** these are lab measurements only. Field data (real users, the deployed site) does not exist yet because the site has not been deployed.
 
+## Checkpoint v3 — 2026-12-04 (new hero, handoff v2 images)
+
+Final build, measured right after a cold server start, same method as below.
+
+| Profile | Route | LCP | CLS | Interaction | Initial JS | Initial total | Total after full scroll |
+|---|---|---|---|---|---|---|---|
+| Desktop | `/` | 1,108 ms | 0.001 | 28 ms | 232 KB | 839 KB | 2,553 KB |
+| Desktop | `/work` | 616 ms | 0 | 8 ms | 232 KB | 851 KB | 858 KB |
+| Desktop | `/work/velmora-skin` | 268 ms | 0 | 11 ms | 305 KB | 829 KB | 1,030 KB |
+| Desktop | `/shop` | 312 ms | 0 | 14 ms | 230 KB | 495 KB | 558 KB |
+| Desktop | `/contact` | 192 ms | 0 | 1 ms | 218 KB | 448 KB | 508 KB |
+| Desktop | `/demo/velmora-skin` | 260 ms | 0 | 1 ms | 235 KB | 713 KB | 772 KB |
+| Desktop | `/demo/clarityos` | 248 ms | 0 | 1 ms | 235 KB | 425 KB | 425 KB |
+| Mobile 4G | `/` | 2,000 ms | 0 | 12 ms | 225 KB | 875 KB | 1,606 KB |
+| Mobile 4G | `/work` | 1,324 ms | 0 | 4 ms | 227 KB | 809 KB | 1,061 KB |
+| Mobile 4G | `/work/velmora-skin` | 1,216 ms | 0 | 9 ms | 300 KB | 649 KB | 1,157 KB |
+| Mobile 4G | `/shop` | 1,440 ms | 0 | 15 ms | 221 KB | 455 KB | 482 KB |
+| Mobile 4G | `/contact` | 888 ms | 0 | 4 ms | 206 KB | 437 KB | 456 KB |
+| Mobile 4G | `/demo/velmora-skin` | 1,012 ms | 0 | 3 ms | 235 KB | 513 KB | 834 KB |
+| Mobile 4G | `/demo/clarityos` | 924 ms | 0 | 3 ms | 235 KB | 425 KB | 425 KB |
+
+**Changes since the first build**
+
+- **Homepage weight.** Its initial transfer grew from about 760 to 840 KB on desktop and from 586 to 875 KB on mobile. The cause is the hero: the energy-horizon layer plus eight small orbit cards.
+- **Homepage LCP.** Still inside target: 1.1 s desktop, 2.0 s mobile 4G.
+- **Initial JS.** Unchanged at about 218–305 KB, still above the 200 KB target.
+
+**Two layout-shift risks found and fixed**
+
+1. **Scroll scenes.** Their sticky layout was applied only once GSAP had loaded, so a visitor who scrolled early saw the page jump by up to 2.4 viewports. It is now reserved before first paint.
+2. **Route loading state on a cold server.** The loading state was short, so the footer was in view and then pushed down: CLS 0.609 on the first request to `/work` and `/`. It now fills the viewport.
+
 ## How it was measured
 
 - **Server:** production build (`npm run build && next start`) on the development machine (Windows 11), local server, cache disabled.

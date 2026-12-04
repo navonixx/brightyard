@@ -14,6 +14,19 @@ const WALL: Record<string, AssetId> = {
   northvale: "northvale-02",
   "axent-audio": "axent-02",
   "westhaven-estates": "westhaven-04",
+  "forge-athletics": "forge-01",
+  aurevant: "aurevant-03",
+};
+
+// Scene 12: one photograph per industry (ClarityOS keeps its drawn interface).
+const INDUSTRY_PHOTO: Record<string, AssetId | undefined> = {
+  beauty: "ind-beauty",
+  food: "ember-oak-06",
+  fashion: "northvale-06",
+  electronics: "axent-06",
+  property: "westhaven-05",
+  fitness: "forge-05",
+  watches: "ind-watches",
 };
 
 /**
@@ -31,10 +44,10 @@ export function Journey() {
       <div className="aw-j-track">
         <div className="aw-j-stage">
           <div className="aw-j-layer is-ring">
-            <SiteImage id="cin-energy-ring" sizes="100vw" alt="" />
+            <SiteImage id="cin-neon-arch" sizes="100vw" alt="" />
           </div>
           <div className="aw-j-layer is-tunnel">
-            <SiteImage id="cin-passage-tunnel" sizes="100vw" alt="" />
+            <SiteImage id="cin-neon-tunnel" sizes="100vw" alt="" />
           </div>
           <div className="aw-j-flash" aria-hidden="true" />
 
@@ -54,6 +67,9 @@ export function Journey() {
           </div>
 
           <div className="aw-j-gallery">
+            <div className="aw-j-hall" aria-hidden="true">
+              <SiteImage id="cin-neon-gallery" sizes="100vw" alt="" />
+            </div>
             <header>
               <p className="aw-slate is-plain">
                 <b>SC {pad2(arrival.id)}</b> {arrival.name}
@@ -89,6 +105,13 @@ export function Journey() {
             {BRANDS.map((brand, i) => (
               <li key={brand.slug}>
                 <Link href={`/work?industry=${brand.industry}`}>
+                  <span className="aw-j-ind-media">
+                    {INDUSTRY_PHOTO[brand.industry] ? (
+                      <SiteImage id={INDUSTRY_PHOTO[brand.industry]!} sizes="(max-width: 900px) 40vw, 20vw" alt="" />
+                    ) : (
+                      <BrandVisual brand={brand} sizes="(max-width: 900px) 40vw, 20vw" showName={false} />
+                    )}
+                  </span>
                   <small>{pad2(i + 1)}</small>
                   <b>{industryLabel(brand.industry)}</b>
                   <i>{brand.name}</i>

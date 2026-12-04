@@ -38,6 +38,9 @@ export function Anatomy() {
             {elements.text.support}
           </p>
         </header>
+        <figure className="aw-an-figure" data-reveal="clip">
+          <SiteImage id="anat-elements" sizes="(max-width: 900px) 100vw, 90vw" />
+        </figure>
         <ol className="aw-an-list" data-stagger>
           {ELEMENTS.map((e, i) => (
             <li key={e.name}>
@@ -62,6 +65,9 @@ export function Anatomy() {
             {color.text.support}
           </p>
         </header>
+        <figure className="aw-an-figure is-band" data-reveal="clip">
+          <SiteImage id="anat-swatches" sizes="(max-width: 900px) 100vw, 90vw" />
+        </figure>
         <ul className="aw-swatches" data-stagger>
           {COLORS.map((c) => (
             <li key={c.hex} style={{ "--sw": c.hex, "--sw-ink": c.ink } as CSSProperties}>
@@ -149,12 +155,10 @@ export function Anatomy() {
             <SiteImage id="cin-logo-close" sizes="(max-width: 900px) 92vw, 30vw" />
             <figcaption>The Orbit-A in three dimensions</figcaption>
           </figure>
-          <div className="is-ui">
-            <span className="aw-btn is-primary is-small">Primary action</span>
-            <span className="aw-btn is-ghost is-small">Secondary</span>
-            <span className="aw-tag">Label</span>
-            <p>Interface parts</p>
-          </div>
+          <figure className="is-kit">
+            <SiteImage id="anat-kit" sizes="(max-width: 900px) 92vw, 36vw" />
+            <figcaption>The system applied: packaging and stationery</figcaption>
+          </figure>
         </div>
       </div>
     </Motion>

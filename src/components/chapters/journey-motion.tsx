@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { loadGsap, prefersReducedMotion } from "@/lib/site/gsap";
+import { LIVE_QUERY } from "./opening";
 
 /**
  * Chapter 03 scrub timeline. On wide screens with motion allowed it switches the journey into its
@@ -13,7 +14,7 @@ export function JourneyMotion() {
     const root = document.getElementById("journey");
     const track = root?.querySelector<HTMLElement>(".aw-j-track");
     if (!root || !track || prefersReducedMotion()) return;
-    const media = window.matchMedia("(min-width: 900px) and (min-height: 560px)");
+    const media = window.matchMedia(LIVE_QUERY);
     let revert: (() => void) | undefined;
     let cancelled = false;
 
@@ -21,7 +22,6 @@ export function JourneyMotion() {
       if (!media.matches || revert) return;
       loadGsap().then(({ gsap }) => {
         if (cancelled || revert || !media.matches) return;
-        root.classList.add("is-live");
         const ctx = gsap.context(() => {
           const q = gsap.utils.selector(root);
           const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: track, start: "top top", end: "bottom bottom", scrub: 0.6 } });
@@ -46,7 +46,6 @@ export function JourneyMotion() {
         }, root);
         revert = () => {
           ctx.revert();
-          root.classList.remove("is-live");
         };
       });
     };

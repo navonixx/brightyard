@@ -7,6 +7,13 @@ import { scene } from "@/data/site/scenes";
 const KEY = "aw-intro-seen";
 
 /**
+ * Screens that get the sticky, scroll-scrubbed scenes (hero, portal journey, website assembly).
+ * The inline script applies html.aw-live for this query before first paint, so the scroll layout
+ * is reserved from the start and nothing shifts when GSAP arrives.
+ */
+export const LIVE_QUERY = "(min-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)";
+
+/**
  * Chapter 01 — The Opening (scenes 01–04): darkness → spark → energy → the Orbit-A.
  * A 3.6-second CSS sequence layered over the hero. It never blocks anything: the overlay ignores
  * pointer and keyboard input, the header stays usable, and the hero underneath is already rendered.
@@ -78,4 +85,4 @@ export function Opening() {
  * A first visit is marked as seen the moment the intro starts, so it plays once per session
  * even if the visitor reloads before the page has hydrated.
  */
-export const INTRO_SCRIPT = `try{var s=sessionStorage;if(s.getItem("${KEY}")||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.dataset.intro="seen";else s.setItem("${KEY}","1")}catch(e){}`;
+export const INTRO_SCRIPT = `try{var s=sessionStorage;if(s.getItem("${KEY}")||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.dataset.intro="seen";else s.setItem("${KEY}","1")}catch(e){}try{var q=matchMedia("${LIVE_QUERY}"),h=document.documentElement,f=function(){h.classList.toggle("aw-live",q.matches)};f();q.addEventListener("change",f)}catch(e){}`;

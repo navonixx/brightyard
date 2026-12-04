@@ -43,7 +43,7 @@ export type Brand = {
   /** Approved photography. Empty when the brand's images are still in review. */
   images: AssetId[];
   /** Drawn-in-code stand-in used while approved photography is missing. */
-  fallback: "forge" | "aurevant" | "clarity" | null;
+  fallback: "clarity" | null;
   deliverables: string[];
   demo: { title: string; features: string[] };
 };
@@ -104,7 +104,7 @@ export const BRANDS: Brand[] = [
     face: "condensed",
     typeNote: "Condensed capitals for the menu and headlines, a warm sans for descriptions.",
     theme: { bg: "#1A1210", ink: "#F3E7D3", accent: "#E8672A", soft: "#2A1D18" },
-    images: ["ember-oak-01", "ember-oak-02", "ember-oak-03", "ember-oak-04", "ember-oak-05"],
+    images: ["ember-oak-01", "ember-oak-02", "ember-oak-03", "ember-oak-04", "ember-oak-05", "ember-oak-06", "ember-oak-07"],
     fallback: null,
     deliverables: ["Brand identity", "Menu design", "Food & interior photography", "Packaging", "Restaurant website"],
     demo: { title: "Restaurant website", features: ["Menu filtered by course", "Food and interior gallery", "Reservation enquiry form"] },
@@ -134,7 +134,7 @@ export const BRANDS: Brand[] = [
     face: "sans",
     typeNote: "One sans family: wide-tracked capitals for the brand, regular weight for everything else.",
     theme: { bg: "#DAD6CF", ink: "#0E0E0E", accent: "#0E0E0E", soft: "#C9C4BB" },
-    images: ["northvale-01", "northvale-02", "northvale-03", "northvale-04", "northvale-05"],
+    images: ["northvale-01", "northvale-02", "northvale-03", "northvale-04", "northvale-05", "northvale-06"],
     fallback: null,
     deliverables: ["Brand identity", "Campaign art direction", "Editorial photography", "Lookbook", "E-commerce website"],
     demo: { title: "Fashion store", features: ["Collection filters", "Product pages with size selection", "Working shopping bag"] },
@@ -164,7 +164,7 @@ export const BRANDS: Brand[] = [
     face: "grotesk",
     typeNote: "A geometric grotesk throughout; numerals set large for specifications.",
     theme: { bg: "#0B0B0C", ink: "#F5F5F5", accent: "#FF6A1A", soft: "#1C1C1F" },
-    images: ["axent-01", "axent-02", "axent-03", "axent-04", "axent-05"],
+    images: ["axent-01", "axent-02", "axent-03", "axent-04", "axent-05", "axent-06"],
     fallback: null,
     deliverables: ["Brand identity", "Packaging", "Product visualisation", "Launch campaign", "Product website"],
     demo: { title: "Product launch page", features: ["Finish and bundle selector", "Tabbed specifications", "What's in the box"] },
@@ -194,7 +194,7 @@ export const BRANDS: Brand[] = [
     face: "serif",
     typeNote: "A classical serif for addresses and headlines, a clean sans for facts and figures.",
     theme: { bg: "#14202B", ink: "#F6F1E8", accent: "#D2A368", soft: "#1E2D3A" },
-    images: ["westhaven-01", "westhaven-02", "westhaven-03", "westhaven-04"],
+    images: ["westhaven-01", "westhaven-02", "westhaven-03", "westhaven-04", "westhaven-05"],
     fallback: null,
     deliverables: ["Brand identity", "Architectural photography", "Aerial imagery", "Listing templates", "Property website"],
     demo: { title: "Property listings site", features: ["Listings filtered by bedrooms and price", "Photo gallery per home", "Viewing enquiry form"] },
@@ -207,25 +207,26 @@ export const BRANDS: Brand[] = [
     discipline: "Athletic campaigns & fitness branding",
     line: "A training brand built on volt green and hard numbers.",
     overview:
-      "FORGE Athletics is a concept training club and equipment line. The identity is finished; its campaign photography is still in review, so this project is shown with drawn-in-code visuals for now.",
+      "FORGE Athletics is a concept training club and equipment line: a campaign, a kit range and a club website for people who train with numbers.",
     concept:
       "Effort you can count. Sets, reps and seconds become the graphic language, set in heavy condensed capitals against carbon black with one volt accent.",
     identity:
-      "A slanted F mark, condensed capitals and diagonal cuts at one fixed angle across every surface, from the gym wall to the app.",
+      "A slanted F mark, condensed capitals and diagonal cuts at one fixed angle across every surface. Kit is made in olive drab; volt is kept for signals — timers, counters and calls to action.",
     website:
       "Training programmes you can filter by goal, a weekly session plan and a kit showcase. The demo runs on sample content.",
     palette: [
       { name: "Carbon", hex: "#101211" },
       { name: "Iron", hex: "#2A2E2C" },
       { name: "Steel", hex: "#8A8F8C" },
+      { name: "Olive drab", hex: "#4E5A34" },
       { name: "Volt", hex: "#C6FF1A" },
       { name: "Chalk", hex: "#F2F4F1" },
     ],
     face: "condensed",
     typeNote: "Heavy condensed capitals for everything loud, a neutral sans for coaching notes.",
     theme: { bg: "#101211", ink: "#F2F4F1", accent: "#C6FF1A", soft: "#1B1F1D" },
-    images: [],
-    fallback: "forge",
+    images: ["forge-02", "forge-01", "forge-03", "forge-04", "forge-05"],
+    fallback: null,
     deliverables: ["Brand identity", "Campaign art direction", "Kit & equipment graphics", "Training content", "Club website"],
     demo: { title: "Training club site", features: ["Programmes filtered by goal", "Weekly session plan", "Kit showcase"] },
   },
@@ -237,7 +238,7 @@ export const BRANDS: Brand[] = [
     discipline: "Luxury watches & product advertising",
     line: "Black dials, gold cases and nothing else.",
     overview:
-      "AUREVANT is a concept watch house. The identity and the product story are finished; the product photography is still being checked for dial accuracy, so this project is shown with drawn-in-code visuals for now.",
+      "AUREVANT is a concept watch house with one idea: black dials, gold cases and nothing else. The project covers the identity, the product photography and a collection website.",
     concept:
       "A single light on a single object. Advertising for the range uses one watch, one reflection and a line of copy, with the rest left dark.",
     identity:
@@ -254,8 +255,8 @@ export const BRANDS: Brand[] = [
     face: "serif",
     typeNote: "A display serif in wide-tracked capitals, with small sans captions.",
     theme: { bg: "#0A0908", ink: "#F5F0E4", accent: "#C8A24B", soft: "#17130D" },
-    images: [],
-    fallback: "aurevant",
+    images: ["aurevant-01", "aurevant-02", "aurevant-03", "aurevant-04"],
+    fallback: null,
     deliverables: ["Brand identity", "Advertising concepts", "Product art direction", "Packaging", "Collection website"],
     demo: { title: "Watch collection site", features: ["Collection by model", "Reference detail view", "Craftsmanship story"] },
   },
@@ -267,7 +268,7 @@ export const BRANDS: Brand[] = [
     discipline: "SaaS branding & interface design",
     line: "A calm interface for a project tool that could have been noisy.",
     overview:
-      "ClarityOS is a concept work-management product. The project covers the brand and the interface system; the marketing screenshots are still in review, so the interface is shown here as live HTML instead.",
+      "ClarityOS is a concept work-management product. The project covers the brand and the interface system; the interface is shown here as live HTML rather than screenshots.",
     concept:
       "One blue, plenty of white. Hierarchy comes from spacing and weight, so a screen full of numbers still feels quiet.",
     identity:

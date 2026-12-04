@@ -1,5 +1,40 @@
 # QA report
 
+## Checkpoint v3 — 2026-12-04
+
+**Assets: all 61 handoff v2 images were reviewed on contact sheets.**
+
+- **Published: 33.** These fit the brand and the existing photography.
+- **Not used: 28,** each with a reason recorded in `ASSET_MANIFEST.json` (`site.decision`):
+  - The ClarityOS corrections are sage green, but the brand is signal blue.
+  - The VELMORA storefront mock-ups show amber bottles, but the products are sage glass.
+  - Thirteen website mock-ups don't match the built demos. Examples: the NORTHVALE mock-up shows coloured technical jackets, and the AUREVANT mock-up shows silver watches with cream dials.
+  - The energy-industry panorama has nothing to do with the agency.
+- **Corrected sets now published:**
+  - The FORGE set has no logo, olive kit and a consistent athlete. The FORGE palette now records "Olive drab" for kit, with volt kept for signals.
+  - The AUREVANT set has a consistent gold case and black dial.
+
+**Videos (ffmpeg metadata plus sampled frames)**
+
+- **V01.** Variant A is the smoother take. Variant B distorts more mid-sequence. Both show sharp-A geometry and a watermark.
+- **V02.** It opens on the original roundel and pushes into the gallery, which matches the prompt. A watermark is present.
+- **V03.** Interface elements turn into a brand-kit flat lay, which matches the prompt. A watermark is present.
+- **V01–V03 stay review-only and none of them is used on the site.** V04 and V05 are not rendered.
+
+**Hero, visually checked at 1440, 768 and 390**
+
+- **Checked states:** with the intro playing, with reduced motion, and at two points in the scroll-out.
+- **Fixed before sign-off:**
+  - On phones the hero layers sat under the stage background.
+  - Clipped text-shadow drew dark boxes on the headline.
+  - Orbit cards crossed the headline.
+  - Cards showed as thin slivers when edge-on.
+  - The page went fully dark at the end of the scroll-out.
+- **Accepted:** on phones the orbit sits behind the upper part of the logo, which keeps the headline clear.
+
+---
+
+
 Updated 2026-12-04 after the website build. The original package QA notes are kept at the end.
 
 ## Visual QA

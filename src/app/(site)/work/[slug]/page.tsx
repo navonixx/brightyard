@@ -141,7 +141,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
                     <BrandVisual brand={brand} sizes="(max-width: 900px) 100vw, 60vw" />
                   </div>
                   <p className="aw-cs-text">
-                    The campaign photography for {brand.name} is still in review, so it is not shown yet. The artwork above is drawn in code from the brand&apos;s identity.
+                    {brand.name} is an interface brand, so its imagery is the product itself: the artwork above is drawn in code, and the working dashboard is one click away.
                   </p>
                 </div>
               )}

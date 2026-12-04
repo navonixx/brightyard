@@ -10,7 +10,7 @@ export function Invitation() {
     <section className="aw-invite" aria-labelledby="invite-title">
       <div className="aw-invite-art" data-reveal="clip">
         <div data-parallax="6">
-          <SiteImage id="cin-portal-path" sizes="100vw" />
+          <SiteImage id="cin-portal-arch" sizes="100vw" alt="A glowing archway opening onto a luminous landscape, at the end of a dark hall" />
         </div>
       </div>
       <div className="aw-shell aw-invite-copy">

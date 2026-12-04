@@ -32,16 +32,16 @@ Decision key: **used** = the package image named by the script is rendered · **
 
 | # | Scene | Live copy | Assets rendered | Script slot → decision | Fallback | Component |
 |---|---|---|---|---|---|---|
-| 05 | Brand Arrival | “Creativity, Engineered to Move Brands Forward.” | `cin-logo-hero` | phase 03 / slot 01 → **used** — Headline follows the master prompt; the script line “Creative work that moves brands forward.” is the same idea. | none | `chapters/hero.tsx` |
+| 05 | Brand Arrival | “Creativity, Engineered to Move Brands Forward.” | `cin-logo-hero`, `cin-energy-horizon`, `velmora-01`, `ember-oak-01`, `northvale-01`, `axent-01`, `westhaven-01`, `forge-02`, `aurevant-01` | phase 03 / slot 01 + phase 02 / slot 08 → **used** — Headline follows the master prompt; the script line “Creative work that moves brands forward.” is the same idea. Hero redesigned with handoff v2: energy horizon (02_08) blended over the Orbit-A, the eight concept brands orbiting the mark, services ticker. | none | `chapters/hero.tsx` |
 | 06 | Brand Promise | “Design. Build. Create.” | `cin-energy-trail` | phase 03 / slot 02 → **blocked** — Candidate shows a pointed triangular A, not the original Orbit-A. | none | `chapters/promise.tsx` |
 | 07 | Exploration | “Explore our work” | `velmora-01`, `ember-oak-01`, `northvale-01`, `axent-01`, `westhaven-03` | phase 03 / slot 03 → **blocked** — Candidate shows a pointed triangular A, not the original Orbit-A. | none | `chapters/explore.tsx` |
-| 08 | Portal Invitation | “Enter our creative universe.” | `cin-portal-path` | phase 04 / slot 01 → **used** | none | `chapters/invitation.tsx` |
+| 08 | Portal Invitation | “Enter our creative universe.” | `cin-portal-arch` | phase 04 / slot 01 → **replaced** — Handoff v2 portal arch (04_07) replaces the path image, whose simplified mark lacked the orbit. | none | `chapters/invitation.tsx` |
 
 <details><summary>Behaviour (shared by the chapter unless a scene overrides it)</summary>
 
 - **Background:** Site background #080619.
 - **Camera / lighting:** Eye level; layers drift at different rates as the page scrolls. Magenta key from the left, cyan rim from the right, on the #080619 background.
-- **Motion:** entry — Copy rises in as the opening clears. main — The logo art drifts with the pointer by a few pixels on desktop. exit — Scrolls away; the art moves slower than the copy.
+- **Motion:** entry — Headline lines rise out of their masks as the opening clears; cards fade in. main — Pointer parallax on three depths; the brand orbit turns once every 64 s and pauses off screen. exit — Wide screens: a 175vh sticky track where the camera pushes into the mark and the orbit scatters (GSAP scrub). Elsewhere: normal scroll.
 - **Scroll:** Normal document flow; reveal triggers at 80% of the viewport, once.
 - **Desktop:** 12-column layout inside a 1440px shell with 64px gutters.
 - **Tablet:** Same layout with columns collapsed to two.
@@ -56,10 +56,10 @@ Decision key: **used** = the package image named by the script is rendered · **
 
 | # | Scene | Live copy | Assets rendered | Script slot → decision | Fallback | Component |
 |---|---|---|---|---|---|---|
-| 09 | Portal Threshold | “A different perspective.” | `cin-energy-ring` | phase 04 / slot 02 → **blocked** — Candidate shows a pointed triangular A, not the original Orbit-A. Replaced by the logo-free ring of light. | none | `chapters/journey.tsx` |
-| 10 | Portal Transit | “Beyond the ordinary.” | `cin-passage-tunnel` | phase 04 / slot 03 → **blocked** — Candidate shows a pointed triangular A, not the original Orbit-A. Replaced by the passage image from the earlier package. | none | `chapters/journey.tsx` |
-| 11 | Creative Gallery Arrival | “Explore what is possible.” | `velmora-03`, `ember-oak-02`, `northvale-02`, `axent-02`, `westhaven-01` | phase 04 / slot 04 → **blocked** — Candidate shows a pointed triangular A, not the original Orbit-A. The gallery is built from real panels in CSS 3D instead. | html | `chapters/journey.tsx` |
-| 12 | Gallery Orientation | “Eight industries. Endless possibilities.” | — | phase 06 / slot 01 → **blocked** — Candidate shows a pointed triangular A, not the original Orbit-A. Replaced by live navigation. | html | `chapters/journey.tsx` |
+| 09 | Portal Threshold | “A different perspective.” | `cin-neon-arch` | phase 04 / slot 02 → **blocked** — Candidate shows a pointed triangular A, not the original Orbit-A. Replaced by the handoff v2 neon arch (03_08). | none | `chapters/journey.tsx` |
+| 10 | Portal Transit | “Beyond the ordinary.” | `cin-neon-tunnel` | phase 04 / slot 03 → **blocked** — Candidate shows a pointed triangular A, not the original Orbit-A. Replaced by the handoff v2 neon tunnel (04_08). | none | `chapters/journey.tsx` |
+| 11 | Creative Gallery Arrival | “Explore what is possible.” | `cin-neon-gallery`, `velmora-03`, `ember-oak-02`, `northvale-02`, `axent-02`, `westhaven-04`, `forge-01`, `aurevant-03` | phase 04 / slot 04 → **blocked** — Candidate shows a pointed triangular A, not the original Orbit-A. The gallery is real panels in CSS 3D in front of the handoff v2 gallery hall (04_09). | html | `chapters/journey.tsx` |
+| 12 | Gallery Orientation | “Eight industries. Endless possibilities.” | `ind-beauty`, `ember-oak-06`, `northvale-06`, `axent-06`, `westhaven-05`, `forge-05`, `ind-watches` | phase 06 / slot 01 → **blocked** — Candidate shows a pointed triangular A, not the original Orbit-A. Replaced by live navigation illustrated with the handoff v2 industry tiles (06_02–06_08). | html | `chapters/journey.tsx` |
 
 <details><summary>Behaviour (shared by the chapter unless a scene overrides it)</summary>
 
@@ -80,10 +80,10 @@ Decision key: **used** = the package image named by the script is rendered · **
 
 | # | Scene | Live copy | Assets rendered | Script slot → decision | Fallback | Component |
 |---|---|---|---|---|---|---|
-| 13 | Creative Elements | “Identity starts with intention.” | — | phase 05 / slot 01 → **blocked** — Candidate shows a pointed triangular A, not the original Orbit-A. | html | `chapters/anatomy.tsx` |
-| 14 | Color System | “Color with purpose.” | — | phase 05 / slot 02 → **blocked** — Candidate shows a pointed triangular A, not the original Orbit-A. | html | `chapters/anatomy.tsx` |
+| 13 | Creative Elements | “Identity starts with intention.” | `anat-elements` | phase 05 / slot 01 → **blocked** — Candidate shows a pointed triangular A, not the original Orbit-A. Handoff v2 interface-elements render (05_05) used instead. | html | `chapters/anatomy.tsx` |
+| 14 | Color System | “Color with purpose.” | `anat-swatches` | phase 05 / slot 02 → **blocked** — Candidate shows a pointed triangular A, not the original Orbit-A. Handoff v2 swatch render (05_06) used above the live HTML swatches. | html | `chapters/anatomy.tsx` |
 | 15 | Typography and Visual Language | “A voice in every detail.” | `cin-swoosh` | phase 05 / slot 03 → **blocked** — Candidate shows a pointed triangular A, not the original Orbit-A. | html | `chapters/anatomy.tsx` |
-| 16 | Complete Brand System | “Designed to work together.” | `brand-roundel`, `brand-lockup`, `cin-logo-close`, `cin-swoosh` | phase 05 / slot 04 → **used** — The swoosh artwork is used inside the board. | none | `chapters/anatomy.tsx` |
+| 16 | Complete Brand System | “Designed to work together.” | `brand-roundel`, `brand-lockup`, `cin-logo-close`, `anat-kit` | phase 05 / slot 04 → **used** — Board adds the handoff v2 brand-kit render (05_08). | none | `chapters/anatomy.tsx` |
 
 <details><summary>Behaviour (shared by the chapter unless a scene overrides it)</summary>
 
@@ -109,9 +109,9 @@ Decision key: **used** = the package image named by the script is rendered · **
 | 19 | NORTHVALE | “Explore NORTHVALE” | `northvale-01`, `northvale-04` | phase 07 / slot 11 → **used** | none | `chapters/portfolio.tsx` |
 | 20 | AXENT Audio | “Explore AXENT Audio” | `axent-01`, `axent-04` | phase 07 / slot 16 → **used** | none | `chapters/portfolio.tsx` |
 | 21 | Westhaven Estates | “Explore Westhaven Estates” | `westhaven-01`, `westhaven-02` | phase 07 / slot 21 → **used** | none | `chapters/portfolio.tsx` |
-| 22 | FORGE Athletics | “Explore FORGE Athletics” | — | phase 07 / slot 25 → **review** — Photography is correction-required and stays in /production/review. A typographic poster drawn in code stands in. | svg | `chapters/portfolio.tsx` |
-| 23 | AUREVANT | “Explore AUREVANT” | — | phase 07 / slot 29 → **review** — Photography is correction-required (dial consistency). A watch dial drawn in SVG stands in. | svg | `chapters/portfolio.tsx` |
-| 24 | ClarityOS | “Explore ClarityOS” | — | phase 07 / slot 33 → **review** — Screenshots are correction-required. A live HTML interface stands in, which suits the brand better than a screenshot. | html | `chapters/portfolio.tsx` |
+| 22 | FORGE Athletics | “Explore FORGE Athletics” | `forge-02`, `forge-04` | phase 07 / slot 25 → **used** — Handoff v2 corrected photography (07_25–07_28) approved: no logo, olive kit. The original candidates stay in review. | none | `chapters/portfolio.tsx` |
+| 23 | AUREVANT | “Explore AUREVANT” | `aurevant-01`, `aurevant-04` | phase 07 / slot 29 → **used** — Handoff v2 corrected photography (07_29–07_32) approved: consistent gold case and black dial. | none | `chapters/portfolio.tsx` |
+| 24 | ClarityOS | “Explore ClarityOS” | — | phase 07 / slot 33 → **review** — Handoff v2 corrections (07_33/34/36) render the interface in sage green, off the signal-blue identity, so they are not published. A live HTML interface stands in. | html | `chapters/portfolio.tsx` |
 
 <details><summary>Behaviour (shared by the chapter unless a scene overrides it)</summary>
 
@@ -223,4 +223,4 @@ Decision key: **used** = the package image named by the script is rendered · **
 
 ## Totals
 
-37 scenes mapped. Slot decisions: replaced 3, used 11, blocked 19, review 4.
+37 scenes mapped. Slot decisions: replaced 4, used 12, blocked 19, review 2.

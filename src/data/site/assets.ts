@@ -6,7 +6,7 @@ import generated from "./assets.generated.json";
  * by hand. Only assets in this registry may be rendered; review-only and blocked files are never
  * copied to /public.
  */
-export type AssetGroup = "brand" | "cinematic" | "portfolio" | "services";
+export type AssetGroup = "brand" | "cinematic" | "portfolio" | "services" | "industry";
 export type AssetPriority = "high" | "lazy";
 
 export type Asset = {
@@ -35,11 +35,13 @@ export type Asset = {
 const data = generated as unknown as {
   assets: Record<string, Asset>;
   blocked: { source: string; reason: string; exists: boolean }[];
+  notUsed: { source: string; reason: string; exists: boolean }[];
   review: string[];
 };
 
 export const ASSETS = data.assets;
 export const BLOCKED_ASSETS = data.blocked;
+export const NOT_USED_ASSETS = data.notUsed;
 export const REVIEW_ASSETS = data.review;
 export type AssetId = keyof typeof generated.assets;
 

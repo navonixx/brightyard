@@ -15,8 +15,8 @@ type Props = {
 };
 
 /**
- * The lead visual for a concept brand: its approved photograph, or — for the three brands whose
- * photography is still in review — artwork drawn in code in that brand's own colours.
+ * The lead visual for a concept brand: its approved photograph, or — for ClarityOS, whose interface
+ * renders are not on-brand yet — an interface drawn in code in the brand's own colours.
  */
 export function BrandVisual({ brand, image, sizes, priority, className = "", showName = true }: Props) {
   const id = image ?? brand.images[0];
@@ -29,75 +29,16 @@ export function BrandVisual({ brand, image, sizes, priority, className = "", sho
     );
   }
   return (
-    <span className={`aw-visual is-drawn ${className}`} style={style} role="img" aria-label={`${brand.name}: artwork drawn in code while the brand's photography is in review`}>
-      <span className="aw-visual-art">{brand.fallback === "forge" ? <ForgeArt /> : brand.fallback === "aurevant" ? <AurevantArt /> : <ClarityArt />}</span>
+    <span className={`aw-visual is-drawn ${className}`} style={style} role="img" aria-label={`${brand.name}: interface artwork drawn in code`}>
+      <span className="aw-visual-art">
+        <ClarityArt />
+      </span>
       {showName && (
-        <span className="aw-visual-name" style={{ fontFamily: FACE_VAR[brand.face], textTransform: brand.fallback === "clarity" ? "none" : "uppercase", letterSpacing: brand.fallback === "aurevant" ? "0.18em" : "0" }}>
+        <span className="aw-visual-name" style={{ fontFamily: FACE_VAR[brand.face] }}>
           {brand.name}
         </span>
       )}
     </span>
-  );
-}
-
-/** FORGE Athletics: diagonal volt cuts and rep counters. */
-function ForgeArt() {
-  return (
-    <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <rect width="400" height="500" fill="#101211" />
-      <g fill="#1B1F1D">
-        {Array.from({ length: 9 }, (_, i) => (
-          <polygon key={i} points={`${-140 + i * 70},500 ${-100 + i * 70},500 ${60 + i * 70},0 ${20 + i * 70},0`} />
-        ))}
-      </g>
-      <polygon points="0,372 400,300 400,356 0,428" fill="#C6FF1A" />
-      <polygon points="0,440 400,368 400,378 0,450" fill="#C6FF1A" opacity="0.5" />
-      <text x="28" y="250" fill="#F2F4F1" fontFamily="var(--font-condensed), 'Arial Narrow', sans-serif" fontWeight="600" fontSize="210" letterSpacing="-8">
-        5×5
-      </text>
-      <text x="32" y="78" fill="#8A8F8C" fontFamily="var(--font-condensed), 'Arial Narrow', sans-serif" fontWeight="500" fontSize="22" letterSpacing="5">
-        SETS × REPS
-      </text>
-    </svg>
-  );
-}
-
-/** AUREVANT: a gold dial on onyx. Hands rest at 10:10. */
-function AurevantArt() {
-  const ticks = Array.from({ length: 60 }, (_, i) => i);
-  return (
-    <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <radialGradient id="au-glow" cx="50%" cy="42%" r="60%">
-          <stop offset="0" stopColor="#2A2114" />
-          <stop offset="1" stopColor="#0A0908" />
-        </radialGradient>
-        <linearGradient id="au-gold" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#F1DFA6" />
-          <stop offset="0.45" stopColor="#C8A24B" />
-          <stop offset="1" stopColor="#7C5F22" />
-        </linearGradient>
-      </defs>
-      <rect width="400" height="500" fill="url(#au-glow)" />
-      <g transform="translate(200 215)">
-        <rect x="-34" y="-190" width="68" height="60" rx="6" fill="#17130D" stroke="url(#au-gold)" strokeWidth="1" />
-        <rect x="-34" y="130" width="68" height="60" rx="6" fill="#17130D" stroke="url(#au-gold)" strokeWidth="1" />
-        <rect x="128" y="-9" width="16" height="18" rx="3" fill="url(#au-gold)" />
-        <circle r="132" fill="url(#au-gold)" />
-        <circle r="120" fill="#0A0908" />
-        <circle r="112" fill="none" stroke="#C8A24B" strokeWidth="0.6" opacity="0.6" />
-        {ticks.map((i) => (
-          <line key={i} x1="0" y1={i % 5 === 0 ? -108 : -110} x2="0" y2={i % 5 === 0 ? -92 : -105} stroke={i % 5 === 0 ? "url(#au-gold)" : "#8A7A52"} strokeWidth={i % 5 === 0 ? 3.2 : 0.8} transform={`rotate(${i * 6})`} />
-        ))}
-        <text y="-52" textAnchor="middle" fill="#E9D9A8" fontFamily="var(--font-serif-display), Georgia, serif" fontSize="13" letterSpacing="5">
-          AUREVANT
-        </text>
-        <line x1="0" y1="10" x2="0" y2="-62" stroke="url(#au-gold)" strokeWidth="5" strokeLinecap="round" transform="rotate(-55)" />
-        <line x1="0" y1="14" x2="0" y2="-94" stroke="url(#au-gold)" strokeWidth="3.4" strokeLinecap="round" transform="rotate(60)" />
-        <line x1="0" y1="22" x2="0" y2="-100" stroke="#E9D9A8" strokeWidth="1" transform="rotate(182)" />
-        <circle r="5" fill="url(#au-gold)" />
-      </g>
-    </svg>
   );
 }
 
