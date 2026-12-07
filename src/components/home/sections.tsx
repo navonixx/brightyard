@@ -11,7 +11,7 @@ import { PLANS, PRICING_LIVE } from "@/data/site/pricing";
 import { PROCESS, SERVICES } from "@/data/site/services";
 import { LibraryTabs } from "./library-tabs";
 
-const CAPABILITIES = ["Websites", "Mobile & web apps", "Logos", "Brand identity", "Ad creatives", "Social content", "AI chatbots", "Product photography", "Brand videos", "Templates", "Prompt packs"];
+const CAPABILITIES = ["Websites", "Mobile & web apps", "Logos", "Brand identity", "Ad creatives", "Social content", "AI chatbots", "AI product photos", "AI videos", "Templates", "Prompt packs"];
 
 /** 3 · A slow ticker of everything we make. */
 export function Capabilities() {

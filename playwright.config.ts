@@ -15,7 +15,18 @@ export default defineConfig({
   retries: 0,
   reporter: [["list"], ["json", { outputFile: "test-results/results.json" }]],
   use: { baseURL, trace: "off", screenshot: "only-on-failure" },
-  webServer: process.env.E2E_BASE_URL ? undefined : { command: "npx next start -p 3100 -H 127.0.0.1", url: baseURL, reuseExistingServer: true, timeout: 120_000 },
+  // The test server never touches real services: an empty DATABASE_URL selects the local embedded
+  // database (./.data/pglite), and empty Telegram/Gmail settings switch notifications and email off.
+  // Test sign-ups therefore never reach the live database or anyone's inbox.
+  webServer: process.env.E2E_BASE_URL
+    ? undefined
+    : {
+        command: "npx next start -p 3100 -H 127.0.0.1",
+        url: baseURL,
+        reuseExistingServer: false,
+        timeout: 120_000,
+        env: { DATABASE_URL: "", TELEGRAM_BOT_TOKEN: "", TELEGRAM_CHAT_ID: "", GMAIL_USER: "", GMAIL_APP_PASSWORD: "" },
+      },
   projects: [
     { name: "chromium", use: { ...devices["Desktop Chrome"] } },
     { name: "mobile", use: { ...devices["Pixel 7"] } },

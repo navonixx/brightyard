@@ -10,6 +10,7 @@ import { TierBadge } from "@/components/kit/tier-badge";
 import { CopyPrompt } from "@/components/library/copy-prompt";
 import { PROMPT_CATEGORIES, PROMPTS, type PromptCategory, type PromptItem } from "@/data/site/library";
 import "@/styles/site/library.css";
+import { SaveButton } from "@/components/library/save-button";
 
 export const metadata: Metadata = {
   title: "Prompt library — build demo sites, brands and visuals",
@@ -94,9 +95,10 @@ function PromptsView({ active }: { active: PromptCategory | "all" }) {
 function PromptCard({ p }: { p: PromptItem }) {
   const titleId = `pr-${p.slug}`;
   return (
-    <article className="aw-card aw-lib-prompt" aria-labelledby={titleId}>
+    <article id={p.slug} className="aw-card aw-lib-prompt" aria-labelledby={titleId}>
       <div className="aw-lib-prompt-top">
         <TierBadge tier={p.tier} />
+        <SaveButton type="prompt" id={p.slug} label={p.title} />
       </div>
       <h3 id={titleId}>{p.title}</h3>
       <p>{p.use}</p>

@@ -37,8 +37,8 @@ export default function GalleryPage({ searchParams }: PageProps<"/gallery">) {
       <CtaBand
         id="gallery-cta"
         title="Need images made just for your brand?"
-        text="We art-direct product photography and AI-assisted scenes around your products, colours and audience."
-        primary={{ href: "/services/photo-video", label: "Photo & video service" }}
+        text="We generate product photos and scenes with AI around your products, colours and audience."
+        primary={{ href: "/services/photo-video", label: "AI photo & video service" }}
         secondary={{ href: "/contact?service=Photo%20%26%20video%20production", label: "Ask for a quote" }}
       />
     </>

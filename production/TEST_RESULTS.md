@@ -1,5 +1,19 @@
 # Test results
 
+## Site accounts — 2026-12-07
+
+- **Full e2e run:** 266 passed, 1 failed, 5 skipped. The failure was a Firefox browser crash ("Failed to connect WebRenderBridgeChild") on `/terms`, not a page error.
+- **After the final changes** (AI photo & video copy, cart only after login): the affected tests were re-run, 88 of 88 passed.
+- **New `tests/e2e/accounts.spec.ts`:**
+  - sign-up, the dashboard, logout and login;
+  - validation and duplicate emails;
+  - saving while signed out goes to login and back, and favourites show in the dashboard;
+  - rename, then delete the account;
+  - account and admin pages are protected;
+  - with a signed-in visitor, the cart works and checkout stays disabled;
+  - the admin can find, suspend and delete a user. This test is skipped on WebKit, because the production admin cookie is HTTPS-only.
+- **Isolation:** the test server is started with an empty `DATABASE_URL` and empty Telegram and Gmail settings, so it uses the local embedded database and sends nothing.
+
 ## Agency rebuild — 2026-12-07
 
 | Check | Result |

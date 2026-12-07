@@ -16,7 +16,7 @@ const SECTIONS: LegalSection[] = [
     body: (
       <ul>
         <li>
-          <strong>Concept images and scenes:</strong> early concepts, backgrounds and scene variations for photography and campaigns.
+          <strong>Concept images and scenes:</strong> product photos, scenes and short videos for clients and campaigns, created from the client’s own product images.
         </li>
         <li>
           <strong>Library content:</strong> many images, clips and prompts in the Library are made with AI tools and finished by our team.

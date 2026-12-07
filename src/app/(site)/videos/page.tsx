@@ -58,9 +58,9 @@ export default function VideosPage() {
         </div>
         <div className="aw-card">
           <h2>Need a video now?</h2>
-          <p>We produce product films, reels and website hero videos made for your brand, cut for every format.</p>
+          <p>We generate product videos, reels and website hero clips with AI, made for your brand and cut for every format.</p>
           <Link href="/services/photo-video" className="aw-link">
-            <span>Photo & video service</span>
+            <span>AI photo & video service</span>
             <ArrowUpRight size={18} aria-hidden="true" />
           </Link>
         </div>

@@ -1,0 +1,405 @@
+/* Login, sign-up, password pages and the visitor dashboard (/account). */
+.aw-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* ── Auth pages ─────────────────────────────────────────── */
+.aw-auth {
+  padding-bottom: clamp(56px, 8vw, 112px);
+}
+.aw-auth-grid {
+  display: grid;
+  gap: 32px;
+  align-items: start;
+}
+@media (min-width: 960px) {
+  .aw-auth-grid {
+    grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+    gap: clamp(48px, 7vw, 120px);
+  }
+}
+.aw-auth-card {
+  border: 1px solid var(--aw-line);
+  border-radius: var(--aw-radius-lg);
+  background: var(--aw-bg-raised);
+  padding: clamp(24px, 4vw, 44px);
+}
+.aw-auth-title {
+  font-family: var(--aw-display);
+  font-size: clamp(1.875rem, 3.4vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+.aw-auth-lead {
+  margin-top: 10px;
+  color: var(--aw-muted);
+}
+.aw-auth-form {
+  display: grid;
+  gap: 18px;
+  margin-top: 28px;
+}
+.aw-acct-panel .aw-auth-form {
+  max-width: 460px;
+  margin-top: 16px;
+}
+.aw-auth-submit {
+  width: 100%;
+  margin-top: 4px;
+}
+.aw-auth-aside {
+  margin-top: -6px;
+  font-size: 0.875rem;
+  text-align: right;
+}
+.aw-auth-aside a,
+.aw-auth-foot a,
+.aw-check a,
+.aw-auth-side-note a,
+.aw-acct-note a {
+  color: var(--aw-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.aw-auth-foot {
+  margin-top: 24px;
+  border-top: 1px solid var(--aw-line);
+  padding-top: 20px;
+  color: var(--aw-muted);
+  font-size: 0.9375rem;
+  text-align: center;
+}
+.aw-auth-side {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+  padding-top: 8px;
+}
+.aw-auth-side-title {
+  max-width: 12em;
+  font-family: var(--aw-display);
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+.aw-auth-side-note {
+  color: var(--aw-muted);
+  font-size: 0.9375rem;
+}
+@media (max-width: 959px) {
+  .aw-auth-side {
+    display: none;
+  }
+}
+
+/* Password field with show/hide */
+.aw-pw {
+  position: relative;
+}
+.aw-pw .aw-input {
+  padding-right: 52px;
+}
+.aw-pw-toggle {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 10px;
+  color: var(--aw-muted);
+  transform: translateY(-50%);
+}
+.aw-pw-toggle:hover {
+  color: var(--aw-text);
+}
+.aw-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--aw-muted);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  cursor: pointer;
+}
+.aw-check input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  accent-color: var(--aw-purple);
+}
+.aw-form-msg {
+  border-radius: var(--aw-radius);
+  padding: 12px 14px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.aw-form-msg.is-error {
+  border: 1px solid rgb(255 143 163 / 0.4);
+  background: rgb(255 143 163 / 0.08);
+  color: #ffc2cd;
+}
+.aw-form-msg.is-ok {
+  border: 1px solid rgb(110 231 168 / 0.35);
+  background: rgb(110 231 168 / 0.08);
+  color: #a7f3cf;
+}
+.aw-btn.is-danger {
+  justify-self: start;
+  border-color: rgb(255 143 163 / 0.5);
+  color: #ffb3c0;
+}
+.aw-btn.is-danger:hover {
+  background: rgb(255 143 163 / 0.1);
+}
+
+/* ── Dashboard ──────────────────────────────────────────── */
+.aw-acct {
+  display: grid;
+  gap: 24px;
+  padding-bottom: clamp(56px, 8vw, 112px);
+}
+@media (min-width: 900px) {
+  .aw-acct {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 48px;
+    align-items: start;
+  }
+}
+.aw-acct-nav {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+@media (min-width: 900px) {
+  .aw-acct-nav {
+    position: sticky;
+    top: calc(var(--aw-header) + 24px);
+    flex-direction: column;
+  }
+}
+.aw-acct-nav a {
+  display: inline-flex;
+  min-height: 44px;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  border-radius: 12px;
+  padding: 0 14px;
+  color: var(--aw-muted);
+  font-weight: 500;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.aw-acct-nav a:hover {
+  color: var(--aw-text);
+}
+.aw-acct-nav a[aria-current="page"] {
+  background: rgb(255 255 255 / 0.07);
+  color: var(--aw-text);
+}
+.aw-acct-main {
+  display: grid;
+  min-width: 0;
+  gap: 24px;
+}
+.aw-acct-head {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+.aw-acct-title {
+  font-family: var(--aw-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+.aw-acct-head .aw-lead b {
+  color: var(--aw-text);
+  font-weight: 600;
+}
+.aw-acct-loading {
+  min-height: 60vh;
+}
+.aw-acct-stats {
+  display: grid;
+  gap: 16px;
+}
+@media (min-width: 700px) {
+  .aw-acct-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.aw-acct-stats .aw-card {
+  gap: 6px;
+}
+.aw-acct-stats svg {
+  color: var(--aw-violet);
+}
+.aw-acct-stats small {
+  margin-top: 6px;
+  color: var(--aw-muted);
+  font-size: 0.8125rem;
+}
+.aw-acct-stats b {
+  font-family: var(--aw-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.aw-acct-stats .aw-link {
+  min-height: 36px;
+  font-size: 0.9375rem;
+}
+.aw-acct-panel {
+  border: 1px solid var(--aw-line);
+  border-radius: var(--aw-radius-lg);
+  background: var(--aw-bg-raised);
+  padding: clamp(20px, 3vw, 32px);
+}
+.aw-acct-panel h2 {
+  font-family: var(--aw-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.aw-acct-panel.is-danger {
+  border-color: rgb(255 143 163 / 0.3);
+}
+.aw-acct-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 16px;
+}
+.aw-acct-note {
+  margin: 8px 0 16px;
+  color: var(--aw-muted);
+  font-size: 0.9375rem;
+}
+.aw-acct-empty {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  color: var(--aw-muted);
+}
+.aw-acct-favs {
+  display: grid;
+  gap: 28px;
+}
+.aw-acct-favs h3 {
+  margin-bottom: 12px;
+  color: var(--aw-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.aw-acct-images {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
+  gap: 16px;
+}
+.aw-acct-img {
+  display: block;
+  overflow: hidden;
+  border-radius: 12px;
+  aspect-ratio: 4 / 3;
+}
+.aw-acct-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.aw-acct-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+  font-size: 0.9375rem;
+}
+.aw-acct-list {
+  display: grid;
+}
+.aw-acct-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--aw-line);
+  padding: 10px 0;
+}
+.aw-acct-list li a {
+  flex: 1;
+  min-width: 0;
+  font-weight: 500;
+}
+.aw-acct-list li a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.aw-acct-links {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+}
+@media (min-width: 700px) {
+  .aw-acct-links {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.aw-acct-links a {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  font-weight: 500;
+}
+.aw-acct-links a:hover {
+  color: var(--aw-cyan);
+}
+.aw-acct-plans {
+  display: grid;
+  gap: 16px;
+}
+@media (min-width: 1000px) {
+  .aw-acct-plans {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.aw-acct-plans .aw-card.is-current {
+  border-color: rgb(0 217 255 / 0.5);
+}
+.aw-acct-plans h2 {
+  font-family: var(--aw-display);
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+.aw-acct-plans .aw-acct-row {
+  margin-top: 0;
+}
+.aw-acct-price {
+  color: var(--aw-muted);
+}
+.aw-acct-price b {
+  color: var(--aw-text);
+  font-family: var(--aw-display);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.aw-acct-plans .aw-ticks {
+  font-size: 0.9375rem;
+}

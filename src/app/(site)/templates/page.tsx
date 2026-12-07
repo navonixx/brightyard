@@ -12,6 +12,7 @@ import { SiteImage } from "@/components/ui/site-image";
 import { TEMPLATES } from "@/data/site/library";
 import { PRODUCTS } from "@/data/site/products";
 import "@/styles/site/library.css";
+import { SaveButton } from "@/components/library/save-button";
 
 export const metadata: Metadata = {
   title: "Templates & demo sites — start from a working website",
@@ -55,6 +56,7 @@ export default function TemplatesPage() {
                 <div className="aw-lib-template-meta">
                   <span>{t.industry}</span>
                   <TierBadge tier={t.tier} />
+                  <SaveButton type="template" id={t.slug} label={t.name} />
                 </div>
                 <h2 id={`tp-${t.slug}`}>{t.name}</h2>
                 <p>{t.line}</p>

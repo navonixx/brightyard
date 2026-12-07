@@ -6,6 +6,7 @@ import { TierBadge } from "@/components/kit/tier-badge";
 import { SiteImage } from "@/components/ui/site-image";
 import { asset } from "@/data/site/assets";
 import { GALLERY_CATEGORIES, type GalleryItem } from "@/data/site/library";
+import { SaveButton } from "@/components/library/save-button";
 
 const categoryLabel = (id: GalleryItem["category"]) => GALLERY_CATEGORIES.find((c) => c.id === id)?.label ?? id;
 
@@ -33,7 +34,8 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
     <>
       <ul className="aw-lib-masonry">
         {items.map((item, i) => (
-          <li key={item.id}>
+          <li key={item.id} className="aw-lib-tile-wrap">
+            <SaveButton type="image" id={item.id} label={item.title} className="is-overlay" />
             <button type="button" className="aw-lib-tile" onClick={(e) => open(i, e.currentTarget)} aria-label={`Open ${item.title} (${item.tier === "free" ? "free" : "Pro"} image)`}>
               <SiteImage id={item.id} sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 25vw" alt="" />
               <span className="aw-lib-tile-cap">
@@ -68,6 +70,7 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
               </small>
             </span>
             {asset(current.id).alt && <span className="aw-lib-lb-alt">{asset(current.id).alt}</span>}
+            <SaveButton type="image" id={current.id} label={current.title} />
             <button type="button" className="aw-btn is-ghost is-small" aria-disabled="true" onClick={(e) => e.preventDefault()}>
               <Download size={16} aria-hidden="true" /> Download — opens with accounts
             </button>

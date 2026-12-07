@@ -8,7 +8,7 @@ import "@/styles/site/site.css";
 import "@/styles/site/shop.css";
 
 const DESCRIPTION =
-  "Alderwell Creative is a digital creative agency for businesses and modern brands: websites, apps, logos and brand identity, ad creatives, AI chatbots, photo and video — plus a library of images, templates and prompts.";
+  "Alderwell Creative is a digital creative agency for businesses and modern brands: websites, apps, logos and brand identity, ad creatives, AI chatbots, AI photos and videos — plus a library of images, templates and prompts.";
 
 export const metadata: Metadata = {
   title: { default: "Alderwell Creative — digital creative agency", template: "%s | Alderwell Creative" },

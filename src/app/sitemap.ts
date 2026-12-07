@@ -3,7 +3,7 @@ import { BRANDS } from "@/data/site/brands";
 import { SERVICES } from "@/data/site/services";
 import { siteUrl } from "@/lib/brand";
 
-const MAIN = ["", "/services", "/work", "/library", "/gallery", "/templates", "/prompts", "/videos", "/pricing", "/about", "/support", "/shop", "/contact"];
+const MAIN = ["", "/services", "/work", "/library", "/gallery", "/templates", "/prompts", "/videos", "/pricing", "/about", "/support", "/shop", "/contact", "/signup"];
 const LEGAL = ["/privacy", "/terms", "/license", "/refund-policy", "/cookies", "/ai-policy"];
 
 export default function sitemap(): MetadataRoute.Sitemap {

@@ -469,7 +469,8 @@
 }
 .aw-lib-prompt-top {
   display: flex;
-  justify-content: flex-start;
+  align-items: center;
+  justify-content: space-between;
 }
 .aw-lib-code {
   position: relative;

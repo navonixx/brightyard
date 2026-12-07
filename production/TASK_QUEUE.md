@@ -12,7 +12,12 @@ The owner rejected the cinematic homepage (font, broken headline, orbit and scro
 - [x] **Phase 3, services.** `/services`, six service pages (`/services/<slug>`) and `/about`.
 - [x] **Phase 4, library (preview).** `/library`, `/gallery`, `/templates`, `/prompts` (free prompts copyable), `/videos` (coming soon) and `/pricing`. Nothing can be downloaded or bought yet, and every page says so.
 - [x] **Phase 7, policies.** `/support` (FAQ and contact routes; the AI assistant is marked "coming soon"), plus `/privacy`, `/terms`, `/license`, `/refund-policy`, `/cookies` and `/ai-policy`. Every policy page asks for a lawyer review before launch.
-- [ ] **Phase 5, accounts.** Sign-up, login, account dashboard, and site leads flowing into the Leads list. Build it against an isolated local database first.
+- [x] **Phase 5, accounts (2026-12-07).**
+  - Visitor side: `/signup`, `/login`, `/forgot-password` and `/reset-password` (the reset email needs Gmail settings), plus `/account` with overview, favourites, plan, and settings including delete.
+  - Admin side: `/admin/site-users` with stats, search, plan and status changes, suspend, sign out everywhere, delete and CSV export.
+  - Favourite (heart) buttons are on the gallery, prompts and templates. The header cart and add-to-cart appear only after login.
+  - Data is in separate `acct_*` tables. Tested only on the local embedded database.
+  - Not done yet: Google sign-in (needs OAuth credentials from the owner), and passing signups into the Leads list.
 - [ ] **Phase 6, live support assistant.** Claude-powered, answering from the site's FAQ and policies, with handoff to a ticket.
 - [ ] **Phase 8, payments.** Lemon Squeezy or Paddle (global) plus Razorpay (India). This is the owner's decision.
 - [ ] **Phase 9, content.** More library images, the video library and prompt packs. Check the generator's commercial licence before selling.

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
-import { BookOpenCheck, Columns2, Database, LayoutDashboard, LogOut, MailCheck, Megaphone, Radar, Search, Send, Settings, Users } from "lucide-react";
+import { BookOpenCheck, Columns2, Database, LayoutDashboard, LogOut, MailCheck, Megaphone, Radar, Search, Send, Settings, UserRound, Users } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { logout } from "../actions";
 import { HelpBot } from "@/components/admin/helper/help-bot";
@@ -22,6 +22,7 @@ const NAV = [
   { href: "/admin/outreach", label: "Outreach", icon: Send },
   { href: "/admin/tracker", label: "Email Tracker", icon: MailCheck },
   { href: "/admin/social", label: "Social", icon: Megaphone },
+  { href: "/admin/site-users", label: "Site Users", icon: UserRound },
   { href: "/admin/settings", label: "Settings", icon: Settings },
 ] as const;
 

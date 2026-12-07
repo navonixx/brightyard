@@ -47,7 +47,8 @@ ADMIN MENU (left side) AND WHAT EACH DOES
    - **Setup**: usernames, bios, brand images, and the Instagram/Facebook connect form (App ID + App secret + Graph API Explorer token; the form warns if a posting permission like instagram_content_publish is missing — then make a new token with it and Disconnect → Connect).
    - Costs: ModelsLab (Wan 2.2, Flux, music) works on the user's plan; Seedance/Kling need ModelsLab wallet money (falls back to Wan automatically when the wallet is empty). Monthly budget stops spending at the limit.
    - Rules: no bought followers, no auto-likes, no automated follows or cold DMs (accounts get banned). AI videos say "Made with AI"; portfolio campaigns are always "concept" work.
-10. **Settings** (/admin/settings): sender name, business postal address (required by US CAN-SPAM in cold emails), goal, etc.
+10. **Site Users** (/admin/site-users): people who created an account on the public website (/signup). Shows counts (total, new today/this week, active this week, paid plans, suspended), search by name/email, filter by plan/status, **Export CSV**. Click a person → change **Plan** (free/pro/business — payments are not live, so this only changes what their account shows) or **Status** (suspended = signed out everywhere and can't log in), private note, **Sign out everywhere**, saved items, **Delete account**. Visitors manage their own account at /account (favourites, plan, settings, delete).
+11. **Settings** (/admin/settings): sender name, business postal address (required by US CAN-SPAM in cold emails), goal, etc.
 
 HOW-TO: CONNECT INSTAGRAM & FACEBOOK (Social → Account setup → Automatic posting)
 1. Instagram must be a **Professional → Business** account (Instagram app → Settings → Account type and tools) and linked to the Facebook Page (Instagram → Settings → **Accounts Center** → add the Facebook account / Page).

@@ -6,7 +6,7 @@ import "@/styles/site/home.css";
 export const metadata: Metadata = {
   title: { absolute: "Alderwell Creative — websites, apps, branding and AI for growing businesses" },
   description:
-    "Alderwell Creative designs and builds websites and apps, creates logos and brand identities, ad creatives, photo and video, and AI chatbots — plus a library of images, templates and prompts.",
+    "Alderwell Creative designs and builds websites and apps, creates logos and brand identities, ad creatives, AI photos and videos, and AI chatbots — plus a library of images, templates and prompts.",
   alternates: { canonical: "/" },
 };
 

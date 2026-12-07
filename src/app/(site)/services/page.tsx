@@ -11,9 +11,9 @@ import { SERVICES } from "@/data/site/services";
 import "@/styles/site/services.css";
 
 export const metadata: Metadata = {
-  title: "Services — websites, apps, branding, ads, AI chatbots, photo & video",
+  title: "Services — websites, apps, branding, ads, AI chatbots, AI photos & videos",
   description:
-    "Website design and development, app development, logo and brand identity, ad creatives and social content, AI chatbots, and photo and video production.",
+    "Website design and development, app development, logo and brand identity, ad creatives and social content, AI chatbots, and AI-generated product photos and videos.",
   alternates: { canonical: "/services" },
 };
 

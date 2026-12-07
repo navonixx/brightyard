@@ -237,7 +237,7 @@ test.describe("demos", () => {
 });
 
 test.describe("shop", () => {
-  test("filter, detail dialog, cart and disabled checkout", async ({ page }) => {
+  test("filter, detail dialog, and the cart asks signed-out visitors to log in", async ({ page }) => {
     await page.goto("/shop");
     await page.getByRole("link", { name: /^Creative prompt packs/ }).click();
     await expect(page.locator(".aw-shop-grid > li")).toHaveCount(2);
@@ -245,14 +245,9 @@ test.describe("shop", () => {
     const dialog = page.getByRole("dialog", { name: /Product photography prompt pack/ });
     await expect(dialog).toBeVisible();
     await expect(dialog).toContainText("Sample listing");
-    await dialog.getByRole("button", { name: /Add to cart/ }).click();
-    await page.keyboard.press("Escape");
-    await page.getByRole("button", { name: /Open cart, 1 item/ }).click();
-    const cartDialog = page.getByRole("dialog", { name: /Cart/ });
-    await expect(cartDialog).toContainText("Product photography prompt pack");
-    await expect(cartDialog.getByRole("button", { name: "Checkout unavailable" })).toBeDisabled();
-    await cartDialog.getByRole("button", { name: /Add one/ }).click();
-    await expect(cartDialog).toContainText("$30");
+    await expect(dialog.getByRole("link", { name: /Log in to add to cart/ })).toHaveAttribute("href", /\/login\?next=/);
+    // No cart button in the header until you log in.
+    await expect(page.getByRole("button", { name: /Open cart/ })).toHaveCount(0);
   });
 });
 
