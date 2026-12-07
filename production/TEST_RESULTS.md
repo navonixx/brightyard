@@ -1,5 +1,26 @@
 # Test results
 
+## Agency rebuild — 2026-12-07
+
+| Check | Result |
+|---|---|
+| `npx tsc --noEmit` | **Pass.** |
+| `eslint` on every changed site file | **Pass.** |
+| `npm run build` | **Pass.** 37 public routes, including 6 service pages, 6 library and pricing pages, support and 6 policies. |
+| `npm run test:e2e`, final run | **238 passed, 2 failed,** 4 skipped by design. |
+| The 2 failures, re-run on their own | **6 of 6 passed.** |
+| Visual check of the homepage, 1440 and 390, section by section | **Pass.** |
+| Visual check of 12 inner pages at 1440 | **Pass.** No overflow, no page errors. |
+
+- **The 2 failures** were both Firefox "Test timeout of 60000ms exceeded while setting up page" on `/videos` and `/work/northvale`. The browser context did not open under load, so the page code never ran. This is the same flake seen at checkpoint v3.
+- **New tests:**
+  - every section on the homepage is present and links to its page;
+  - the live-build brand buttons switch the site, and typing completes;
+  - the library tabs work with the keyboard;
+  - with reduced motion there is no intro and the live build shows complete;
+  - every new route loads, has one h1, and causes no errors or overflow.
+- **Fixed during testing:** in WebKit on Windows the live build typed too slowly because of coarse timers. Typing speed now follows elapsed time, so a build takes about 5 s in every engine.
+
 ## Checkpoint v3 — 2026-12-04 (handoff v2 integrated and hero redesigned)
 
 | Check | Result |

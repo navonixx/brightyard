@@ -1,5 +1,27 @@
 # Task queue
 
+## Agency rebuild — 2026-12-07 (branch `site-cinematic`, not deployed)
+
+The owner rejected the cinematic homepage (font, broken headline, orbit and scroll zoom, header line, and too many repeated sections). The site was rebuilt as a full agency site.
+
+- [x] **Phase 1, foundation.** Plus Jakarta Sans for display, a neutral navy-black palette with the logo's pink, purple and cyan as accents, an always-solid header, a new footer (services, library, company, support and legal links), and a shared kit: light sections, cards, Free/Pro badges, FAQ, CTA band.
+- [x] **Phase 2, homepage.** 11 sections, each with one job:
+  - hero with the logo-zoom intro and the live build (code types while a website assembles, cycling VELMORA → AXENT → Ember & Oak);
+  - capabilities ticker, services, selected work, library teaser (tabs), AI chatbot offer (example conversation), process, pricing teaser, FAQ, final CTA.
+  - The 37-scene chapters, the chapter rail and the scroll scenes are removed. `src/data/site/scenes.ts` and `production/SCENE_IMPLEMENTATION_MATRIX.md` are now historical records only.
+- [x] **Phase 3, services.** `/services`, six service pages (`/services/<slug>`) and `/about`.
+- [x] **Phase 4, library (preview).** `/library`, `/gallery`, `/templates`, `/prompts` (free prompts copyable), `/videos` (coming soon) and `/pricing`. Nothing can be downloaded or bought yet, and every page says so.
+- [x] **Phase 7, policies.** `/support` (FAQ and contact routes; the AI assistant is marked "coming soon"), plus `/privacy`, `/terms`, `/license`, `/refund-policy`, `/cookies` and `/ai-policy`. Every policy page asks for a lawyer review before launch.
+- [ ] **Phase 5, accounts.** Sign-up, login, account dashboard, and site leads flowing into the Leads list. Build it against an isolated local database first.
+- [ ] **Phase 6, live support assistant.** Claude-powered, answering from the site's FAQ and policies, with handoff to a ticket.
+- [ ] **Phase 8, payments.** Lemon Squeezy or Paddle (global) plus Razorpay (India). This is the owner's decision.
+- [ ] **Phase 9, content.** More library images, the video library and prompt packs. Check the generator's commercial licence before selling.
+- [ ] **Owner to confirm:**
+  - plan prices in `src/data/site/pricing.ts`;
+  - governing law in `/terms`;
+  - the policy numbers (24-month retention, 14-day refunds, liability cap);
+  - the AI-provider no-training promise in `/ai-policy`.
+
 ## Development phases (2026-12-04)
 
 | Phase | Status |

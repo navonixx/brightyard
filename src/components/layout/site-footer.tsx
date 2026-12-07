@@ -1,10 +1,15 @@
 import Link from "next/link";
-import { BRANDS } from "@/data/site/brands";
-import { COMPANY, NAV, SERVICE_LINES } from "@/data/site/company";
+import { COMPANY, FOOTER_COMPANY, FOOTER_LIBRARY, FOOTER_SUPPORT, LEGAL } from "@/data/site/company";
+import { SERVICES } from "@/data/site/services";
 import { SiteLogo } from "./site-logo";
 
 /** Footer year is fixed at build time by the caller so the page stays statically renderable. */
 export function SiteFooter({ year }: { year: number }) {
+  const columns = [
+    { id: "ft-services", title: "Services", links: SERVICES.map((s) => ({ href: `/services/${s.slug}`, label: s.short })) },
+    { id: "ft-library", title: "Library", links: FOOTER_LIBRARY },
+    { id: "ft-company", title: "Company", links: FOOTER_COMPANY },
+  ];
   return (
     <footer className="aw-footer">
       <div className="aw-shell">
@@ -13,50 +18,34 @@ export function SiteFooter({ year }: { year: number }) {
             <Link href="/" aria-label="Alderwell Creative — home">
               <SiteLogo />
             </Link>
-            <p>A digital creative agency for American businesses and modern brands: websites, identity, photography and content.</p>
+            <p>Websites, apps, brands, ad creatives and AI tools for growing businesses — plus a library you can use on your own.</p>
+            <a className="aw-footer-mail" href={`mailto:${COMPANY.email}`}>
+              {COMPANY.email}
+            </a>
+            <Link href="/contact" className="aw-btn is-light is-small aw-footer-cta">
+              Start a project
+            </Link>
           </div>
-          <nav aria-labelledby="ft-nav">
-            <h2 id="ft-nav">Navigate</h2>
-            <ul>
-              <li>
-                <Link href="/">Home</Link>
-              </li>
-              {NAV.map((n) => (
-                <li key={n.href}>
-                  <Link href={n.href}>{n.label}</Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <nav aria-labelledby="ft-services">
-            <h2 id="ft-services">Services</h2>
-            <ul>
-              {SERVICE_LINES.slice(0, 6).map((s) => (
-                <li key={s}>
-                  <Link href="/services">{s}</Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <nav aria-labelledby="ft-work">
-            <h2 id="ft-work">Portfolio</h2>
-            <ul>
-              {BRANDS.map((b) => (
-                <li key={b.slug}>
-                  <Link href={`/work/${b.slug}`}>{b.name}</Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          {columns.map((c) => (
+            <nav key={c.id} aria-labelledby={c.id}>
+              <h2 id={c.id}>{c.title}</h2>
+              <ul>
+                {c.links.map((l) => (
+                  <li key={l.href + l.label}>
+                    <Link href={l.href}>{l.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
           <div>
-            <h2>Contact</h2>
-            <ul>
-              <li>
-                <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
-              </li>
-              <li>
-                <Link href="/contact">Project enquiry form</Link>
-              </li>
+            <h2 id="ft-support">Support</h2>
+            <ul aria-labelledby="ft-support">
+              {FOOTER_SUPPORT.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href}>{l.label}</Link>
+                </li>
+              ))}
               {COMPANY.socials.map((s) => (
                 <li key={s.href}>
                   <a href={s.href} rel="noopener noreferrer" target="_blank">
@@ -71,9 +60,15 @@ export function SiteFooter({ year }: { year: number }) {
           <p>
             © {year} {COMPANY.name}. Portfolio brands are fictional concept projects.
           </p>
-          <p>
-            <Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link>
-          </p>
+          <nav aria-label="Legal">
+            <ul className="aw-footer-legal">
+              {LEGAL.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href}>{l.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </div>
     </footer>

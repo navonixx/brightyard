@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { Closing } from "@/components/chapters/closing";
+import { CtaBand } from "@/components/kit/cta-band";
 import { WorkIndex, WorkIndexFallback } from "@/components/portfolio/work-index";
 import "@/styles/site/pages.css";
 
@@ -31,7 +31,7 @@ export default function WorkPage({ searchParams }: PageProps<"/work">) {
           <WorkFromUrl searchParams={searchParams} />
         </Suspense>
       </section>
-      <Closing variant="page" />
+      <CtaBand />
     </>
   );
 }

@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { Closing } from "@/components/chapters/closing";
+import { CtaBand } from "@/components/kit/cta-band";
 import { ShopCatalog, ShopCatalogFallback } from "@/components/shop/shop-catalog";
 import "@/styles/site/pages.css";
 
@@ -31,7 +31,7 @@ export default function ShopPage({ searchParams }: PageProps<"/shop">) {
           <ShopFromUrl searchParams={searchParams} />
         </Suspense>
       </section>
-      <Closing variant="page" />
+      <CtaBand />
     </>
   );
 }

@@ -1,44 +1,32 @@
 import type { Metadata } from "next";
-import { ChapterRail } from "@/components/cinematic/chapter-rail";
-import { Motion } from "@/components/cinematic/motion";
-import { Anatomy } from "@/components/chapters/anatomy";
-import { Assembly } from "@/components/chapters/assembly";
-import { Closing } from "@/components/chapters/closing";
-import { Explore } from "@/components/chapters/explore";
-import { Hero } from "@/components/chapters/hero";
-import { Invitation } from "@/components/chapters/invitation";
-import { Journey } from "@/components/chapters/journey";
-import { Portfolio } from "@/components/chapters/portfolio";
-import { BrandPromise } from "@/components/chapters/promise";
-import { ServicesChapter } from "@/components/chapters/services";
-import { ShopChapter } from "@/components/chapters/shop";
+import { Hero } from "@/components/home/hero";
+import { Capabilities, ChatbotSection, FaqSection, FinalCta, LibrarySection, ProcessSection, ServicesSection, WorkSection } from "@/components/home/sections";
 import "@/styles/site/home.css";
 
 export const metadata: Metadata = {
-  title: { absolute: "Alderwell Creative — Creativity, engineered to move brands forward" },
+  title: { absolute: "Alderwell Creative — websites, apps, branding and AI for growing businesses" },
   description:
-    "A digital creative agency for American businesses and modern brands. Websites, brand identity, product photography and content — explore eight concept projects and their working demo sites.",
+    "Alderwell Creative designs and builds websites and apps, creates logos and brand identities, ad creatives, photo and video, and AI chatbots — plus a library of images, templates and prompts.",
   alternates: { canonical: "/" },
 };
 
-/** The cinematic homepage: nine chapters, thirty-seven scenes, in the order of the scene script. */
+/**
+ * Homepage, one job per section: hero (live build) → what we make → services → selected work →
+ * library → AI chatbots → process → FAQ → final call to action. Every section links to its full
+ * page. No pricing here: services are priced one by one, and the plans belong to the Library.
+ */
 export default function Home() {
   return (
     <>
-      <ChapterRail />
       <Hero />
-      <Motion id="hero" className="aw-ch-hero" data-chapter="hero">
-        <BrandPromise />
-        <Explore />
-        <Invitation />
-      </Motion>
-      <Journey />
-      <Anatomy />
-      <Portfolio />
-      <Assembly />
-      <ShopChapter />
-      <ServicesChapter />
-      <Closing />
+      <Capabilities />
+      <ServicesSection />
+      <WorkSection />
+      <LibrarySection />
+      <ChatbotSection />
+      <ProcessSection />
+      <FaqSection />
+      <FinalCta />
     </>
   );
 }

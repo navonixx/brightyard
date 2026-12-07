@@ -46,7 +46,7 @@ export function SiteHeader() {
             {count > 0 && <span className="aw-cart-count">{count}</span>}
           </button>
           <Link href="/contact" className="aw-btn is-light is-small">
-            Start a Project <ArrowUpRight size={16} aria-hidden="true" />
+            Start a project <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
           <button type="button" className="aw-icon-btn aw-menu-btn" aria-label="Open menu" aria-haspopup="dialog" onClick={() => menu.current?.showModal()}>
             <Menu size={22} strokeWidth={1.75} aria-hidden="true" />
@@ -65,15 +65,15 @@ export function SiteHeader() {
             </button>
           </div>
           <nav aria-label="Mobile">
-            {[{ href: "/", label: "Home" }, ...NAV].map((item, i) => (
-              <Link key={item.href} href={item.href} onClick={closeMenu} aria-current={item.href === "/" ? (pathname === "/" ? "page" : undefined) : current(item.href)}>
+            {NAV.map((item, i) => (
+              <Link key={item.href} href={item.href} onClick={closeMenu} aria-current={current(item.href)}>
                 <small>{String(i + 1).padStart(2, "0")}</small>
                 {item.label}
               </Link>
             ))}
           </nav>
           <Link href="/contact" className="aw-btn is-primary" onClick={closeMenu}>
-            Start a Project <ArrowUpRight size={18} aria-hidden="true" />
+            Start a project <ArrowUpRight size={18} aria-hidden="true" />
           </Link>
         </div>
       </dialog>

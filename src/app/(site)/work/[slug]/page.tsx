@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import { Closing } from "@/components/chapters/closing";
+import { CtaBand } from "@/components/kit/cta-band";
 import { BrandVisual } from "@/components/portfolio/brand-visual";
 import { Gallery } from "@/components/portfolio/gallery";
 import { BRANDS, FACE_VAR, getBrand, industryLabel } from "@/data/site/brands";
@@ -215,7 +215,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         </ul>
       </section>
 
-      <Closing variant="page" />
+      <CtaBand />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </article>
   );

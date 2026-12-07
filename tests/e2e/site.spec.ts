@@ -1,7 +1,10 @@
 import { expect, test, type Page } from "@playwright/test";
 
 const BRAND_SLUGS = ["velmora-skin", "ember-oak", "northvale", "axent-audio", "westhaven-estates", "forge-athletics", "aurevant", "clarityos"];
-const ROUTES = ["/", "/work", "/services", "/shop", "/contact", "/privacy", "/terms", ...BRAND_SLUGS.map((s) => `/work/${s}`), ...BRAND_SLUGS.map((s) => `/demo/${s}`)];
+const SERVICE_SLUGS = ["web-development", "app-development", "branding", "ad-creatives", "ai-chatbots", "photo-video"];
+const PAGES = ["/", "/services", "/work", "/library", "/gallery", "/templates", "/prompts", "/videos", "/pricing", "/about", "/support", "/shop", "/contact"];
+const LEGAL = ["/privacy", "/terms", "/license", "/refund-policy", "/cookies", "/ai-policy"];
+const ROUTES = [...PAGES, ...LEGAL, ...SERVICE_SLUGS.map((s) => `/services/${s}`), ...BRAND_SLUGS.map((s) => `/work/${s}`), ...BRAND_SLUGS.map((s) => `/demo/${s}`)];
 
 /** Collects console errors and uncaught exceptions for a page. */
 function watchErrors(page: Page) {
@@ -64,7 +67,7 @@ test.describe("every route", () => {
 test.describe("links", () => {
   test("every internal link on the main pages resolves", async ({ page, request }) => {
     const seen = new Set<string>();
-    for (const route of ["/", "/work", "/services", "/shop", "/contact", "/work/velmora-skin"]) {
+    for (const route of ["/", "/work", "/services", "/services/ai-chatbots", "/library", "/pricing", "/support", "/shop", "/contact", "/work/velmora-skin"]) {
       await skipIntro(page);
       await page.goto(route);
       const hrefs = await page.$$eval("a[href]", (as) => as.map((a) => a.getAttribute("href") ?? ""));
@@ -95,7 +98,7 @@ test.describe("links", () => {
 test.describe("homepage", () => {
   test("hero CTAs work immediately, even while the intro is playing", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("link", { name: "Explore Our Work" }).first().click();
+    await page.getByRole("link", { name: "Explore our work" }).first().click();
     // Windows WebKit needs ~3 s for this navigation; under four parallel workers it can pass 10 s.
     await expect(page).toHaveURL(/\/work$/, { timeout: 20_000 });
   });
@@ -103,41 +106,54 @@ test.describe("homepage", () => {
   test("the intro can be skipped and is not shown again in the session", async ({ page }) => {
     await page.goto("/", { waitUntil: "domcontentloaded" });
     const skip = page.getByRole("button", { name: "Skip intro" });
-    // The button is on screen for about 3.4 s; a slow browser may load after that.
+    // The button is on screen for about 2.3 s; a slow browser may load after that.
     if (await skip.isVisible()) await skip.click({ timeout: 2000 }).catch(() => undefined);
-    await expect(page.locator(".aw-open")).toBeHidden({ timeout: 8000 });
-    await expect(skip).toHaveCount(0, { timeout: 8000 });
+    await expect(page.locator(".aw-intro-zoom")).toBeHidden({ timeout: 8000 });
+    await expect(skip).toBeHidden({ timeout: 8000 });
     await page.reload();
     await expect(page.locator("html")).toHaveAttribute("data-intro", "seen");
-    await expect(page.getByRole("button", { name: "Skip intro" })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Skip intro" })).toBeHidden();
   });
 
-  test("all nine chapters and their scene labels are present", async ({ page }) => {
+  test("every section is present and links to its page", async ({ page }) => {
     await skipIntro(page);
     await page.goto("/");
-    await expect(page.locator("[data-chapter]")).toHaveCount(9);
-    for (const n of ["SC 06", "SC 12", "SC 16", "SC 27", "SC 31", "SC 35", "SC 37"]) await expect(page.getByText(n, { exact: false }).first()).toBeAttached();
+    for (const id of ["services", "work", "library", "chatbots", "process", "faq"]) await expect(page.locator(`#${id}`)).toBeAttached();
+    for (const href of ["/services", "/work", "/library", "/services/ai-chatbots", "/contact"]) await expect(page.locator(`main a[href="${href}"]`).first()).toBeAttached();
+    await expect(page.locator("main a[href^='/services/']")).toHaveCount(7);
   });
 
-  test("the responsive preview switches width", async ({ page }) => {
+  test("live build: brand buttons switch the website being built", async ({ page }) => {
     await skipIntro(page);
     await page.goto("/");
-    const phone = page.getByRole("button", { name: /Phone/ });
-    await phone.scrollIntoViewIfNeeded();
-    await phone.click();
-    await expect(phone).toHaveAttribute("aria-pressed", "true");
-    await expect(page.locator(".aw-rsp-frame")).toHaveClass(/is-mobile/);
+    const axent = page.getByRole("button", { name: "AXENT Audio" });
+    await axent.click();
+    await expect(axent).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator(".aw-url")).toHaveText(/axent\.example/);
+    // Typing completes and every part of the page appears.
+    await expect(page.locator(".aw-build [data-part]:not([data-on])")).toHaveCount(0, { timeout: 15_000 });
+  });
+
+  test("library tabs work with the keyboard", async ({ page }) => {
+    await skipIntro(page);
+    await page.goto("/");
+    const images = page.getByRole("tab", { name: "Images" });
+    await images.focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(page.getByRole("tab", { name: "Templates" })).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByRole("tabpanel", { name: "Templates" })).toBeVisible();
   });
 });
 
 test.describe("reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
-  test("no intro overlay and the journey stays static", async ({ page }) => {
+  test("no intro and a still, complete live build", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("button", { name: "Skip intro" })).toHaveCount(0);
-    await expect(page.locator(".aw-open")).toBeHidden();
-    await expect(page.locator("html")).not.toHaveClass(/aw-live/);
+    await expect(page.getByRole("button", { name: "Skip intro" })).toBeHidden();
+    await expect(page.locator(".aw-intro-zoom")).toBeHidden();
+    await expect(page.locator("html")).not.toHaveClass(/aw-anim/);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.locator(".aw-build [data-part]:not([data-on])")).toHaveCount(0);
   });
 });
 
@@ -263,12 +279,13 @@ test.describe("contact", () => {
 test.describe("SEO", () => {
   test("titles are unique and sitemap/robots respond", async ({ page, request }) => {
     const titles = new Set<string>();
-    for (const r of ["/", "/work", "/services", "/shop", "/contact", "/work/velmora-skin"]) {
+    const pages = ["/", "/work", "/services", "/services/branding", "/library", "/gallery", "/pricing", "/support", "/about", "/license", "/shop", "/contact", "/work/velmora-skin"];
+    for (const r of pages) {
       await page.goto(r);
       titles.add(await page.title());
       await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /.{40,}/);
     }
-    expect(titles.size).toBe(6);
+    expect(titles.size).toBe(pages.length);
     expect((await request.get("/sitemap.xml")).status()).toBe(200);
     expect(await (await request.get("/robots.txt")).text()).toContain("Disallow: /admin");
   });

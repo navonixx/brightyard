@@ -1,0 +1,263 @@
+/*
+ * Help center (/support) and policy pages (/privacy, /terms, /license, /refund-policy, /cookies,
+ * /ai-policy). Builds on the shared kit in site.css (.aw-card, .aw-faq, .aw-prose, .aw-notice).
+ */
+
+/* ── Policy pages ───────────────────────────────────────── */
+.aw-legal-head {
+  display: grid;
+  gap: 18px;
+  max-width: 52rem;
+  padding-bottom: clamp(32px, 5vw, 64px);
+  border-bottom: 1px solid var(--aw-line);
+}
+.aw-legal-head .aw-h1 {
+  font-size: clamp(2.5rem, 5.6vw, 4.5rem);
+}
+.aw-legal-meta {
+  color: var(--aw-muted);
+  font-size: 0.875rem;
+}
+.aw-legal-intro p {
+  max-width: 40em;
+  color: var(--aw-muted);
+  font-size: var(--aw-lead);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.aw-legal-intro p + p {
+  margin-top: 0.8em;
+}
+.aw-legal-layout {
+  display: grid;
+  gap: 40px;
+  padding-top: clamp(32px, 5vw, 64px);
+}
+.aw-legal-toc h2 {
+  margin-bottom: 12px;
+  color: var(--aw-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.aw-legal-toc ol {
+  counter-reset: toc;
+  display: grid;
+  gap: 2px;
+}
+.aw-legal-toc li a {
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 10px;
+  color: var(--aw-muted);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  transition: color 0.2s;
+}
+.aw-legal-toc ol li a::before {
+  counter-increment: toc;
+  content: counter(toc, decimal-leading-zero);
+  flex: none;
+  min-width: 1.6em;
+  color: var(--aw-violet);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.aw-legal-toc li a:hover,
+.aw-legal-toc li a[aria-current="page"] {
+  color: var(--aw-text);
+}
+.aw-legal-toc.is-policies {
+  display: none;
+}
+.aw-legal-aside {
+  border: 1px solid var(--aw-line);
+  border-radius: var(--aw-radius-lg);
+  background: var(--aw-bg-raised);
+  padding: 20px 22px;
+}
+.aw-legal-body {
+  max-width: 42rem;
+}
+.aw-legal-body > section {
+  scroll-margin-top: calc(var(--aw-header) + 24px);
+}
+.aw-legal-body > section:first-child h2 {
+  margin-top: 0;
+}
+.aw-legal-body h3 {
+  margin-top: 1.6em;
+  margin-bottom: 0.4em;
+  font-family: var(--aw-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.aw-legal-body p,
+.aw-legal-body li {
+  line-height: 1.7;
+}
+.aw-legal-body li + li {
+  margin-top: 0.4em;
+}
+.aw-legal-body strong {
+  color: var(--aw-text);
+  font-weight: 600;
+}
+.aw-legal-draft {
+  margin-top: 48px;
+  border-top: 1px solid var(--aw-line);
+  padding-top: 20px;
+  color: var(--aw-muted);
+  font-size: 0.8125rem;
+  font-style: italic;
+}
+.aw-legal-flag {
+  border-radius: 6px;
+  background: rgb(244 121 248 / 0.14);
+  padding: 1px 6px;
+  color: #f7b8fa;
+  font-weight: 600;
+}
+@media (min-width: 1000px) {
+  .aw-legal-layout {
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 72px;
+    align-items: start;
+  }
+  .aw-legal-aside {
+    position: sticky;
+    top: calc(var(--aw-header) + 32px);
+    display: grid;
+    gap: 28px;
+    border: 0;
+    background: none;
+    padding: 0;
+  }
+  .aw-legal-toc.is-policies {
+    display: block;
+    border-top: 1px solid var(--aw-line);
+    padding-top: 24px;
+  }
+}
+
+/* ── Help center ────────────────────────────────────────── */
+.aw-support-quick {
+  --min: 220px;
+}
+.aw-support-quick .aw-card {
+  min-height: 100%;
+}
+.aw-support-icon {
+  display: inline-grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgb(244 121 248 / 0.18), rgb(116 0 239 / 0.3));
+  color: #e6c8ff;
+}
+.aw-support-faq {
+  display: grid;
+  gap: 40px;
+}
+.aw-support-search {
+  display: grid;
+  gap: 8px;
+  max-width: 34rem;
+  margin-bottom: 8px;
+}
+.aw-support-search label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.aw-support-search .aw-input {
+  width: 100%;
+}
+.aw-support-empty {
+  color: var(--aw-muted);
+}
+.aw-support-group h3 {
+  margin-bottom: 8px;
+  font-family: var(--aw-display);
+  font-size: var(--aw-h3);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.aw-support-group[hidden] {
+  display: none;
+}
+.aw-faq details[hidden] {
+  display: none;
+}
+@media (min-width: 900px) {
+  .aw-support-faq-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+    gap: 72px;
+    align-items: start;
+  }
+  .aw-support-faq-wrap > .aw-head {
+    position: sticky;
+    top: calc(var(--aw-header) + 32px);
+  }
+}
+.aw-support-talk {
+  display: grid;
+  gap: 16px;
+}
+@media (min-width: 900px) {
+  .aw-support-talk {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+.aw-support-talk .aw-card {
+  gap: 16px;
+}
+.aw-support-talk .aw-hero-cta {
+  margin-top: 8px;
+}
+.aw-support-bot {
+  background:
+    radial-gradient(120% 100% at 100% 0%, rgb(116 0 239 / 0.3), transparent 60%),
+    var(--aw-bg-raised);
+}
+.aw-support-bot-chat {
+  display: grid;
+  gap: 8px;
+  margin-top: 4px;
+}
+.aw-support-bot-chat span {
+  max-width: 85%;
+  border-radius: 14px 14px 14px 4px;
+  background: rgb(255 255 255 / 0.07);
+  padding: 10px 14px;
+  color: var(--aw-muted);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+.aw-support-bot-chat span.is-me {
+  justify-self: end;
+  border-radius: 14px 14px 4px 14px;
+  background: rgb(116 0 239 / 0.35);
+  color: var(--aw-text);
+}
+.aw-support-talk p a {
+  color: var(--aw-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+.aw-support-quick .aw-card p {
+  overflow-wrap: anywhere;
+}
+.aw-legal-body ul + p,
+.aw-legal-body p + h3 {
+  margin-top: 1em;
+}
+.aw-support-talk .aw-card:first-child {
+  align-self: start;
+}

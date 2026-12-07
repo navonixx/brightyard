@@ -10,23 +10,25 @@
   --aw-purple: #7400ef;
   --aw-blue: #1645ff;
   --aw-cyan: #00d9ff;
-  --aw-bg: #080619;
-  --aw-bg-raised: #100c2b;
-  --aw-bg-sunk: #05030f;
-  --aw-text: #f8f7ff;
-  --aw-muted: #b9b5cc;
-  --aw-line: rgb(248 247 255 / 0.14);
-  --aw-line-strong: rgb(248 247 255 / 0.28);
+  --aw-bg: #0a0b10;
+  --aw-bg-raised: #12141b;
+  --aw-bg-sunk: #07080c;
+  --aw-text: #f5f6f8;
+  --aw-muted: #a4a9b6;
+  --aw-line: rgb(255 255 255 / 0.1);
+  --aw-line-strong: rgb(255 255 255 / 0.22);
+  --aw-ink: #0a0b10;
+  --aw-paper: #f4f4f6;
   /* Lighter purple for text on the dark background (the brand purple is too dark to read there). */
   --aw-violet: #b99cff;
 
   /* Type */
-  --aw-display: var(--font-grotesk), var(--font-inter), system-ui, sans-serif;
+  --aw-display: var(--font-jakarta), var(--font-inter), system-ui, sans-serif;
   --aw-body: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
   --aw-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas, monospace;
-  --aw-h1: clamp(2.5rem, 7vw, 6rem);
-  --aw-h2: clamp(2rem, 4.6vw, 4rem);
-  --aw-h3: clamp(1.375rem, 2.2vw, 2rem);
+  --aw-h1: clamp(2.625rem, 6vw, 5.5rem);
+  --aw-h2: clamp(2rem, 4.2vw, 3.75rem);
+  --aw-h3: clamp(1.25rem, 1.8vw, 1.625rem);
   --aw-lead: clamp(1.0625rem, 1.3vw, 1.3125rem);
 
   /* Space: 4 / 8 / 16 / 24 / 32 / 48 / 64 / 96 */
@@ -68,7 +70,7 @@
   }
 }
 html:has(.aw) {
-  background: #080619;
+  background: #0a0b10;
   scroll-padding-top: 88px;
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -152,7 +154,7 @@ html:has(.aw) {
   border-radius: 10px;
   background: #fff;
   padding: 12px 18px;
-  color: #080619;
+  color: var(--aw-ink);
   font-weight: 600;
 }
 .aw-skip:focus {
@@ -165,18 +167,18 @@ html:has(.aw) {
 .aw-h3 {
   font-family: var(--aw-display);
   font-weight: 600;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 .aw-h1 {
   font-size: var(--aw-h1);
-  line-height: 0.98;
-  letter-spacing: -0.045em;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
 }
 .aw-h2 {
   font-size: var(--aw-h2);
-  line-height: 1.02;
-  letter-spacing: -0.04em;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
 }
 .aw-h3 {
   font-size: var(--aw-h3);
@@ -194,30 +196,30 @@ html:has(.aw) {
   color: var(--aw-muted);
   text-wrap: pretty;
 }
-/* Scene slate: the small mono label that names the chapter or scene, like a film slate. */
+/* Eyebrow label above section headings. (Class name kept from the first build.) */
 .aw-slate {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 12px;
+  gap: 6px 10px;
   color: var(--aw-muted);
-  font-family: var(--aw-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
-  line-height: 1;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
   text-transform: uppercase;
 }
 .aw-slate b {
   color: var(--aw-text);
   white-space: nowrap;
-  font-weight: 500;
+  font-weight: 600;
 }
 .aw-slate::before {
   content: "";
-  width: 28px;
-  height: 1px;
-  background: currentColor;
-  opacity: 0.6;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--aw-pink), var(--aw-purple));
 }
 .aw-slate.is-plain::before {
   display: none;
@@ -283,7 +285,7 @@ html:has(.aw) {
 }
 .aw-btn.is-light {
   background: var(--aw-text);
-  color: #080619;
+  color: var(--aw-ink);
 }
 .aw-btn.is-light:hover {
   background: #fff;
@@ -335,20 +337,18 @@ html:has(.aw) {
   inset: 0 0 auto 0;
   z-index: 80;
   height: var(--aw-header);
-  transition:
-    background-color 0.3s,
-    border-color 0.3s;
-  border-bottom: 1px solid transparent;
-}
-.aw-header.is-solid {
-  border-bottom-color: var(--aw-line);
-  background: rgb(8 6 25 / 0.92);
+  border-bottom: 1px solid var(--aw-line);
+  background: rgb(10 11 16 / 0.94);
+  transition: box-shadow 0.3s;
 }
 @supports (backdrop-filter: blur(1px)) {
-  .aw-header.is-solid {
-    background: rgb(8 6 25 / 0.72);
-    backdrop-filter: blur(14px) saturate(1.3);
+  .aw-header {
+    background: rgb(10 11 16 / 0.86);
+    backdrop-filter: blur(16px) saturate(1.4);
   }
+}
+.aw-header.is-solid {
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.35);
 }
 .aw-header > .aw-shell {
   display: flex;
@@ -412,8 +412,9 @@ html:has(.aw) {
   content: "";
   position: absolute;
   inset: auto 16px 6px 16px;
-  height: 1px;
-  background: var(--aw-cyan);
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--aw-pink), var(--aw-purple));
 }
 .aw-header-actions {
   display: flex;
@@ -434,7 +435,7 @@ html:has(.aw) {
   transition: background-color 0.2s;
 }
 .aw-icon-btn:hover {
-  background: rgb(248 247 255 / 0.1);
+  background: rgb(255 255 255 / 0.08);
 }
 .aw-cart-count {
   position: absolute;
@@ -447,7 +448,7 @@ html:has(.aw) {
   border-radius: 999px;
   background: var(--aw-text);
   padding: 0 5px;
-  color: #080619;
+  color: var(--aw-ink);
   font-size: 0.6875rem;
   font-weight: 700;
   line-height: 1;
@@ -477,7 +478,7 @@ html:has(.aw) {
   color: var(--aw-text);
 }
 .aw-menu::backdrop {
-  background: #080619;
+  background: var(--aw-bg);
 }
 .aw-menu-inner {
   display: flex;
@@ -583,8 +584,7 @@ html:has(.aw) {
   font-size: 0.8125rem;
 }
 .aw-footer-base a {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  transition: color 0.2s;
 }
 .aw-footer-base a:hover {
   color: var(--aw-text);
@@ -655,7 +655,7 @@ select.aw-input {
   padding-right: 44px;
 }
 .aw select.aw-input option {
-  background: #100c2b;
+  background: var(--aw-bg-raised);
   color: #f8f7ff;
 }
 .aw-error {
@@ -696,7 +696,7 @@ select.aw-input {
 .aw-chip[aria-current="true"] {
   border-color: var(--aw-text);
   background: var(--aw-text);
-  color: #080619;
+  color: var(--aw-ink);
 }
 .aw-chip small {
   opacity: 0.65;
@@ -712,7 +712,7 @@ select.aw-input {
   color: var(--aw-text);
 }
 .aw-dialog::backdrop {
-  background: rgb(4 3 12 / 0.78);
+  background: rgb(5 6 9 / 0.78);
 }
 
 /* ── Page intro (inner pages) ───────────────────────────── */
@@ -1026,4 +1026,368 @@ select.aw-input {
 
 .aw-route-loading {
   min-height: 100svh;
+}
+
+/* ══ Shared kit for the agency pages (2026-12 rebuild) ══════════════════════
+ * Light sections, cards, Free/Pro badges, FAQ, CTA band, page heads. Every
+ * page uses these so the whole site reads as one system.
+ */
+.aw-light {
+  --aw-text: #0a0b10;
+  --aw-muted: #545a68;
+  --aw-line: rgb(10 11 16 / 0.1);
+  --aw-line-strong: rgb(10 11 16 / 0.22);
+  --aw-violet: #6a1fd6;
+  --aw-bg-raised: #ffffff;
+  background: var(--aw-paper);
+  color: var(--aw-text);
+  color-scheme: light;
+}
+.aw-light :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline-color: #6a1fd6;
+}
+.aw-light .aw-btn.is-light {
+  background: var(--aw-ink);
+  color: #fff;
+}
+.aw-light .aw-btn.is-light:hover {
+  background: #1d2030;
+}
+
+/* Section head: eyebrow, heading, optional lead and link on the right. */
+.aw-head {
+  display: grid;
+  gap: 16px;
+  margin-bottom: clamp(32px, 5vw, 64px);
+}
+.aw-head .aw-h2 {
+  max-width: 16em;
+}
+.aw-head .aw-lead {
+  max-width: 36em;
+}
+@media (min-width: 900px) {
+  .aw-head.has-aside {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    column-gap: 48px;
+  }
+  .aw-head.has-aside > :not(.aw-head-aside) {
+    grid-column: 1;
+  }
+  .aw-head-aside {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: end;
+  }
+}
+
+/* Cards */
+.aw-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--min, 280px)), 1fr));
+}
+@media (min-width: 900px) {
+  .aw-grid {
+    gap: 24px;
+  }
+}
+.aw-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid var(--aw-line);
+  border-radius: var(--aw-radius-lg);
+  background: var(--aw-bg-raised);
+  padding: clamp(20px, 2.4vw, 32px);
+  transition:
+    border-color 0.25s,
+    transform 0.35s var(--aw-ease),
+    box-shadow 0.35s var(--aw-ease);
+}
+a.aw-card:hover,
+.aw-card.is-link:hover {
+  border-color: var(--aw-line-strong);
+  transform: translateY(-4px);
+  box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.5);
+}
+.aw-light a.aw-card:hover,
+.aw-light .aw-card.is-link:hover {
+  box-shadow: 0 24px 48px -28px rgb(10 11 16 / 0.28);
+}
+.aw-card h3 {
+  font-family: var(--aw-display);
+  font-size: var(--aw-h3);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.aw-card p {
+  color: var(--aw-muted);
+  font-size: 0.9688rem;
+  line-height: 1.6;
+}
+.aw-card-media {
+  position: relative;
+  overflow: hidden;
+  margin: calc(-1 * clamp(20px, 2.4vw, 32px)) calc(-1 * clamp(20px, 2.4vw, 32px)) 8px;
+  border-radius: calc(var(--aw-radius-lg) - 1px) calc(var(--aw-radius-lg) - 1px) 0 0;
+  aspect-ratio: 16 / 10;
+  background: var(--aw-bg-sunk);
+}
+.aw-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--aw-ease);
+}
+a.aw-card:hover .aw-card-media img,
+.aw-card.is-link:hover .aw-card-media img {
+  transform: scale(1.04);
+}
+.aw-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 8px;
+  font-family: var(--aw-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.aw-card-foot svg {
+  transition: transform 0.25s var(--aw-ease);
+}
+a.aw-card:hover .aw-card-foot svg {
+  transform: translate(3px, -3px);
+}
+/* Stretched link: the whole card is clickable while other links inside stay usable. */
+.aw-card .aw-stretch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.aw-card :where(.aw-card-actions) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Free / Pro badges */
+.aw-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.aw-badge.is-free {
+  background: rgb(0 217 255 / 0.14);
+  color: #7ae8ff;
+}
+.aw-badge.is-pro {
+  background: linear-gradient(120deg, rgb(244 121 248 / 0.2), rgb(116 0 239 / 0.3));
+  color: #e6c8ff;
+}
+.aw-badge.is-soon {
+  background: rgb(255 255 255 / 0.1);
+  color: var(--aw-muted);
+}
+.aw-light .aw-badge.is-free {
+  background: #dff7fd;
+  color: #035e73;
+}
+.aw-light .aw-badge.is-pro {
+  background: #efe4ff;
+  color: #5a16b8;
+}
+.aw-light .aw-badge.is-soon {
+  background: #e6e7eb;
+  color: #3f4452;
+}
+
+/* Preview notice: the Library and pricing are not live yet. */
+.aw-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  border: 1px solid var(--aw-line);
+  border-radius: var(--aw-radius);
+  background: rgb(255 255 255 / 0.04);
+  padding: 14px 16px;
+  color: var(--aw-muted);
+  font-size: 0.9063rem;
+  line-height: 1.5;
+}
+.aw-notice b {
+  color: var(--aw-text);
+  font-weight: 600;
+}
+.aw-notice svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--aw-violet);
+}
+.aw-light .aw-notice {
+  background: #fff;
+}
+
+/* FAQ (native details/summary) */
+.aw-faq {
+  border-top: 1px solid var(--aw-line);
+}
+.aw-faq details {
+  border-bottom: 1px solid var(--aw-line);
+}
+.aw-faq summary {
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 18px;
+  cursor: pointer;
+  font-family: var(--aw-display);
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  list-style: none;
+}
+.aw-faq summary::-webkit-details-marker {
+  display: none;
+}
+.aw-faq summary::after {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+  transition: transform 0.3s var(--aw-ease);
+}
+.aw-faq details[open] summary::after {
+  transform: rotate(135deg);
+}
+.aw-faq details > div {
+  max-width: 46em;
+  padding-bottom: 24px;
+  color: var(--aw-muted);
+  line-height: 1.65;
+}
+.aw-faq details > div a {
+  color: var(--aw-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* CTA band (end of inner pages) */
+.aw-cta-band {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: clamp(20px, 3vw, 32px);
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgb(116 0 239 / 0.55), transparent 55%),
+    radial-gradient(90% 120% at 100% 100%, rgb(0 217 255 / 0.28), transparent 60%),
+    radial-gradient(70% 90% at 85% 0%, rgb(244 121 248 / 0.3), transparent 60%),
+    #11121a;
+  padding: clamp(40px, 7vw, 96px) clamp(24px, 6vw, 88px);
+  color: #f5f6f8;
+}
+.aw-cta-band .aw-h2 {
+  max-width: 14em;
+}
+.aw-cta-band p {
+  max-width: 34em;
+  margin-top: 16px;
+  color: rgb(245 246 248 / 0.78);
+  font-size: var(--aw-lead);
+}
+.aw-cta-band .aw-hero-cta {
+  margin-top: 32px;
+}
+
+/* Chips row used for examples / tags */
+.aw-taglist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.aw-taglist li {
+  border: 1px solid var(--aw-line-strong);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 0.875rem;
+  line-height: 1.2;
+}
+
+/* Tick list */
+.aw-ticks {
+  display: grid;
+  gap: 10px;
+}
+.aw-ticks li {
+  position: relative;
+  padding-left: 28px;
+  line-height: 1.5;
+}
+.aw-ticks li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.3em;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-5' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat,
+    linear-gradient(135deg, var(--aw-pink), var(--aw-purple));
+}
+.aw-intro-side {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+}
+.aw-footer-mail {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  margin-top: 8px;
+  color: var(--aw-text);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.aw-footer-mail:hover {
+  color: var(--aw-cyan);
+}
+.aw-footer-cta {
+  display: flex;
+  width: fit-content;
+  margin-top: 16px;
+}
+.aw-footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+.aw-footer-legal a {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .aw-footer-grid {
+    grid-template-columns: minmax(0, 1.8fr) repeat(4, minmax(0, 1fr));
+  }
 }
