@@ -25,7 +25,8 @@ export function proxy(request: NextRequest) {
     if (pathname.startsWith("/p/") || pathname.startsWith("/_next/") || pathname.startsWith("/api/") || /\.[a-z0-9]{2,5}$/i.test(pathname)) {
       return NextResponse.next();
     }
-    return NextResponse.redirect(MAIN_SITE, 307);
+    // The owner also works from this domain: /admin stays open here (behind the login gate below).
+    if (!pathname.startsWith("/admin")) return NextResponse.redirect(MAIN_SITE, 307);
   }
 
   // Unknown portfolio/demo/service slugs: answer with a real 404 status straight away. (With Cache
