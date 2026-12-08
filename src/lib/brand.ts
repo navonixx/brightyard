@@ -30,7 +30,7 @@ export function siteUrl(): string {
  * swapped for the public one: a prospect must never get a localhost link.
  */
 export function previewBase(): string {
-  const url = (process.env.NEXT_PUBLIC_PREVIEW_URL || siteUrl()).replace(/\/$/, "");
+  const url = (process.env.NEXT_PUBLIC_PREVIEW_URL || "https://preview.navonixx.com").replace(/\/$/, "");
   return /localhost|127\.0\.0\.1|192\.168\.|\/\/10\.\d+\.|\.local\b/.test(url) ? "https://preview.navonixx.com" : url;
 }
 
