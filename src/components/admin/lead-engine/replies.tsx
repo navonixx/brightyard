@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { Copy, Send } from "lucide-react";
+import { copyText } from "@/lib/copy-text";
 import { leFollowUpSent } from "@/app/admin/lead-engine-actions";
 import type { Reply } from "@/lib/leadengine/replies";
 
@@ -12,7 +13,7 @@ function CopyText({ text }: { text: string }) {
       type="button"
       className="btn-ghost px-3 py-1 text-xs"
       onClick={async () => {
-        await navigator.clipboard.writeText(text);
+        if (!(await copyText(text))) return;
         setCopied(true);
         setTimeout(() => setCopied(false), 1500);
       }}

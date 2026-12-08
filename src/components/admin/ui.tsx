@@ -4,6 +4,7 @@ import { useActionState, useState, useTransition, type ReactNode } from "react";
 import { useFormStatus } from "react-dom";
 import { Check, Copy, Loader2 } from "lucide-react";
 import type { ActionState } from "@/app/admin/actions";
+import { copyText } from "@/lib/copy-text";
 
 export function SubmitButton({
   children,
@@ -113,7 +114,7 @@ export function CopyButton({ text, label = "Copy" }: { text: string; label?: str
       type="button"
       className="btn-ghost px-3 py-1.5 text-xs"
       onClick={async () => {
-        await navigator.clipboard.writeText(text);
+        if (!(await copyText(text))) return;
         setCopied(true);
         setTimeout(() => setCopied(false), 1500);
       }}

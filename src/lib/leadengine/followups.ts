@@ -9,7 +9,7 @@ import type { Lead } from "./leads";
 export async function followUpsDue(): Promise<(Lead & { step: 1 | 2 })[]> {
   const rows = await q<Lead>(
     `SELECT * FROM le_leads
-     WHERE status = 'contacted' AND email IS NOT NULL AND (
+     WHERE status = 'contacted' AND email IS NOT NULL AND COALESCE(extra->>'contactVia', 'email') <> 'dm' AND (
        (COALESCE((extra->>'followups')::int, 0) = 0 AND contacted_at <= now() - interval '3 days') OR
        (COALESCE((extra->>'followups')::int, 0) = 1 AND (extra->>'lastFollowUp')::timestamptz <= now() - interval '4 days')
      )

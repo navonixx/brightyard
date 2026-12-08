@@ -6,7 +6,7 @@ import { ArrowLeft, ExternalLink, Eye, Trash2 } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
 import { getLead, getSettings, leadEvents } from "@/lib/data";
 import { LEAD_STATUSES, TRADES, type Lead } from "@/lib/db/schema";
-import { siteUrl, TRADE_META } from "@/lib/brand";
+import { TRADE_META, previewBase } from "@/lib/brand";
 import { THEMES, THEME_BY_TRADE } from "@/components/site-template";
 import { aiEnabled, aiLabel } from "@/lib/ai";
 import { imagekitEnabled } from "@/lib/imagekit";
@@ -74,7 +74,7 @@ async function Workspace({ params }: { params: PageProps<"/admin/leads/[id]">["p
   const events = await leadEvents(id);
   // eslint-disable-next-line react-hooks/purity -- Server Component, rendered once per request
   const now = Date.now();
-  const link = `${siteUrl()}/p/${lead.token}`;
+  const link = `${previewBase()}/p/${lead.token}`;
 
   return (
     <div className="space-y-6">

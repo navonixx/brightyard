@@ -9,8 +9,24 @@ const WORK_SLUGS = new Set(BRANDS.map((b) => b.slug));
 const DEMO_SLUGS = new Set([...BRANDS.map((b) => b.slug), ...DEMOS.map((d) => d.slug), "nock-vale"]);
 const SERVICE_SLUGS = new Set<string>(SERVICES.map((s) => s.slug));
 
+// Hosts that only serve lead previews (/p/<token>). Everything else there goes to the main site,
+// so prospects never land on the admin or the agency site under the preview domain.
+const PREVIEW_HOSTS = new Set(
+  (process.env.PREVIEW_HOSTS ?? "preview.navonixx.com").split(",").map((h) => h.trim().toLowerCase()).filter(Boolean),
+);
+const MAIN_SITE = process.env.PREVIEW_HOST_REDIRECT ?? "https://www.navonixx.com";
+
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  const host = (request.headers.get("host") ?? "").split(":")[0].toLowerCase();
+
+  if (PREVIEW_HOSTS.has(host)) {
+    // Preview pages, their server actions, Next assets and static files (photos, fonts, icons).
+    if (pathname.startsWith("/p/") || pathname.startsWith("/_next/") || pathname.startsWith("/api/") || /\.[a-z0-9]{2,5}$/i.test(pathname)) {
+      return NextResponse.next();
+    }
+    return NextResponse.redirect(MAIN_SITE, 307);
+  }
 
   // Unknown portfolio/demo/service slugs: answer with a real 404 status straight away. (With Cache
   // Components an unlisted param would otherwise be rendered on demand and stream with 200.)
@@ -20,6 +36,8 @@ export function proxy(request: NextRequest) {
     if (!known.has(decodeURIComponent(match[2]))) return NextResponse.rewrite(new URL("/__not-found", request.url));
     return NextResponse.next();
   }
+
+  if (!pathname.startsWith("/admin")) return NextResponse.next();
 
   // Optimistic gate for the admin area. Pages and actions still call requireAdmin().
   if (pathname === "/admin/login") return NextResponse.next();
@@ -31,5 +49,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*", "/work/:slug", "/demo/:slug", "/services/:slug"],
+  // Every request except Next's own static files, so the preview-host rule sees all pages.
+  matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
 };

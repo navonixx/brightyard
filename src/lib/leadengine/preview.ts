@@ -1,7 +1,7 @@
 import "server-only";
 import { autoBuildLead } from "@/lib/autobuild";
 import { generateSample } from "@/lib/ai";
-import { siteUrl } from "@/lib/brand";
+import { previewBase } from "@/lib/brand";
 import { getLead as getMainLead, logEvent, updateLead } from "@/lib/data";
 import { getLead } from "./leads";
 import { sendToLeads } from "./promote";
@@ -22,7 +22,7 @@ export async function buildPreview(id: number): Promise<{ ok: boolean; message: 
   const main = leadId ? await getMainLead(leadId) : undefined;
   if (!leadId || !main) return { ok: false, message: "Couldn't add this lead to Leads." };
 
-  const url = `${siteUrl()}/p/${main.token}`;
+  const url = `${previewBase()}/p/${main.token}`;
   if (main.sample) return { ok: true, message: "Preview is ready.", url, leadId };
 
   if (main.website) {
@@ -40,5 +40,5 @@ export async function buildPreview(id: number): Promise<{ ok: boolean; message: 
 export async function previewUrlFor(leadId: string | null): Promise<string | null> {
   if (!leadId) return null;
   const main = await getMainLead(leadId);
-  return main?.sample ? `${siteUrl()}/p/${main.token}` : null;
+  return main?.sample ? `${previewBase()}/p/${main.token}` : null;
 }

@@ -1,5 +1,5 @@
 import { ExternalLink } from "lucide-react";
-import { siteUrl } from "@/lib/brand";
+import { previewBase } from "@/lib/brand";
 
 /** "Their site ↗ · New site ↗" — the before/after pair for a lead. */
 export function SiteLinks({
@@ -14,7 +14,7 @@ export function SiteLinks({
   size?: "sm" | "lg";
 }) {
   const current = website ? (/^https?:\/\//i.test(website) ? website : `https://${website}`) : null;
-  const next = `${siteUrl()}/p/${token}`;
+  const next = `${previewBase()}/p/${token}`;
   const short = (url: string) => url.replace(/^https?:\/\/(www\.)?/i, "").replace(/\/$/, "");
 
   if (size === "lg") {

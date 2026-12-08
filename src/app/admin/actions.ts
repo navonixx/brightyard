@@ -19,7 +19,7 @@ import { LEAD_STATUSES, TRADES, type LeadImage, type LeadStatus, type Trade } fr
 import { scoreLead, searchPlaces } from "@/lib/places";
 import { aiLabel, generateEmail, generateSample } from "@/lib/ai";
 import { uploadImage } from "@/lib/imagekit";
-import { siteUrl } from "@/lib/brand";
+import { previewBase } from "@/lib/brand";
 import { autoBuildLead } from "@/lib/autobuild";
 import { checkSite, WEAK_SITE_THRESHOLD } from "@/lib/sitecheck";
 
@@ -319,7 +319,7 @@ export async function generateEmailAction(id: string): Promise<ActionState> {
   await requireAdmin();
   const lead = await getLead(id);
   if (!lead) return { message: "Lead not found." };
-  const link = `${siteUrl()}/p/${lead.token}`;
+  const link = `${previewBase()}/p/${lead.token}`;
   const { subject, body, source } = await generateEmail(lead, link);
   await updateLead(id, { emailSubject: subject, emailBody: body });
   refresh();
@@ -411,7 +411,7 @@ export async function findAndBuildAction(_: ActionState, form: FormData): Promis
       message:
         `Opened ${checks.length} websites: ${weak.length} weak, ${strong} already good (skipped)${broken ? `, ${broken} didn't load` : ""}. ` +
         `Built ${ok} redesign(s)${created.length - ok ? `, ${created.length - ok} need a manual build` : ""}.` +
-        (created.length ? " Open the Before & After page to review them." : " Try another city."),
+        (created.length ? " Open them from the Leads page to review." : " Try another city."),
     };
   } catch (error) {
     return { message: error instanceof Error ? error.message : "Search failed." };

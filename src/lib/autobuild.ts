@@ -1,6 +1,6 @@
 import "server-only";
 import { buildFromResearch } from "./ai";
-import { siteUrl } from "./brand";
+import { previewBase } from "./brand";
 import { getLead, logEvent, updateLead } from "./data";
 import { PHOTO_LIBRARY } from "./photos";
 import { scoreLead } from "./places";
@@ -37,7 +37,7 @@ export async function autoBuildLead(id: string): Promise<AutoBuildResult> {
     return { ok: false, message: "Couldn't read their website (blocked, down or empty). Build this one by hand." };
   }
 
-  const link = `${siteUrl()}/p/${lead.token}`;
+  const link = `${previewBase()}/p/${lead.token}`;
   const built = await buildFromResearch({
     lead,
     siteText: research.text,

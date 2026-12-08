@@ -65,6 +65,6 @@ export async function promoteAction(ids: number[], build: boolean): Promise<Acti
   refresh();
   return {
     ok: ok > 0,
-    message: `Built ${ok} of ${leadIds.length} redesign(s) with personal emails${ok < leadIds.length ? " — the rest had no readable website or the AI call failed; build those from the lead page" : ""}. See Before & After.`,
+    message: `Built ${ok} of ${leadIds.length} redesign(s) with personal emails${ok < leadIds.length ? " — the rest had no readable website or the AI call failed; build those from the lead page" : ""}. Open them from the Leads page.`,
   };
 }

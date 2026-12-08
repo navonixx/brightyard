@@ -23,3 +23,15 @@ export const TRADE_META: Record<
 export function siteUrl(): string {
   return (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
 }
+
+/**
+ * Base address for the lead preview links we send (/p/<token>), e.g. https://preview.navonixx.com.
+ * The dev server runs on localhost/LAN but shares the live database, so a local address is
+ * swapped for the public one: a prospect must never get a localhost link.
+ */
+export function previewBase(): string {
+  const url = (process.env.NEXT_PUBLIC_PREVIEW_URL || siteUrl()).replace(/\/$/, "");
+  return /localhost|127\.0\.0\.1|192\.168\.|\/\/10\.\d+\.|\.local\b/.test(url) ? "https://preview.navonixx.com" : url;
+}
+
+export const previewLink = (token: string) => `${previewBase()}/p/${token}`;

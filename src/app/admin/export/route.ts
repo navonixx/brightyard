@@ -1,7 +1,7 @@
 import { isAdmin } from "@/lib/auth";
 import { getSettings, listLeads } from "@/lib/data";
 import { composeEmail } from "@/lib/email";
-import { siteUrl } from "@/lib/brand";
+import { previewBase } from "@/lib/brand";
 
 function csvCell(value: string | null | undefined): string {
   const text = (value ?? "").replace(/\r\n/g, "\n");
@@ -20,7 +20,7 @@ export async function GET() {
         l.ownerName?.split(" ")[0] ?? "",
         l.businessName,
         l.city,
-        `${siteUrl()}/p/${l.token}`,
+        `${previewBase()}/p/${l.token}`,
         l.emailSubject,
         composeEmail(l.emailBody, settings),
       ]

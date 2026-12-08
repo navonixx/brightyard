@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { Copy, Send } from "lucide-react";
+import { copyText } from "@/lib/copy-text";
 import { leMarkContacted } from "@/app/admin/lead-engine-actions";
 
 /** Editable first email; opens a ready Gmail compose window and marks the lead contacted. */
@@ -32,7 +33,7 @@ export function LeEmailDraft({ id, to, subject, body }: { id: number; to: string
         <button
           type="button"
           onClick={async () => {
-            await navigator.clipboard.writeText(`${su}\n\n${text}`);
+            if (!(await copyText(`${su}\n\n${text}`))) return;
             setCopied(true);
             setTimeout(() => setCopied(false), 1500);
           }}
