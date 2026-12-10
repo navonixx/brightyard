@@ -9,8 +9,8 @@ const WORK_SLUGS = new Set(BRANDS.map((b) => b.slug));
 const DEMO_SLUGS = new Set([...BRANDS.map((b) => b.slug), ...DEMOS.map((d) => d.slug), "nock-vale"]);
 const SERVICE_SLUGS = new Set<string>(SERVICES.map((s) => s.slug));
 
-// Hosts that only serve lead previews (/p/<token>). Everything else there goes to the main site,
-// so prospects never land on the admin or the agency site under the preview domain.
+// Hosts for lead previews (/p/<token>) and the owner's admin: the home page opens the admin login,
+// and every other page goes to the main site, so prospects never browse the agency site here.
 const PREVIEW_HOSTS = new Set(
   (process.env.PREVIEW_HOSTS ?? "preview.navonixx.com").split(",").map((h) => h.trim().toLowerCase()).filter(Boolean),
 );
@@ -25,7 +25,9 @@ export function proxy(request: NextRequest) {
     if (pathname.startsWith("/p/") || pathname.startsWith("/_next/") || pathname.startsWith("/api/") || /\.[a-z0-9]{2,5}$/i.test(pathname)) {
       return NextResponse.next();
     }
-    // The owner also works from this domain: /admin stays open here (behind the login gate below).
+    // The owner works from this domain: its home page opens the admin login, and /admin stays open
+    // here (behind the login gate below). Any other page still goes to the main site.
+    if (pathname === "/") return NextResponse.redirect(new URL("/admin/login", request.url), 307);
     if (!pathname.startsWith("/admin")) return NextResponse.redirect(MAIN_SITE, 307);
   }
 
