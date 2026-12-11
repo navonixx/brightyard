@@ -8,6 +8,9 @@ import { engineStep, type EngineStatus } from "@/lib/leadengine/engine";
 import { nicheLabel } from "@/lib/leadengine/niches";
 import { sendToLeads } from "@/lib/leadengine/promote";
 import { checkSources, type SourceCheck } from "@/lib/leadengine/diagnose";
+import { batchEmail, emailFooter, followEmail } from "@/lib/leadengine/pitch";
+import { senderFromName } from "@/lib/brand";
+import { emailBlocked } from "@/lib/outcomes";
 import type { ActionState } from "./actions";
 
 const all = (form: FormData, name: string) => [...new Set(form.getAll(name).map(String).map((s) => s.trim()).filter(Boolean))].slice(0, 1000);
@@ -104,7 +107,11 @@ export async function leUpdateLead(id: number, form: FormData) {
 
 export async function leMarkContacted(id: number) {
   await requireAdmin();
-  await q("UPDATE le_leads SET status = 'contacted', contacted_at = COALESCE(contacted_at, now()), updated_at = now() WHERE id = $1 AND status = 'new'", [id]);
+  await q(
+    `UPDATE le_leads SET status = 'contacted', contacted_at = COALESCE(contacted_at, now()), updated_at = now(), extra = extra || jsonb_build_object('emailAt', now())
+     WHERE id = $1 AND status IN ('new','contacted') AND NOT (extra ? 'emailAt') AND NOT (extra ? 'optedOutAt')`,
+    [id],
+  );
 }
 
 export async function leBulkStatus(ids: number[], status: string): Promise<ActionState> {
@@ -178,7 +185,7 @@ export type SendResult = { ok: boolean; message: string; sentToday: number; stop
 async function capAndToday() {
   const { getSetting } = await import("@/lib/leadengine/db");
   const { sentToday } = await import("@/lib/leadengine/mailer");
-  return { cap: Number(await getSetting("dailyCap", "20")), today: await sentToday() };
+  return { cap: Number(await getSetting("dailyCap", "10")), today: await sentToday() };
 }
 
 /** Sends one first email from the studio Gmail and marks the lead contacted. */
@@ -191,14 +198,20 @@ export async function leSendOne(id: number, subject: string, body: string): Prom
   if (today >= cap) return { ok: false, stop: true, sentToday: today, message: `Daily limit reached (${cap}). More from one Gmail in a day lands in spam — continue tomorrow.` };
   const lead = await getLead(Number(id));
   if (!lead?.email) return { ok: false, sentToday: today, message: "No email address." };
-  if (lead.status !== "new") return { ok: false, sentToday: today, message: `${lead.name} was already contacted — skipped.` };
+  // A lead you already messaged on social media may still get its first email.
+  const emailed = Boolean(lead.extra?.emailAt) || (lead.status === "contacted" && !["dm", "call"].includes(String(lead.extra?.contactVia ?? "")));
+  if (emailed || !["new", "contacted"].includes(lead.status)) return { ok: false, sentToday: today, message: `${lead.name} was already contacted — skipped.` };
   if (!subject.trim() || !body.trim()) return { ok: false, sentToday: today, message: "Empty subject or email." };
+  if (await emailBlocked(lead.email)) return { ok: false, sentToday: today, message: `${lead.name} asked not to be contacted — skipped.` };
   try {
     const settings = await getSettings();
-    const messageId = await sendMail({ to: lead.email, subject: subject.slice(0, 200), text: body.slice(0, 5000), fromName: settings.senderName });
+    const address = settings.businessAddress.trim();
+    if (!address) return { ok: false, stop: true, sentToday: today, message: "Add your business postal address in Settings first. US law requires it in every email." };
+    const text = body.includes(address) ? body : `${body.trim()}\n${emailFooter(settings)}`;
+    const messageId = await sendMail({ to: lead.email, subject: subject.slice(0, 200), text: text.slice(0, 5000), fromName: senderFromName(settings.senderName) });
     await q(
-      `UPDATE le_leads SET status = 'contacted', contacted_at = now(), updated_at = now(),
-         extra = extra || jsonb_build_object('messageId', $2::text, 'subject', $3::text, 'sentVia', 'gmail') WHERE id = $1`,
+      `UPDATE le_leads SET status = 'contacted', contacted_at = COALESCE(contacted_at, now()), updated_at = now(),
+         extra = extra || jsonb_build_object('messageId', $2::text, 'subject', $3::text, 'sentVia', 'gmail', 'emailAt', now()) WHERE id = $1`,
       [lead.id, messageId, subject.slice(0, 200)],
     );
     return { ok: true, sentToday: today + 1, message: `Sent to ${lead.name}` };
@@ -211,11 +224,10 @@ export async function leSendOne(id: number, subject: string, body: string): Prom
 }
 
 /** Sends the due follow-up as a reply in the same Gmail thread. */
-export async function leSendFollowUp(id: number): Promise<SendResult> {
+export async function leSendFollowUp(id: number, text?: string): Promise<SendResult> {
   await requireAdmin();
   const { sendMail } = await import("@/lib/leadengine/mailer");
   const { getLead } = await import("@/lib/leadengine/leads");
-  const { followUpDraft } = await import("@/lib/leadengine/replies");
   const { markFollowUpSent } = await import("@/lib/leadengine/followups");
   const { getSettings } = await import("@/lib/data");
   const { cap, today } = await capAndToday();
@@ -224,11 +236,14 @@ export async function leSendFollowUp(id: number): Promise<SendResult> {
   if (!lead?.email || lead.status !== "contacted") return { ok: false, sentToday: today, message: "Not waiting for a follow-up — skipped." };
   const step = (Number(lead.extra?.followups ?? 0) + 1) as 1 | 2;
   if (step > 2) return { ok: false, sentToday: today, message: `${lead.name}: both follow-ups already sent.` };
+  if (await emailBlocked(lead.email)) return { ok: false, sentToday: today, message: `${lead.name} asked not to be contacted — skipped.` };
   const settings = await getSettings();
-  const draft = followUpDraft(lead, step, { name: settings.senderName, company: "Alderwell Creative", site: "", address: settings.businessAddress });
-  const original = lead.extra?.subject ? `Re: ${String(lead.extra.subject).replace(/^re:\s*/i, "")}` : draft.subject;
+  if (!settings.businessAddress.trim()) return { ok: false, stop: true, sentToday: today, message: "Add your business postal address in Settings first. US law requires it in every email." };
+  const draft = followEmail(lead, step, settings);
+  const edited = text?.trim();
+  const bodyText = edited ? (edited.includes(settings.businessAddress.trim()) ? edited : `${edited}\n${emailFooter(settings)}`) : draft.body;
   try {
-    await sendMail({ to: lead.email, subject: original, text: draft.body, fromName: settings.senderName, inReplyTo: (lead.extra?.messageId as string) ?? null });
+    await sendMail({ to: lead.email, subject: draft.subject, text: bodyText.slice(0, 5000), fromName: senderFromName(settings.senderName), inReplyTo: (lead.extra?.messageId as string) ?? null });
     await markFollowUpSent(lead.id);
     return { ok: true, sentToday: today + 1, message: `Follow-up ${step} sent to ${lead.name}` };
   } catch (e) {
@@ -267,17 +282,16 @@ export async function leSendTest(_: ActionState, form: FormData): Promise<Action
   const to = String(form.get("to") ?? "").trim();
   if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(to)) return { message: "Enter a valid email address." };
   const { sendMail } = await import("@/lib/leadengine/mailer");
-  const { draftEmail } = await import("@/lib/leadengine/outreach");
   const { getSettings } = await import("@/lib/data");
   const settings = await getSettings();
   const [lead] = await q<import("@/lib/leadengine/leads").Lead>(
     "SELECT * FROM le_leads WHERE status = 'new' AND email IS NOT NULL AND pain_score >= 30 ORDER BY pay_score DESC LIMIT 1",
   );
   const d = lead
-    ? draftEmail(lead, { name: settings.senderName, company: "Alderwell Creative", site: "", address: settings.businessAddress })
-    : { subject: "test from Alderwell", body: "Hi,\n\nThis is a test email from the Alderwell admin.\n\nThanks" };
+    ? batchEmail(lead, settings)
+    : { subject: "test from NavoNixx", body: "Hi,\n\nThis is a test email from the admin.\n\nThanks" };
   try {
-    await sendMail({ to, subject: d.subject, text: d.body, fromName: settings.senderName });
+    await sendMail({ to, subject: d.subject, text: d.body, fromName: senderFromName(settings.senderName) });
     return { ok: true, message: `Test sent to ${to}. Check whether it arrived in the Inbox or in Spam (also look at the Promotions tab).` };
   } catch (e) {
     return { message: e instanceof Error ? e.message.slice(0, 200) : String(e) };

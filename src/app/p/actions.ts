@@ -2,7 +2,9 @@
 
 import { isAdmin } from "@/lib/auth";
 import { getLeadByToken, getSettings, logEvent, updateLead } from "@/lib/data";
-import { notify } from "@/lib/notify";
+import { previewBase } from "@/lib/brand";
+import { alertOwner, notify } from "@/lib/notify";
+import { recordNo, recordYes } from "@/lib/outcomes";
 
 const PRE_VIEW_STATUSES = ["new", "sample_ready", "emailed"];
 
@@ -19,9 +21,10 @@ export async function recordView(token: string): Promise<void> {
     status: PRE_VIEW_STATUSES.includes(lead.status) ? "viewed" : lead.status,
   });
   await logEvent(lead.id, "view", { n: lead.viewCount + 1 });
-  if (lead.viewCount === 0 || lead.viewCount === 2) {
-    await notify(`👀 ${lead.businessName} (${lead.city ?? "?"}) opened their preview — view #${lead.viewCount + 1}`);
-  }
+  const text = `${lead.businessName} (${lead.city ?? "?"}) opened their preview, view #${lead.viewCount + 1}.${lead.phone ? `\nPhone: ${lead.phone}` : ""}`;
+  // The first look is the best moment to call or write, so that one also goes to the inbox.
+  if (lead.viewCount === 0) await alertOwner(`Opened: ${lead.businessName}`, `${text}\n\n${previewBase()}/admin/leads/${lead.id}`);
+  else if (lead.viewCount === 2) await notify(`👀 ${text}`);
 }
 
 export type ClaimState = { ok?: boolean; message?: string; paypalLink?: string; amount?: number } | null;
@@ -46,7 +49,20 @@ export async function claimPreview(token: string, _: ClaimState, form: FormData)
     email: lead.email ?? email,
   });
   await logEvent(lead.id, "claim", { amount, email, note });
-  await notify(`💰 ${lead.businessName} wants to go live for $${amount}\nEmail: ${email}${note ? `\nNote: ${note}` : ""}`);
+  await recordYes(lead, { amount, email, note });
+  await alertOwner(
+    `YES: ${lead.businessName} wants the website ($${amount})`,
+    [
+      `${lead.businessName}${lead.city ? `, ${lead.city}` : ""} wants to keep the website for $${amount}.`,
+      `Their email: ${email}`,
+      lead.phone ? `Phone: ${lead.phone}` : null,
+      note ? `Their note: ${note}` : null,
+      "",
+      `Open the lead: ${previewBase()}/admin/leads/${lead.id}`,
+    ]
+      .filter((l) => l !== null)
+      .join("\n"),
+  );
 
   const { paypalLink } = await getSettings();
   return { ok: true, amount, paypalLink: paypalLink || undefined };
@@ -56,6 +72,7 @@ export async function optOut(token: string): Promise<void> {
   const lead = await getLeadByToken(token);
   if (!lead) return;
   await updateLead(lead.id, { status: "opted_out" });
+  await recordNo(lead);
   await logEvent(lead.id, "opt_out");
   await notify(`🚫 ${lead.businessName} opted out.`);
 }

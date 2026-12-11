@@ -1,30 +1,40 @@
 "use client";
 
-import { useActionState, useEffect, useRef, useState, useTransition } from "react";
+import { useActionState, useEffect, useRef, useState, useTransition, type ReactNode } from "react";
 import { X } from "lucide-react";
+import { STUDIO } from "@/lib/brand";
 import { claimPreview, optOut, recordView, type ClaimState } from "../actions";
-import { LogoMark } from "@/components/logo";
 
 type Props = {
   token: string;
   businessName: string;
   claimed: boolean;
   prices: number[];
-  currentSite?: string | null;
+  children: ReactNode;
 };
 
-/** Top banner + bottom "make it live" panel shown around a prospect's preview. */
-export function PreviewChrome({ token, businessName, claimed, prices, currentSite }: Props) {
+/* eslint-disable @next/next/no-img-element -- a 13 KB mark, already the right size */
+function Maker({ className = "" }: { className?: string }) {
+  return (
+    <a href={STUDIO.url} target="_blank" rel="noopener" className={`inline-flex shrink-0 items-center gap-2 font-semibold hover:underline ${className}`}>
+      <img src={STUDIO.mark} alt="" width={24} height={24} className="size-6" /> {STUDIO.name}
+    </a>
+  );
+}
+
+/**
+ * What surrounds a prospect's preview: one slim bar on top, and one clear choice after the last
+ * section. Nothing covers the site itself, because the site has to make the case.
+ */
+export function PreviewChrome({ token, businessName, claimed, prices, children }: Props) {
   const tracked = useRef(false);
-  const [open, setOpen] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
   const [amount, setAmount] = useState<number>(prices[1] ?? 99);
   const [custom, setCustom] = useState("");
   const [optedOut, setOptedOut] = useState(false);
   const [optPending, startOpt] = useTransition();
-  const [state, action, pending] = useActionState<ClaimState, FormData>(
-    claimPreview.bind(null, token),
-    null,
-  );
+  const [state, action, pending] = useActionState<ClaimState, FormData>(claimPreview.bind(null, token), null);
+  const done = claimed || state?.ok;
 
   useEffect(() => {
     if (tracked.current) return;
@@ -32,135 +42,141 @@ export function PreviewChrome({ token, businessName, claimed, prices, currentSit
     void recordView(token);
   }, [token]);
 
-  const done = claimed || state?.ok;
+  useEffect(() => {
+    if (state?.ok) dialog.current?.close();
+  }, [state]);
+
+  const open = () => dialog.current?.showModal();
 
   return (
     <>
-      <div className="sticky top-0 z-40 flex h-11 items-center justify-between gap-3 bg-void px-3 text-white sm:px-4">
-        <div className="flex min-w-0 items-center gap-2 text-xs sm:text-sm">
-          <LogoMark className="size-5 shrink-0" />
-          <span className="truncate text-white/85">
-            {currentSite ? "Redesign concept for" : "Free preview for"} <strong>{businessName}</strong> · made by Alderwell Creative
-          </span>
-          {currentSite ? (
-            <a href={currentSite} target="_blank" rel="noopener noreferrer" className="hidden shrink-0 text-white/60 underline hover:text-white sm:inline">
-              Compare with your current site ↗
-            </a>
-          ) : null}
-        </div>
-        {!done ? (
-          <button
-            onClick={() => setOpen(true)}
-            className="shrink-0 rounded-full bg-action px-3.5 py-1 text-[13px] text-white transition-transform active:scale-95"
-          >
-            Make it live
+      <div className="sticky top-0 z-40 flex h-11 items-center justify-between gap-3 bg-[#050a1c] px-3 text-sm text-white sm:px-5">
+        <span className="flex min-w-0 items-center gap-3">
+          <Maker />
+          <span className="hidden truncate text-white/75 sm:inline">A preview made for {businessName}</span>
+        </span>
+        {done ? (
+          <span className="text-white/85">Thanks. We&apos;ll email you.</span>
+        ) : optedOut ? (
+          <span className="text-white/85">Got it. We won&apos;t contact you again.</span>
+        ) : (
+          <button type="button" onClick={open} className="shrink-0 rounded-full bg-[#2f6dff] px-4 py-1.5 font-semibold text-white transition-transform active:scale-95">
+            Keep this website
           </button>
-        ) : null}
+        )}
       </div>
 
-      {/* Bottom bar */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-black/[0.08] bg-parchment/80 text-graphite backdrop-blur-xl backdrop-saturate-[180%]">
-        <div className="mx-auto flex max-w-4xl flex-col items-center justify-between gap-3 px-4 py-3 sm:flex-row">
-          {done ? (
-            <p className="t-caption font-medium">
-              🎉 Thanks! We&apos;ve got your request and will email you shortly to put this live.
+      {children}
+
+      <section className="bg-[#050a1c] px-5 py-16 text-center text-white sm:py-24">
+        {done ? (
+          <>
+            <h2 className="text-3xl font-bold tracking-tight sm:text-5xl">Thank you</h2>
+            <p className="mx-auto mt-4 max-w-md text-lg text-white/80">We have your request and will email you shortly about putting this live.</p>
+            {state?.paypalLink ? (
+              <a href={`${state.paypalLink.replace(/\/$/, "")}/${state.amount}`} className="mt-6 inline-block rounded-full bg-white px-6 py-3 font-semibold text-[#050a1c]">
+                Pay ${state.amount} with PayPal
+              </a>
+            ) : null}
+          </>
+        ) : optedOut ? (
+          <>
+            <h2 className="text-3xl font-bold tracking-tight sm:text-5xl">No problem</h2>
+            <p className="mx-auto mt-4 max-w-md text-lg text-white/80">We won&apos;t contact you again. Thanks for looking.</p>
+          </>
+        ) : (
+          <>
+            <h2 className="mx-auto max-w-2xl text-balance text-3xl font-bold tracking-tight sm:text-5xl">Want to keep it?</h2>
+            <p className="mx-auto mt-4 max-w-lg text-pretty text-lg text-white/80">
+              You decide what it&apos;s worth. We put it on your own web address, with your photos and any changes you ask for.
             </p>
-          ) : optedOut ? (
-            <p className="t-caption text-graphite-48">Got it — we won&apos;t contact you again.</p>
-          ) : (
-            <>
-              <p className="t-caption text-center sm:text-left">
-                <strong>Like it?</strong> Pay what you think it&apos;s worth and we&apos;ll put it live on your domain{currentSite ? " — your current site stays up until you say go" : ""}.
-              </p>
-              <div className="flex shrink-0 items-center gap-2">
-                <button
-                  disabled={optPending}
-                  onClick={() =>
-                    startOpt(async () => {
-                      await optOut(token);
-                      setOptedOut(true);
-                    })
-                  }
-                  className="btn text-graphite-48 hover:text-graphite"
-                >
-                  Not for me
-                </button>
-                <button onClick={() => setOpen(true)} className="pill-primary px-5 py-2 text-[15px]">
-                  Make it live
-                </button>
-              </div>
-            </>
-          )}
-        </div>
-      </div>
-
-      {/* Claim dialog */}
-      {open && !done ? (
-        <div className="fixed inset-0 z-50 grid place-items-end bg-black/40 sm:place-items-center" onClick={() => setOpen(false)}>
-          <form
-            action={action}
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-t-[18px] bg-canvas p-6 text-graphite sm:rounded-[18px]"
-          >
-            <div className="flex items-start justify-between">
-              <div>
-                <p className="t-section">Put it live.</p>
-                <p className="mt-1 text-sm text-muted">
-                  This first project is our gift to you — pay whatever you feel it&apos;s worth. The amounts below are only ideas; type any amount you like. You pay only after we confirm the details by email.
-                </p>
-              </div>
-              <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="text-muted">
-                <X className="size-5" />
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <button type="button" onClick={open} className="rounded-full bg-[#2f6dff] px-8 py-4 text-lg font-semibold text-white transition-transform active:scale-95">
+                Keep this website
+              </button>
+              <button
+                type="button"
+                disabled={optPending}
+                onClick={() =>
+                  startOpt(async () => {
+                    await optOut(token);
+                    setOptedOut(true);
+                  })
+                }
+                className="rounded-full px-6 py-4 text-white/75 underline-offset-4 hover:text-white hover:underline"
+              >
+                {optPending ? "One moment…" : "Not for me"}
               </button>
             </div>
+          </>
+        )}
+        <p className="mt-12 flex items-center justify-center gap-2 text-sm text-white/70">
+          Made by <Maker className="text-white" />
+        </p>
+      </section>
 
-            <div className="mt-5 grid grid-cols-4 gap-2">
-              {prices.map((p) => (
-                <button
-                  type="button"
-                  key={p}
-                  onClick={() => {
-                    setAmount(p);
-                    setCustom("");
-                  }}
-                  className={`rounded-full border py-2.5 text-[15px] font-semibold transition ${
-                    amount === p && !custom ? "border-2 border-action-focus text-action" : "border-hairline"
-                  }`}
-                >
-                  ${p}
-                </button>
-              ))}
+      <dialog
+        ref={dialog}
+        aria-labelledby="keep-title"
+        onClick={(e) => {
+          if (e.target === dialog.current) dialog.current.close();
+        }}
+        className="m-auto w-[min(28rem,calc(100vw-2rem))] rounded-[22px] bg-white p-0 text-[#10141f] backdrop:bg-black/50"
+      >
+        <form action={action} className="p-6">
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <h2 id="keep-title" className="text-2xl font-bold tracking-tight">
+                Keep this website
+              </h2>
+              <p className="mt-1.5 text-[15px] text-[#4a5160]">Pay whatever it&apos;s worth to you. The amounts are only ideas. You pay after we&apos;ve agreed the details by email.</p>
             </div>
-            <input
-              className="input mt-2"
-              inputMode="numeric"
-              placeholder="Or enter your own amount ($)"
-              value={custom}
-              onChange={(e) => setCustom(e.target.value.replace(/[^\d]/g, ""))}
-            />
-            <input type="hidden" name="amount" value={custom || amount} />
-
-            <label className="label mt-4" htmlFor="email">Your email</label>
-            <input id="email" name="email" type="email" required className="input" autoComplete="email" />
-            <label className="label mt-3" htmlFor="note">Any changes you&apos;d like? (optional)</label>
-            <textarea id="note" name="note" rows={3} className="input" />
-
-            {state?.message ? <p className="mt-3 text-sm text-danger">{state.message}</p> : null}
-            <button className="pill-primary mt-6 w-full" disabled={pending}>
-              {pending ? "Sending…" : `Yes, put it live for $${custom || amount}`}
+            <button type="button" onClick={() => dialog.current?.close()} aria-label="Close" className="-m-2 p-2 text-[#4a5160]">
+              <X className="size-5" />
             </button>
-          </form>
-        </div>
-      ) : null}
+          </div>
 
-      {state?.ok && state.paypalLink ? (
-        <div className="fixed inset-x-0 bottom-24 z-40 mx-auto w-fit rounded-full bg-graphite px-4 py-2 t-caption text-white">
-          Prefer to pay now?{" "}
-          <a href={`${state.paypalLink.replace(/\/$/, "")}/${state.amount}`} className="font-semibold text-action-on-dark underline">
-            PayPal ${state.amount}
-          </a>
-        </div>
-      ) : null}
+          <div className="mt-5 grid grid-cols-4 gap-2">
+            {prices.map((p) => (
+              <button
+                type="button"
+                key={p}
+                aria-pressed={amount === p && !custom}
+                onClick={() => {
+                  setAmount(p);
+                  setCustom("");
+                }}
+                className={`rounded-xl border py-3 font-semibold ${amount === p && !custom ? "border-[#2f6dff] bg-[#2f6dff] text-white" : "border-[#d5dae4]"}`}
+              >
+                ${p}
+              </button>
+            ))}
+          </div>
+          <label className="sr-only" htmlFor="own-amount">
+            Your own amount in dollars
+          </label>
+          <input id="own-amount" className="input mt-2" inputMode="numeric" placeholder="Or type your own amount" value={custom} onChange={(e) => setCustom(e.target.value.replace(/[^\d]/g, ""))} />
+          <input type="hidden" name="amount" value={custom || amount} />
+
+          <label className="label mt-4" htmlFor="email">
+            Your email
+          </label>
+          <input id="email" name="email" type="email" required className="input" autoComplete="email" />
+          <label className="label mt-3" htmlFor="note">
+            Anything you&apos;d change? (optional)
+          </label>
+          <textarea id="note" name="note" rows={3} maxLength={1000} className="input" />
+
+          {state?.message ? (
+            <p role="alert" className="mt-3 text-sm text-danger">
+              {state.message}
+            </p>
+          ) : null}
+          <button className="mt-5 w-full rounded-full bg-[#2f6dff] px-6 py-4 text-lg font-semibold text-white disabled:opacity-60" disabled={pending}>
+            {pending ? "Sending…" : `Keep it for $${custom || amount}`}
+          </button>
+        </form>
+      </dialog>
     </>
   );
 }

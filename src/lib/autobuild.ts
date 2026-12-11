@@ -4,6 +4,7 @@ import { previewBase } from "./brand";
 import { getLead, logEvent, updateLead } from "./data";
 import { PHOTO_LIBRARY } from "./photos";
 import { scoreLead } from "./places";
+import { collectAssets } from "./site-assets";
 import { researchSite } from "./research";
 import { checkSite } from "./sitecheck";
 import { templateEmail } from "./templates";
@@ -38,7 +39,8 @@ export async function autoBuildLead(id: string): Promise<AutoBuildResult> {
   }
 
   const link = `${previewBase()}/p/${lead.token}`;
-  const built = await buildFromResearch({
+  const trade = lead.notes?.match(/Niche: ([^·\n]+)/)?.[1]?.trim() || lead.trade;
+  const [built, assets] = await Promise.all([buildFromResearch({
     lead,
     siteText: research.text,
     emails: research.emails,
@@ -46,15 +48,18 @@ export async function autoBuildLead(id: string): Promise<AutoBuildResult> {
     siteIssues,
     photoLibrary: PHOTO_LIBRARY,
     link,
-  });
+  }), collectAssets(research.html, lead.businessName, trade, `/previews/${lead.token}`)]);
   if (!built) {
     return { ok: false, message: "AI is not configured or the call failed. Check the AI key in Settings." };
   }
 
-  const images = [...new Set(built.photos)]
-    .filter((key) => key in PHOTO_LIBRARY)
-    .slice(0, 4)
-    .map((key) => PHOTO_LIBRARY[key]);
+  // Their own photos beat anything we have. Ours are only a stand-in, and only when they fit.
+  const images = assets.photos.length
+    ? assets.photos
+    : [...new Set(built.photos)]
+        .filter((key) => key in PHOTO_LIBRARY)
+        .slice(0, 4)
+        .map((key) => PHOTO_LIBRARY[key]);
 
   // Only accept an email the page really contained.
   const email =
@@ -77,7 +82,7 @@ export async function autoBuildLead(id: string): Promise<AutoBuildResult> {
   await updateLead(id, {
     ownerName,
     email,
-    sample: built.sample,
+    sample: { ...built.sample, logoUrl: assets.logoUrl, logoIsLight: assets.logoIsLight, accent: assets.accent },
     theme: built.theme,
     images: images.length ? images : lead.images,
     emailSubject: draftOk ? built.emailSubject : fallback.subject,

@@ -4,15 +4,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink, Phone } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
+import { getSettings } from "@/lib/data";
 import { getLead } from "@/lib/leadengine/leads";
-import { previewFor, socialLinks, stageOf } from "@/lib/leadengine/dm";
+import { previewFor, segmentOf, socialLinks } from "@/lib/leadengine/hot";
+import { history, nextTouch } from "@/lib/leadengine/cadence";
+import { emailFooter, readPitch } from "@/lib/leadengine/pitch";
 import { describe } from "@/lib/leadengine/outreach";
-import { THEMES, type ThemeKey } from "@/components/site-template";
-import { BrowserRender } from "@/components/site-render";
-import { TRADE_FALLBACK } from "@/lib/photos";
 import { screenshotUrl } from "@/lib/sitecheck";
 import { PageSkeleton } from "@/components/admin/skeleton";
-import { BuildButton, CopyLine, DmBox, StatusButtons } from "@/components/admin/hot-leads/dm-box";
+import { BuildSiteButton, CopyLine, HasSite, Messages, PrepareButton, StatusButtons } from "@/components/admin/hot-leads/workbench";
 
 // Building the website reads their site and writes it with AI inside a server action.
 export const maxDuration = 60;
@@ -26,28 +26,32 @@ export default function HotLeadPage({ params }: { params: Promise<{ id: string }
 }
 
 const short = (url: string) => url.replace(/^https?:\/\/(www\.)?/i, "").replace(/\/$/, "");
-const when = (v: unknown) => {
-  if (!v) return null;
-  const d = new Date(String(v));
-  return Number.isNaN(d.getTime()) ? null : d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
-};
+const when = (t: number | null) => (t ? new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : null);
 
 async function Detail({ params }: { params: Promise<{ id: string }> }) {
   await requireAdmin();
   const { id } = await params;
-  const lead = Number.isFinite(Number(id)) ? await getLead(Number(id)) : null;
+  const lead = Number.isInteger(Number(id)) ? await getLead(Number(id)) : null;
   if (!lead) notFound();
-  const preview = await previewFor(lead);
+  // Request-time server render: reading the clock here is intended.
+  // eslint-disable-next-line react-hooks/purity
+  const now = Date.now();
+  const [preview, settings] = await Promise.all([previewFor(lead), getSettings()]);
+  const segment = segmentOf(lead);
   const socials = socialLinks(lead.socials ?? {});
-  const stage = stageOf(lead);
+  const pitch = readPitch(lead);
+  const sent = history(lead);
+  const next = nextTouch(lead, now);
   const extra = lead.extra ?? {};
-  const dm = typeof extra.dm === "string" ? extra.dm : null;
   const main = preview?.main;
-  const theme = main?.theme && main.theme in THEMES ? (main.theme as ThemeKey) : undefined;
-  const images = main ? (main.images.length ? main.images : [TRADE_FALLBACK[main.trade]]) : [];
+  const stopped = Boolean(extra.optedOutAt) || main?.status === "opted_out";
+  const claimed = Boolean(extra.claimAt);
   const google = `https://www.google.com/search?q=${encodeURIComponent(`${lead.name} ${lead.city ?? ""} ${lead.state ?? ""}`)}`;
+  const findFacebook = `https://www.facebook.com/search/pages/?q=${encodeURIComponent(`${lead.name} ${lead.city ?? ""}`)}`;
   const pains = lead.pain_signals ?? [];
-  const solutions = [...new Set(pains.map((p) => p.solution).filter(Boolean))] as string[];
+  const lookScore = extra.lookScore != null ? Number(extra.lookScore) : null;
+  const firstTab = lead.email ? "email" : socials.length ? "social" : "yes";
+  const initialTab = claimed || lead.status === "replied" ? "yes" : next?.key === "social" ? "social" : next && ["emailFollow", "emailLast", "socialFollow"].includes(next.key) ? "follow" : firstTab;
 
   return (
     <div className="space-y-5">
@@ -58,163 +62,216 @@ async function Detail({ params }: { params: Promise<{ id: string }> }) {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
           <h1 className="font-display text-3xl font-semibold tracking-tight">{lead.name}</h1>
-          {extra.dmSentAt ? (
-            <p className="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-3 py-1 text-sm font-semibold text-white">
-              ✓ Message sent{extra.dmVia ? ` on ${String(extra.dmVia)[0].toUpperCase()}${String(extra.dmVia).slice(1)}` : ""} · {when(extra.dmSentAt)}
-              {extra.dmFollowAt ? ` · follow-up ${when(extra.dmFollowAt)}` : ""}
-            </p>
-          ) : null}
           <p className="text-muted">{describe(lead)}</p>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {socials.map((s) => (
-              <a key={s.key} href={s.page} target="_blank" rel="noopener noreferrer" className="btn-ghost px-3 py-1 text-xs">
-                {s.label} page <ExternalLink className="size-3" />
-              </a>
-            ))}
-            <a href={google} target="_blank" rel="noopener noreferrer" className="btn-ghost px-3 py-1 text-xs">Google them <ExternalLink className="size-3" /></a>
+          <div className="mt-2 flex flex-wrap items-center gap-2">
+            <span className={`rounded-full px-3 py-1 text-xs font-semibold ${segment === "nosite" ? "bg-sky-100 text-sky-800" : "bg-amber-100 text-amber-900"}`}>{segment === "nosite" ? "No website" : "Weak website"}</span>
+            {lead.rating != null ? (
+              <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-800">
+                ★ {lead.rating} · {lead.review_count ?? 0} Google reviews
+              </span>
+            ) : null}
           </div>
         </div>
-        <div className="flex gap-3">
-          <div className="card px-5 py-3 text-center">
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">Can pay</p>
-            <p className="font-display text-3xl font-semibold text-emerald-600">{lead.pay_score}</p>
-          </div>
-          <div className="card px-5 py-3 text-center">
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">Pain</p>
-            <p className="font-display text-3xl font-semibold text-pink-600">{lead.pain_score}</p>
-          </div>
-        </div>
+        <StatusButtons id={lead.id} status={lead.status} />
       </div>
 
-      {/* 1 · Website */}
-      <section className="card p-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 className="font-semibold">1 · Their new website</h2>
-            <p className="text-sm text-muted">
-              {preview ? "Built. Open it once and check the text before you send anything." : "We read their current site (or their page, if they have no site) and build a new homepage. Takes about a minute."}
-            </p>
-          </div>
-          {preview ? (
-            <div className="flex flex-wrap gap-2">
-              <a href={preview.url} target="_blank" rel="noopener noreferrer" className="btn-primary">Open our website <ExternalLink className="size-4" /></a>
-              <CopyLine text={preview.url} label="Copy link" />
-            </div>
-          ) : null}
-        </div>
-        {preview && main?.sample ? (
-          <div className="mt-5 grid gap-5 lg:grid-cols-2">
-            <div>
-              <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">Before · what they have now</p>
-              {lead.website ? (
-                <a href={lead.website} target="_blank" rel="noopener noreferrer" className="group block">
-                  <div className="overflow-hidden rounded-[12px] bg-white ring-1 ring-black/10">
-                    <div className="truncate border-b border-black/5 bg-[#f3f3f5] px-3 py-2 text-center text-[11px] text-[#6e6e73]">{short(lead.website)}</div>
-                    <img src={screenshotUrl(lead.website)} alt={`Current website of ${lead.name}`} loading="lazy" className="aspect-[1280/820] w-full bg-[#f3f3f5] object-cover object-top" />
-                  </div>
-                  <p className="mt-2 inline-flex items-center gap-1 text-sm group-hover:text-brand">{short(lead.website)} <ExternalLink className="size-3.5" /></p>
+      {stopped ? (
+        <p className="rounded-xl bg-red-50 px-5 py-4 text-sm font-medium text-danger">They asked not to be contacted. Don&apos;t email or message them again.</p>
+      ) : claimed ? (
+        <section className="rounded-xl bg-emerald-50 px-5 py-4 text-emerald-950">
+          <p className="text-lg font-semibold">They want the website for ${Number(extra.claimAmount)}.</p>
+          <p className="mt-1 text-sm">
+            Write to{" "}
+            <a className="font-medium underline" href={`mailto:${String(extra.claimEmail)}`}>
+              {String(extra.claimEmail)}
+            </a>
+            {lead.phone ? (
+              <>
+                {" "}
+                or call{" "}
+                <a className="font-medium underline" href={`tel:${lead.phone}`}>
+                  {lead.phone}
                 </a>
-              ) : (
-                <div className="grid aspect-[1280/860] place-items-center rounded-[12px] bg-paper text-sm text-muted ring-1 ring-line">No website, only social media</div>
-              )}
+              </>
+            ) : null}{" "}
+            today, then send a PayPal invoice.
+          </p>
+          {extra.claimNote ? <p className="mt-2 whitespace-pre-line rounded-lg bg-white/70 px-4 py-3 text-sm">“{String(extra.claimNote)}”</p> : null}
+        </section>
+      ) : next ? (
+        <p className="rounded-xl bg-brand-soft px-5 py-3 text-sm">
+          <strong>Next:</strong> {next.label.toLowerCase()} {next.due <= now ? "now" : `on ${when(next.due)}`}{" "}
+          <span className="text-muted">
+            (step {next.n} of {next.of})
+          </span>
+        </p>
+      ) : lead.status === "contacted" ? (
+        <p className="rounded-xl bg-paper px-5 py-3 text-sm text-muted">Every step is done. Leave this one alone unless they write back.</p>
+      ) : null}
+      {extra.reply ? (
+        <p className="rounded-xl bg-emerald-50 px-5 py-3 text-sm">
+          <strong>Their reply:</strong> {String(extra.reply)}
+        </p>
+      ) : null}
+
+      <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
+        <div className="min-w-0 space-y-5">
+          <section className="card p-5">
+            <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
+              <h2 className="text-lg font-semibold">Messages</h2>
+              {pitch && !stopped ? <PrepareButton id={lead.id} segment={segment} hasPreview hasPitch lookScore={lookScore} /> : null}
             </div>
-            <div>
-              <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-brand">After · the site we built</p>
-              <a href={preview.url} target="_blank" rel="noopener noreferrer" className="group block">
-                <BrowserRender data={{ ...main, sample: main.sample, images, theme }} url={short(preview.url)} scroll="hover" initialZoom={0.42} shadow={false} />
-                <p className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-brand group-hover:underline">{short(preview.url)} <ExternalLink className="size-3.5" /></p>
+            {stopped || (claimed && !pitch) ? (
+              <p className="text-sm text-muted">{stopped ? "Nothing to send." : "Write back to them personally, today."}</p>
+            ) : pitch ? (
+              <>
+                {segment === "weak" && preview && !pitch.built ? (
+                  <p className="mb-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">Their website is built now, but these messages were written before that. Press “Write new messages”.</p>
+                ) : null}
+                <Messages
+                  id={lead.id}
+                  email={lead.email}
+                  phone={lead.phone}
+                  pitch={pitch}
+                  footer={emailFooter(settings)}
+                  hasAddress={Boolean(settings.businessAddress.trim())}
+                  socials={socials}
+                  previewUrl={preview?.url ?? null}
+                  sent={{
+                    email: when(sent.email),
+                    social: extra.dmSentAt ? when(sent.social) : null,
+                    via: (extra.dmVia as string) ?? null,
+                    emailFollow: when(sent.emailFollow),
+                    socialFollow: when(sent.socialFollow),
+                    call: when(sent.call),
+                  }}
+                  initialTab={initialTab}
+                />
+              </>
+            ) : (
+              <div className="space-y-3">
+                <p className="text-sm text-muted">
+                  {segment === "nosite"
+                    ? "Check on Google that they really have no website, then write the messages. The website itself is built after they say yes."
+                    : "We look at their site, build a better one with their own logo and photos, then write an email and a social message that offer to show it."}
+                </p>
+                <PrepareButton id={lead.id} segment={segment} hasPreview={Boolean(preview)} hasPitch={false} lookScore={lookScore} />
+              </div>
+            )}
+          </section>
+
+          <section className="card p-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className="text-lg font-semibold">Their new website</h2>
+              {preview ? (
+                <div className="flex flex-wrap gap-2">
+                  <a href={preview.url} target="_blank" rel="noopener noreferrer" className="btn-primary">
+                    Open it <ExternalLink className="size-4" />
+                  </a>
+                  <CopyLine text={preview.url} label="Copy link" />
+                  <Link href={`/admin/leads/${preview.main.id}`} className="btn-ghost">
+                    Edit text and photos
+                  </Link>
+                </div>
+              ) : null}
+            </div>
+            {preview ? (
+              <div className="mt-4 space-y-4">
+                <div className="overflow-hidden rounded-xl border border-line">
+                  <iframe src={`/p/${preview.main.token}`} title={`New website for ${lead.name}`} loading="lazy" className="h-[560px] w-full" />
+                </div>
+                {lead.website ? (
+                  <details>
+                    <summary className="cursor-pointer text-sm text-muted hover:text-ink">See what they have now</summary>
+                    <a href={lead.website} target="_blank" rel="noopener noreferrer" className="mt-3 block overflow-hidden rounded-xl border border-line">
+                      <img src={screenshotUrl(lead.website)} alt={`Current website of ${lead.name}`} loading="lazy" className="aspect-[1280/820] w-full bg-paper object-cover object-top" />
+                    </a>
+                  </details>
+                ) : null}
+                <BuildSiteButton id={lead.id} rebuild />
+              </div>
+            ) : segment === "nosite" ? (
+              <div className="mt-3 space-y-3">
+                <p className="text-sm text-muted">Build this after they say yes. Ask them for 3 or 4 photos of their work: it makes the biggest difference.</p>
+                <BuildSiteButton id={lead.id} />
+              </div>
+            ) : (
+              <p className="mt-2 text-sm text-muted">
+                Not built yet.{lookScore != null ? ` Their current site looks ${lookScore}/10. ${String(extra.lookWhy ?? "")}` : ""}
+              </p>
+            )}
+          </section>
+        </div>
+
+        <div className="min-w-0 space-y-5">
+          <section className="card space-y-2 p-5 text-sm">
+            <h2 className="mb-2 text-lg font-semibold">Business</h2>
+            {lead.phone ? (
+              <p className="flex items-center gap-2">
+                <Phone className="size-4 text-muted" />{" "}
+                <a href={`tel:${lead.phone}`} className="hover:underline">
+                  {lead.phone}
+                </a>
+              </p>
+            ) : null}
+            <p className="break-words">{lead.email ? `✉️ ${lead.email}` : <span className="text-muted">✉️ No email found</span>}</p>
+            {lead.website ? (
+              <p>
+                🌐{" "}
+                <a href={lead.website} target="_blank" rel="noopener noreferrer" className="text-brand hover:underline">
+                  {lead.domain ?? short(lead.website)}
+                </a>
+              </p>
+            ) : (
+              <HasSite id={lead.id} />
+            )}
+            {lead.address ? <p>📍 {lead.address}</p> : null}
+            {main?.ownerName ? <p>👤 {main.ownerName}</p> : Array.isArray(extra.people) && extra.people.length ? <p>👤 {(extra.people as string[]).join(", ")}</p> : null}
+            <div className="flex flex-wrap gap-2 pt-2">
+              {socials.map((s) => (
+                <a key={s.key} href={s.page} target="_blank" rel="noopener noreferrer" className="btn-ghost px-3 py-1 text-xs">
+                  {s.label} <ExternalLink className="size-3" />
+                </a>
+              ))}
+              {!lead.socials?.facebook ? (
+                <a href={findFacebook} target="_blank" rel="noopener noreferrer" className="btn-ghost px-3 py-1 text-xs">
+                  Find on Facebook <ExternalLink className="size-3" />
+                </a>
+              ) : null}
+              <a href={google} target="_blank" rel="noopener noreferrer" className="btn-ghost px-3 py-1 text-xs">
+                Google them <ExternalLink className="size-3" />
               </a>
             </div>
-          </div>
-        ) : null}
-        {!dm ? (
-          <div className="mt-4">
-            <BuildButton id={lead.id} hasPreview={Boolean(preview)} />
-          </div>
-        ) : null}
-      </section>
-
-      <div className="grid gap-5 lg:grid-cols-[1.25fr_1fr]">
-        {/* 2 · Message */}
-        <section className="card p-5">
-          <h2 className="font-semibold">2 · Message to send</h2>
-          <p className="mb-4 text-sm text-muted">
-            Written for this business only. Read it, change anything you like, then press <strong>Copy message</strong> (or a Message button, which copies it too), paste it in their chat and send.
-          </p>
-          {dm ? (
-            <DmBox
-              id={lead.id}
-              dm={dm}
-              followUp={String(extra.dmFollow ?? "")}
-              socials={socials}
-              sentAt={when(extra.dmSentAt)}
-              sentVia={(extra.dmVia as string) ?? null}
-              followAt={when(extra.dmFollowAt)}
-              followDue={stage === "nudge"}
-            />
-          ) : (
-            <p className="rounded-xl bg-paper p-4 text-sm text-muted">The message appears here after the website is built (step 1).</p>
-          )}
-
-          <h3 className="mt-6 text-sm font-semibold">What happened?</h3>
-          <div className="mt-2">
-            <StatusButtons id={lead.id} status={lead.status} />
-          </div>
-        </section>
-
-        {/* Business details */}
-        <div className="space-y-5">
-          <section className="card space-y-2 p-5 text-sm">
-            <h2 className="mb-2 font-semibold">Business details</h2>
-            {lead.phone ? (
-              <p className="flex items-center gap-2"><Phone className="size-4 text-muted" /> <a href={`tel:${lead.phone}`} className="hover:underline">{lead.phone}</a></p>
-            ) : null}
-            <p>{lead.email ? `✉️ ${lead.email}` : <span className="text-muted">✉️ No email found</span>}</p>
-            <p>
-              {lead.website ? (
-                <>🌐 <a href={lead.website} target="_blank" rel="noopener noreferrer" className="text-brand hover:underline">{lead.domain ?? short(lead.website)}</a></>
-              ) : (
-                <span className="text-muted">🌐 No website</span>
-              )}
-            </p>
-            {lead.address ? <p>📍 {lead.address}</p> : null}
-            {lead.rating != null ? <p>⭐ {lead.rating} · {lead.review_count ?? 0} Google reviews</p> : null}
-            {main?.ownerName ? <p>👤 Owner: {main.ownerName}</p> : Array.isArray(extra.people) && extra.people.length ? <p>👤 {(extra.people as string[]).join(", ")}</p> : null}
-            {extra.about ? <p className="text-xs text-muted">“{String(extra.about).slice(0, 300)}”</p> : null}
-            {lead.status === "contacted" && extra.contactVia !== "dm" ? <p className="rounded-lg bg-paper px-3 py-2 text-xs">Already emailed {when(lead.contacted_at) ?? ""}. A DM a few days later is fine, but don&apos;t send both on the same day.</p> : null}
           </section>
 
-          <section className="card p-5">
-            <h2 className="font-semibold">What&apos;s wrong → how we fix it</h2>
-            <ul className="mt-3 space-y-2.5 text-sm">
-              {pains.length ? (
-                pains.map((s) => (
+          {segment === "weak" && pains.length ? (
+            <section className="card p-5">
+              <h2 className="text-lg font-semibold">What&apos;s wrong with their site</h2>
+              <ul className="mt-3 space-y-2.5 text-sm">
+                {pains.map((s) => (
                   <li key={s.key}>
-                    ⚠️ {s.label}
+                    {s.label}
                     {s.solution ? <span className="block text-xs text-emerald-700">→ {s.solution}</span> : null}
                   </li>
-                ))
-              ) : (
-                <li className="text-muted">No problems recorded.</li>
-              )}
-            </ul>
-            {solutions.length ? (
-              <div className="mt-4 rounded-xl bg-emerald-50 p-3 text-sm">
-                <p className="font-semibold text-emerald-700">What you can offer them</p>
-                <p className="mt-1">{solutions.join(" · ")}</p>
-              </div>
-            ) : null}
-          </section>
+                ))}
+              </ul>
+              <p className="mt-3 text-xs text-muted">Found by a program. Open their site on your phone before you mention any of it.</p>
+            </section>
+          ) : null}
 
-          <section className="card p-5">
-            <h2 className="font-semibold">Why they can pay</h2>
-            <ul className="mt-3 space-y-2 text-sm">
-              {(lead.pay_signals ?? []).map((s) => <li key={s.key}>✅ {s.label}</li>)}
-            </ul>
-          </section>
+          {lead.pay_signals?.length ? (
+            <section className="card p-5">
+              <h2 className="text-lg font-semibold">Why they can pay</h2>
+              <ul className="mt-3 space-y-2 text-sm">
+                {lead.pay_signals.map((s) => (
+                  <li key={s.key}>✅ {s.label}</li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
 
           <Link href={`/admin/lead-engine/leads/${lead.id}`} className="block text-center text-xs text-muted hover:text-brand">
-            Open the full Lead Engine page (email, notes) →
+            Open in the Lead Engine →
           </Link>
         </div>
       </div>

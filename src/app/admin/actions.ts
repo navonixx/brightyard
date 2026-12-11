@@ -256,6 +256,8 @@ export async function saveSampleAction(id: string, _: ActionState, form: FormDat
     .filter(Boolean);
   await updateLead(id, {
     sample: {
+      // Keep what isn't on this form: their logo and color.
+      ...lead.sample,
       headline: str(form, "headline") ?? "",
       subheadline: str(form, "subheadline") ?? "",
       services,

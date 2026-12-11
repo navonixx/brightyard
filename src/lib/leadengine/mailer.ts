@@ -1,4 +1,5 @@
 import "server-only";
+import { STUDIO } from "@/lib/brand";
 import { q } from "./db";
 
 /**
@@ -24,7 +25,7 @@ export async function sendMail(opts: { to: string; subject: string; text: string
   });
   try {
     const info = await transport.sendMail({
-      from: { name: opts.fromName || "Alderwell Creative", address: user },
+      from: { name: opts.fromName || STUDIO.name, address: user },
       to: opts.to,
       subject: opts.subject,
       text: opts.text,
@@ -41,7 +42,8 @@ export async function sendMail(opts: { to: string; subject: string; text: string
 /** Emails sent today (all Lead Engine emails count: first emails + follow-ups). */
 export async function sentToday(): Promise<number> {
   const [row] = await q<{ n: number }>(
-    `SELECT (SELECT count(*) FROM le_leads WHERE contacted_at >= date_trunc('day', now()))
+    `SELECT (SELECT count(*) FROM le_leads WHERE (extra->>'emailAt')::timestamptz >= date_trunc('day', now())
+                OR (NOT extra ? 'emailAt' AND contacted_at >= date_trunc('day', now()) AND email IS NOT NULL AND COALESCE(extra->>'contactVia', 'email') = 'email'))
           + (SELECT count(*) FROM le_leads WHERE (extra->>'lastFollowUp')::timestamptz >= date_trunc('day', now())) AS n`,
   );
   return Number(row?.n ?? 0);
@@ -79,8 +81,8 @@ export async function checkReplies(): Promise<{ checked: number; replied: string
         const from = msg.envelope?.from?.[0]?.address?.toLowerCase();
         if (!from || !byEmail.has(from) || found.has(from)) continue;
         const raw = msg.source?.toString("utf8") ?? "";
-        const body = raw.split(/\r?\n\r?\n/).slice(1).join("\n").replace(/=\r?\n/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-        found.set(from, (msg.envelope?.subject ? `${msg.envelope.subject}: ` : "") + body.slice(0, 280));
+        const body = readableReply(raw);
+        found.set(from, body.slice(0, 280));
       }
     } finally {
       lock.release();
@@ -93,13 +95,34 @@ export async function checkReplies(): Promise<{ checked: number; replied: string
   const stopped: string[] = [];
   for (const [email, snippet] of found) {
     const lead = byEmail.get(email)!;
-    const stop = /\b(unsubscribe|stop|remove me|not interested|no thanks|don'?t (email|contact))\b/i.test(snippet);
+    const stop = saysStop(snippet);
     await q(
-      `UPDATE le_leads SET status = $2, extra = extra || jsonb_build_object('reply', $3::text, 'repliedAt', now()), updated_at = now() WHERE id = $1`,
+      `UPDATE le_leads SET status = $2, extra = extra || jsonb_build_object('reply', $3::text, 'repliedAt', now()) || CASE WHEN $2 = 'lost' THEN jsonb_build_object('optedOutAt', now()) ELSE '{}'::jsonb END, updated_at = now() WHERE id = $1`,
       [lead.id, stop ? "lost" : "replied", snippet],
     );
     if (lead.lead_id) await q("UPDATE leads SET status = $2, updated_at = now() WHERE id = $1 AND status <> 'opted_out'", [lead.lead_id, stop ? "opted_out" : "interested"]);
     (stop ? stopped : replied).push(lead.name);
   }
   return { checked, replied, stopped };
+}
+
+/** The words they typed, without mail headers, MIME boundaries or our own quoted message. */
+export function readableReply(raw: string): string {
+  return raw
+    .split(/\r?\n\r?\n/)
+    .slice(1)
+    .join("\n")
+    .replace(/=\r?\n/g, "")
+    .replace(/^--\S{8,}.*$/gm, "")
+    .replace(/^(Content-[A-Za-z-]+|charset|boundary)\b.*$/gim, "")
+    .split(/\n\s*(?:On .{5,200}wrote:|-{2,}\s*Original Message|From: )/)[0]
+    .replace(/^>.*$/gm, "")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/** Our emails say: just reply "no". So a reply that opens with a plain no counts as a stop. */
+export function saysStop(reply: string): boolean {
+  return /^\W*(no|nope|nah|no thank you|no thanks)\b(?!\s+(problem|worries|website|site|idea))/i.test(reply) || /\b(unsubscribe|stop (emailing|contacting|messaging)|remove me|not interested|no thanks|no thank you|don'?t (email|contact|message))\b/i.test(reply) || /^\W*stop\W*$/i.test(reply);
 }

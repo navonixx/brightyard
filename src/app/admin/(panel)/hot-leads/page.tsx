@@ -1,12 +1,15 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, Globe, Mail, MessageCircle, Phone } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
-import { HOT_PAGE, hotCounts, listHot, STAGES, stageOf, type Stage } from "@/lib/leadengine/dm";
+import { HOT_PAGE, hotCounts, listHot, segmentOf, SOCIAL_CAPS, TABS, todayList, yesFromLeads, type Tab, type TodayRow } from "@/lib/leadengine/hot";
+import { hasSocial, history, nextTouch, type TouchKey } from "@/lib/leadengine/cadence";
+import type { Lead } from "@/lib/leadengine/leads";
 import { STATES } from "@/lib/leadengine/cities";
-import { nicheLabel } from "@/lib/leadengine/niches";
+import { NICHES, nicheLabel } from "@/lib/leadengine/niches";
 import { PageSkeleton } from "@/components/admin/skeleton";
-import { SentMark } from "@/components/admin/hot-leads/dm-box";
+import { ActionButton } from "@/components/admin/ui";
+import { hlImportLoved } from "../../hot-leads-actions";
 
 type SP = Promise<Record<string, string | string[] | undefined>>;
 
@@ -19,123 +22,257 @@ export default function HotLeadsPage({ searchParams }: { searchParams: SP }) {
 }
 
 const str = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
+const day = (t: number | null) => (t ? new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : null);
 
-const PILL: Record<Stage, string> = {
-  todo: "bg-paper text-muted",
-  ready: "bg-sky-100 text-sky-700",
-  sent: "bg-emerald-100 text-emerald-700",
-  nudge: "bg-amber-100 text-amber-800",
-  replied: "bg-brand-soft text-brand",
-  all: "bg-paper text-muted",
+const INTRO: Record<Tab, string> = {
+  today: "Work from the top. Follow-ups come first, then new businesses. Open one, read the message, send it.",
+  yes: "People who said yes or wrote back. Answer these before anything else.",
+  nosite: "Businesses with no website. Ask first, and build the site only after they say yes.",
+  weak: "Businesses whose website has a problem anyone can see. We rebuild it first, then offer to show it.",
+  sent: "Already contacted, no answer yet. Follow-ups show up in Send today on the right day.",
 };
-const PILL_TEXT: Record<Stage, string> = { todo: "New", ready: "Message ready", sent: "", nudge: "Follow-up due", replied: "Replied" , all: "" };
-const day = (v: unknown) => (v ? new Date(String(v)).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : null);
-const ICON: Record<string, string> = { facebook: "Facebook", instagram: "Instagram", linkedin: "LinkedIn" };
 
 async function HotLeads({ searchParams }: { searchParams: SP }) {
   await requireAdmin();
   const sp = await searchParams;
-  const f = { stage: str(sp.stage) || "todo", platform: str(sp.platform), state: str(sp.state), q: str(sp.q).slice(0, 80), page: Number(str(sp.page)) || 1 };
-  const [{ rows, total, page, stage }, counts] = await Promise.all([listHot(f), hotCounts()]);
-  const pages = Math.max(1, Math.ceil(total / HOT_PAGE));
-  const qs = (patch: Record<string, string | number | undefined>) => {
-    const p = new URLSearchParams();
-    for (const [k, v] of Object.entries({ ...f, ...patch })) if (v !== undefined && v !== "" && !(k === "page" && v === 1) && !(k === "stage" && v === "todo")) p.set(k, String(v));
-    const s = p.toString();
-    return s ? `/admin/hot-leads?${s}` : "/admin/hot-leads";
-  };
+  const tab = (Object.keys(TABS).includes(str(sp.tab)) ? str(sp.tab) : "today") as Tab;
+  // Request-time server render: reading the clock here is intended.
+  // eslint-disable-next-line react-hooks/purity
+  const now = Date.now();
+  const [counts, extraYes] = await Promise.all([hotCounts(), yesFromLeads()]);
+  const badge: Record<Tab, number | null> = { today: null, yes: counts.yes + extraYes.length, nosite: counts.nosite, weak: counts.weak, sent: counts.sent };
 
   return (
     <div className="space-y-5">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-wide text-brand">Hot leads</p>
-        <h1 className="font-display text-3xl font-semibold tracking-tight">Message them on social media</h1>
-        <p className="mt-1 max-w-3xl text-sm text-muted">
-          Businesses that can pay, have a real problem with their website and have a Facebook, Instagram or LinkedIn page. Open one, build their website, copy the message and send it from your account. Send about 15 to 25 a day, by hand. Never use bots, they get accounts blocked.
-        </p>
+        <h1 className="font-display text-3xl font-semibold tracking-tight">Hot leads</h1>
+        <p className="mt-1 max-w-3xl text-sm text-muted">{INTRO[tab]}</p>
       </div>
 
-      <div className="flex flex-wrap gap-2">
-        {(Object.keys(STAGES) as Stage[]).map((k) => (
+      <nav className="flex flex-wrap gap-2" aria-label="Hot lead lists">
+        {(Object.keys(TABS) as Tab[]).map((k) => (
           <Link
             key={k}
-            href={qs({ stage: k, page: 1 })}
-            className={`rounded-full border px-4 py-1.5 text-sm font-medium ${stage === k ? "border-brand bg-brand text-white" : "border-line bg-card text-ink hover:border-brand"}`}
+            href={k === "today" ? "/admin/hot-leads" : `/admin/hot-leads?tab=${k}`}
+            aria-current={tab === k ? "page" : undefined}
+            className={`rounded-full border px-4 py-1.5 text-sm font-medium ${
+              tab === k ? "border-brand bg-brand text-white" : k === "yes" && badge.yes ? "border-emerald-500 bg-emerald-50 text-emerald-800" : "border-line bg-card text-ink hover:border-brand"
+            }`}
           >
-            {STAGES[k].label} <span className={stage === k ? "text-white/80" : "text-muted"}>{counts[k].toLocaleString("en-US")}</span>
+            {TABS[k].label}
+            {badge[k] != null ? <span className={`ml-1.5 ${tab === k ? "text-white/80" : "text-muted"}`}>{badge[k].toLocaleString("en-US")}</span> : null}
           </Link>
         ))}
+      </nav>
+
+      {tab === "today" ? <Today now={now} /> : <List tab={tab} sp={sp} now={now} extraYes={tab === "yes" ? extraYes : []} />}
+    </div>
+  );
+}
+
+// ── Send today ─────────────────────────────────────────────────────────
+
+async function Today({ now }: { now: number }) {
+  const { due, fresh, used, cap } = await todayList(now);
+  const meters = [
+    { label: "Email", n: used.email, of: cap },
+    { label: "Facebook", n: used.facebook, of: SOCIAL_CAPS.facebook },
+    { label: "Instagram", n: used.instagram, of: SOCIAL_CAPS.instagram },
+  ];
+  return (
+    <>
+      <div className="grid gap-3 sm:grid-cols-3">
+        {meters.map((m) => (
+          <div key={m.label} className="card px-5 py-4">
+            <p className="text-sm text-muted">{m.label} sent today</p>
+            <p className="mt-1 font-display text-2xl font-semibold tabular-nums">
+              {m.n} <span className="text-base font-normal text-muted">of {m.of}</span>
+            </p>
+            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-line/70">
+              <div className={`h-full rounded-full ${m.n >= m.of ? "bg-danger" : "bg-emerald-500"}`} style={{ width: `${Math.min(100, (m.n / Math.max(1, m.of)) * 100)}%` }} />
+            </div>
+          </div>
+        ))}
       </div>
+      <Group title="Follow-ups due" empty="No follow-ups due today." rows={due} />
+      <Group title="New businesses" empty={used.email >= cap ? "Today's limit is reached. Come back tomorrow." : "No new businesses waiting. Press Start on the Lead Engine to find more."} rows={fresh} />
+    </>
+  );
+}
 
-      <form className="card flex flex-wrap items-end gap-2 p-4" action="/admin/hot-leads">
-        <input type="hidden" name="stage" value={stage} />
-        <input name="q" defaultValue={f.q} placeholder="Search business or city" className="input w-60 py-2" />
-        <select name="platform" defaultValue={f.platform} className="input w-auto py-2" aria-label="Platform">
-          <option value="">All platforms</option>
-          <option value="facebook">Facebook</option>
-          <option value="instagram">Instagram</option>
-          <option value="linkedin">LinkedIn</option>
-        </select>
-        <select name="state" defaultValue={f.state} className="input w-auto py-2" aria-label="State">
-          <option value="">All states</option>
-          {STATES.map((s) => <option key={s} value={s}>{s}</option>)}
-        </select>
-        <button className="btn-primary py-2">Filter</button>
-        <Link href={qs({ q: undefined, platform: undefined, state: undefined, page: 1 })} className="btn-ghost py-2">Reset</Link>
-      </form>
-
+function Group({ title, rows, empty }: { title: string; rows: TodayRow[]; empty: string }) {
+  return (
+    <section>
+      <h2 className="mb-2 font-semibold">
+        {title} {rows.length ? <span className="font-normal text-muted">({rows.length})</span> : null}
+      </h2>
       <div className="card overflow-hidden">
         {rows.length ? (
           <ul className="divide-y divide-line">
-            {rows.map((l, i) => {
-              const st = stageOf(l);
-              const top = l.pain_signals?.find((p) => p.key !== "site_unreachable") ?? l.pain_signals?.[0];
-              const platforms = ["facebook", "instagram", "linkedin"].filter((p) => l.socials?.[p]);
-              return (
-                <li key={l.id} className={`flex items-center gap-3 pr-4 ${l.extra?.dmSentAt ? "border-l-4 border-emerald-500 bg-emerald-50/40" : "border-l-4 border-transparent"}`}>
-                  <Link href={`/admin/hot-leads/${l.id}`} className="flex min-w-0 flex-1 items-center gap-4 py-3.5 pl-4 hover:bg-brand-soft/40">
-                    <span className="w-8 shrink-0 text-right text-xs tabular-nums text-muted">{(page - 1) * HOT_PAGE + i + 1}</span>
-                    <span className="min-w-0 flex-1">
-                      <span className="flex flex-wrap items-center gap-2">
-                        <span className="truncate font-semibold">{l.name}</span>
-                        {PILL_TEXT[st] ? <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${PILL[st]}`}>{PILL_TEXT[st]}</span> : null}
-                        {l.lead_id && st === "todo" ? <span className="rounded-full bg-sky-50 px-2 py-0.5 text-[11px] text-sky-700">Website built</span> : null}
-                        {l.status === "contacted" && l.extra?.contactVia !== "dm" ? <span className="rounded-full bg-paper px-2 py-0.5 text-[11px] text-muted">Emailed</span> : null}
-                      </span>
-                      <span className="block truncate text-xs text-muted">
-                        {[l.kind === "business" ? nicheLabel(l.niche) : l.category, [l.city, l.state].filter(Boolean).join(", ")].filter(Boolean).join(" · ")}
-                        {top ? ` · ⚠️ ${top.label}` : ""}
-                      </span>
-                    </span>
-                    <span className="hidden shrink-0 gap-1 sm:flex">
-                      {platforms.map((p) => (
-                        <span key={p} className="rounded-md border border-line px-2 py-0.5 text-[11px] text-muted">{ICON[p]}</span>
-                      ))}
-                    </span>
-                    <span className="hidden w-28 shrink-0 text-right text-xs text-muted md:block">
-                      pay <strong className="text-emerald-600">{l.pay_score}</strong> · pain <strong className="text-pink-600">{l.pain_score}</strong>
-                    </span>
-                    <ChevronRight className="size-4 shrink-0 text-muted" />
-                  </Link>
-                  <SentMark id={l.id} sentAt={day(l.extra?.dmSentAt)} sentVia={(l.extra?.dmVia as string) ?? null} platforms={platforms} />
-                </li>
-              );
+            {rows.map((r) => (
+              <Row key={r.lead.id} lead={r.lead} action={r.touch.label} actionKey={r.touch.key} step={`${r.touch.n} of ${r.touch.of}`} />
+            ))}
+          </ul>
+        ) : (
+          <p className="p-6 text-center text-sm text-muted">{empty}</p>
+        )}
+      </div>
+    </section>
+  );
+}
+
+// ── Lists ──────────────────────────────────────────────────────────────
+
+async function List({ tab, sp, now, extraYes }: { tab: Exclude<Tab, "today">; sp: Awaited<SP>; now: number; extraYes: Awaited<ReturnType<typeof yesFromLeads>> }) {
+  const f = { tab, channel: str(sp.channel), state: str(sp.state), niche: str(sp.niche), q: str(sp.q).slice(0, 80), page: Number(str(sp.page)) || 1 };
+  const { rows, total, page } = await listHot(f);
+  const pages = Math.max(1, Math.ceil(total / HOT_PAGE));
+  const href = (n: number) => {
+    const p = new URLSearchParams();
+    for (const [k, v] of Object.entries({ ...f, page: n })) if (v && !(k === "page" && v === 1)) p.set(k, String(v));
+    return `/admin/hot-leads?${p}`;
+  };
+  return (
+    <>
+      {tab !== "yes" ? (
+        <form className="card flex flex-wrap items-end gap-2 p-4" action="/admin/hot-leads">
+          <input type="hidden" name="tab" value={tab} />
+          <input name="q" defaultValue={f.q} placeholder="Search business or city" aria-label="Search" className="input w-52 py-2" />
+          <select name="niche" defaultValue={f.niche} className="input w-auto py-2" aria-label="Business type">
+            <option value="">All business types</option>
+            {NICHES.map((n) => (
+              <option key={n.key} value={n.key}>
+                {n.label}
+              </option>
+            ))}
+          </select>
+          <select name="channel" defaultValue={f.channel} className="input w-auto py-2" aria-label="How to reach them">
+            <option value="">Any contact</option>
+            <option value="email">Has email</option>
+            <option value="facebook">Facebook</option>
+            <option value="instagram">Instagram</option>
+            <option value="linkedin">LinkedIn</option>
+            {tab === "nosite" ? <option value="loved">Good Google reviews</option> : null}
+          </select>
+          <select name="state" defaultValue={f.state} className="input w-auto py-2" aria-label="State">
+            <option value="">All states</option>
+            {STATES.map((s) => (
+              <option key={s} value={s}>
+                {s}
+              </option>
+            ))}
+          </select>
+          <button className="btn-primary py-2">Filter</button>
+          <Link href={`/admin/hot-leads?tab=${tab}`} className="btn-ghost py-2">
+            Reset
+          </Link>
+        </form>
+      ) : null}
+
+      {tab === "nosite" ? (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-brand-soft/60 px-5 py-3 text-sm">
+          <p>Business Finder also has businesses with good Google reviews and no website. Add them to this list.</p>
+          <ActionButton action={hlImportLoved} className="btn-ghost" pendingText="Adding…">
+            Add from Google
+          </ActionButton>
+        </div>
+      ) : null}
+
+      <div className="card overflow-hidden">
+        {rows.length || extraYes.length ? (
+          <ul className="divide-y divide-line">
+            {extraYes.map((m) => (
+              <li key={m.id}>
+                <Link href={`/admin/leads/${m.id}`} className="flex items-center gap-4 bg-emerald-50/60 px-5 py-3.5 hover:bg-emerald-50">
+                  <span className="min-w-0 flex-1">
+                    <span className="font-semibold">{m.business_name}</span>
+                    <span className="block truncate text-xs text-muted">{[[m.city, m.state].filter(Boolean).join(", "), m.email, m.phone].filter(Boolean).join(" · ")}</span>
+                  </span>
+                  <span className="text-sm font-semibold text-emerald-700">{m.offer_amount ? `Wants it for $${m.offer_amount}` : "Interested"}</span>
+                  <ChevronRight className="size-4 text-muted" />
+                </Link>
+              </li>
+            ))}
+            {rows.map((l) => {
+              const t = nextTouch(l, now);
+              const result = l.extra?.claimAmount ? `Wants it for $${l.extra.claimAmount}` : l.status === "won" ? "Won" : l.status === "replied" ? "Replied" : null;
+              const plan = t ? `${t.label}${t.due <= now ? " today" : ` on ${day(t.due)}`}` : "Plan finished";
+              return <Row key={l.id} lead={l} action={tab === "yes" ? result : tab === "sent" ? plan : null} actionKey={tab === "sent" ? t?.key : undefined} won={tab === "yes"} />;
             })}
           </ul>
         ) : (
-          <p className="p-10 text-center text-sm text-muted">
-            {stage === "todo" ? "No hot leads with social media yet. Press Start on the Lead Engine and they show up here." : "Nothing here right now."}
-          </p>
+          <p className="p-10 text-center text-sm text-muted">{tab === "yes" ? "Nobody yet. The first yes shows up here, and you get an email the moment it happens." : "Nothing here right now."}</p>
         )}
       </div>
 
       {pages > 1 ? (
         <div className="flex items-center justify-center gap-2 text-sm">
-          {page > 1 ? <Link href={qs({ page: page - 1 })} className="btn-ghost">← Prev</Link> : null}
-          <span className="text-muted">Page {page} of {pages.toLocaleString("en-US")} · {total.toLocaleString("en-US")} businesses</span>
-          {page < pages ? <Link href={qs({ page: page + 1 })} className="btn-ghost">Next →</Link> : null}
+          {page > 1 ? (
+            <Link href={href(page - 1)} className="btn-ghost">
+              ← Prev
+            </Link>
+          ) : null}
+          <span className="text-muted">
+            Page {page} of {pages.toLocaleString("en-US")} · {total.toLocaleString("en-US")} businesses
+          </span>
+          {page < pages ? (
+            <Link href={href(page + 1)} className="btn-ghost">
+              Next →
+            </Link>
+          ) : null}
         </div>
       ) : null}
-    </div>
+    </>
+  );
+}
+
+const ICON: Record<TouchKey, typeof Mail> = { email: Mail, emailFollow: Mail, emailLast: Mail, social: MessageCircle, socialFollow: MessageCircle, call: Phone };
+
+function Row({ lead: l, action, actionKey, step, won }: { lead: Lead; action: string | null; actionKey?: TouchKey; step?: string; won?: boolean }) {
+  const seg = segmentOf(l);
+  const loved = l.rating != null && l.rating >= 4.3 && (l.review_count ?? 0) >= 10;
+  const top = seg === "weak" ? l.pain_signals?.find((p) => ["not_mobile", "stale", "site_broken", "no_https"].includes(p.key)) : null;
+  const h = history(l);
+  const via = String(l.extra?.dmVia ?? "message");
+  const marks = [h.email ? `Email ${day(h.email)}` : null, l.extra?.dmSentAt ? `${via[0].toUpperCase()}${via.slice(1)} ${day(h.social)}` : null].filter(Boolean);
+  const Icon = actionKey ? ICON[actionKey] : null;
+  return (
+    <li className={marks.length ? "bg-emerald-50/30" : undefined}>
+      <Link href={`/admin/hot-leads/${l.id}`} className="flex items-center gap-4 px-5 py-3.5 hover:bg-brand-soft/40">
+        <span className="min-w-0 flex-1">
+          <span className="flex flex-wrap items-center gap-2">
+            <span className="truncate font-semibold">{l.name}</span>
+            <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${seg === "nosite" ? "bg-sky-100 text-sky-800" : "bg-amber-100 text-amber-900"}`}>{seg === "nosite" ? "No website" : "Weak website"}</span>
+            {loved ? (
+              <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">
+                ★ {l.rating} · {l.review_count}
+              </span>
+            ) : null}
+            {marks.map((m) => (
+              <span key={m} className="rounded-full bg-emerald-600 px-2 py-0.5 text-[11px] font-semibold text-white">
+                ✓ {m}
+              </span>
+            ))}
+          </span>
+          <span className="mt-0.5 block truncate text-xs text-muted">
+            {[nicheLabel(l.niche), [l.city, l.state].filter(Boolean).join(", "), top?.label].filter(Boolean).join(" · ")}
+          </span>
+        </span>
+        <span className="hidden shrink-0 items-center gap-2 text-muted sm:flex">
+          {l.email ? <Mail className="size-4" aria-label="Has email" /> : null}
+          {hasSocial(l) ? <MessageCircle className="size-4" aria-label="Has social media" /> : null}
+          {l.phone ? <Phone className="size-4" aria-label="Has phone" /> : null}
+          {l.website ? <Globe className="size-4" aria-label="Has website" /> : null}
+        </span>
+        {action ? (
+          <span className={`hidden shrink-0 items-center gap-1.5 text-sm font-medium md:flex ${won ? "text-emerald-700" : "text-brand"}`}>
+            {Icon ? <Icon className="size-4" /> : null}
+            {action}
+            {step ? <span className="text-xs font-normal text-muted">{step}</span> : null}
+          </span>
+        ) : null}
+        <ChevronRight className="size-4 shrink-0 text-muted" />
+      </Link>
+    </li>
   );
 }

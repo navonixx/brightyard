@@ -25,7 +25,7 @@ const INTEGRATIONS = [
   { label: "Public site URL", keys: ["NEXT_PUBLIC_SITE_URL"], fallback: "Preview links will point to localhost." },
 ];
 
-const SENDER_NAMES = ["Ethan from Alderwell Creative", "Ethan | Alderwell Creative", "Ethan Alderwell"];
+const SENDER_NAMES = ["Ethan from NavoNixx", "Ethan"];
 const SENDER_EMAILS = ["alderwellcreative@gmail.com"];
 const GOALS = ["100", "200", "300", "500", "1000"];
 
@@ -84,7 +84,7 @@ async function Settings() {
               label="Sender name"
               options={suggestions(SENDER_NAMES, settings.senderName)}
               defaultValue={settings.senderName || SENDER_NAMES[0]}
-              placeholder="e.g. Ethan from Alderwell Creative"
+              placeholder="e.g. Ethan from NavoNixx"
             />
             <ComboField
               name="senderEmail"

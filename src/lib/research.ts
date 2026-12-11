@@ -6,6 +6,8 @@ export type SiteResearch = {
   text: string;
   emails: string[];
   builder: string | null;
+  /** Raw pages, for finding their logo and photos. */
+  html: { url: string; html: string }[];
 };
 
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36";
@@ -81,7 +83,9 @@ export function detectBuilder(html: string): string | null {
 
 /** Reads a business's homepage plus up to three about/contact/services pages. */
 export async function researchSite(rawUrl: string): Promise<SiteResearch | null> {
-  const home = assertPublicUrl(rawUrl);
+  let home = assertPublicUrl(rawUrl);
+  // Map listings often point at an inner page: start from the real home page when there is one.
+  if (/^\/(contact|about|home|index|services|main)\b[^/]*\/?$/i.test(home.pathname)) home = new URL("/", home);
   const html = await fetchHtml(home.toString());
   if (!html) return null;
 
@@ -99,7 +103,21 @@ export async function researchSite(rawUrl: string): Promise<SiteResearch | null>
     if (links.size >= 3) break;
   }
 
-  const extra = (await Promise.all([...links].map((link) => fetchHtml(link)))).filter((page): page is string => Boolean(page));
+  // A gallery page is read only for its photos.
+  const gallery = [...html.matchAll(/href=["']([^"'#]+)["']/gi)].map(([, href]) => href).find((href) => /gallery|portfolio|projects|our-work|photos/i.test(href));
+  let galleryUrl: string | null = null;
+  try {
+    const u = gallery ? new URL(gallery, home) : null;
+    if (u && u.hostname === home.hostname && !links.has(u.origin + u.pathname)) galleryUrl = u.origin + u.pathname;
+  } catch {
+    /* ignore */
+  }
+  const [extraPages, galleryHtml] = await Promise.all([
+    Promise.all([...links].map(async (link) => ({ url: link, html: await fetchHtml(link) }))),
+    galleryUrl ? fetchHtml(galleryUrl) : null,
+  ]);
+  const read = extraPages.filter((p): p is { url: string; html: string } => Boolean(p.html));
+  const extra = read.map((p) => p.html);
   const all = [html, ...extra];
   const text = all
     .map(toText)
@@ -112,5 +130,6 @@ export async function researchSite(rawUrl: string): Promise<SiteResearch | null>
     text,
     emails: [...new Set(all.flatMap(findEmails))].slice(0, 8),
     builder: detectBuilder(html),
+    html: [{ url: home.toString(), html }, ...(galleryUrl && galleryHtml ? [{ url: galleryUrl, html: galleryHtml }] : []), ...read],
   };
 }

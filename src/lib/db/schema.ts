@@ -39,9 +39,15 @@ export type SampleContent = {
   about: string;
   cta: string;
   serviceArea: string;
+  /** Taken from the business's own website: their logo and their main color. */
+  logoUrl?: string | null;
+  /** The logo is light and needs a dark background behind it. */
+  logoIsLight?: boolean;
+  accent?: string | null;
 };
 
-export type LeadImage = { url: string; alt: string };
+/** `own` = the business's own photo (from their website, or sent by them). */
+export type LeadImage = { url: string; alt: string; own?: boolean };
 
 export const leads = pgTable("leads", {
   id: text("id").primaryKey(),

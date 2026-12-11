@@ -20,3 +20,18 @@ export async function notify(text: string): Promise<void> {
     console.error("Telegram notify failed", error);
   }
 }
+
+/**
+ * An alert the owner must not miss (someone said yes): an email to the studio's own inbox, plus
+ * Telegram when it is set up. Never throws — the prospect's click must succeed either way.
+ */
+export async function alertOwner(subject: string, text: string): Promise<void> {
+  await Promise.all([
+    notify(`${subject}\n${text}`),
+    (async () => {
+      const { mailReady, sendMail } = await import("@/lib/leadengine/mailer");
+      if (!mailReady()) return;
+      await sendMail({ to: process.env.ALERT_EMAIL || process.env.GMAIL_USER!, subject, text, fromName: "Lead alert" });
+    })().catch((error) => console.error("Owner alert email failed", error)),
+  ]);
+}

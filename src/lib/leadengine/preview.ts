@@ -11,7 +11,7 @@ import { sendToLeads } from "./promote";
  * builds its free website preview with the app's existing builders — a redesign from their
  * current site when it can be read, otherwise fresh homepage copy. Returns the preview link.
  */
-export async function buildPreview(id: number): Promise<{ ok: boolean; message: string; url?: string; leadId?: string }> {
+export async function buildPreview(id: number, rebuild = false): Promise<{ ok: boolean; message: string; url?: string; leadId?: string }> {
   let le = await getLead(id);
   if (!le) return { ok: false, message: "Lead not found." };
   if (!le.lead_id) {
@@ -23,7 +23,7 @@ export async function buildPreview(id: number): Promise<{ ok: boolean; message: 
   if (!leadId || !main) return { ok: false, message: "Couldn't add this lead to Leads." };
 
   const url = `${previewBase()}/p/${main.token}`;
-  if (main.sample) return { ok: true, message: "Preview is ready.", url, leadId };
+  if (main.sample && !rebuild) return { ok: true, message: "Preview is ready.", url, leadId };
 
   if (main.website) {
     const built = await autoBuildLead(leadId).catch(() => ({ ok: false, message: "" }));

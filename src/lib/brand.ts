@@ -35,3 +35,14 @@ export function previewBase(): string {
 }
 
 export const previewLink = (token: string) => `${previewBase()}/p/${token}`;
+
+/** The studio name prospects see: in outreach messages and on their preview page. */
+export const STUDIO = { name: "NavoNixx", url: "https://www.navonixx.com", mark: "/brand/navonixx-mark-96.png" } as const;
+
+/** "Ethan | Alderwell Creative" → "Ethan": the first name used in messages. */
+export function senderFirstName(senderName: string): string {
+  return senderName.split(/\s*[|,]\s*|\s+from\s+/i)[0].trim().split(/\s+/)[0] || "Ethan";
+}
+
+/** The From name on outreach email, e.g. "Ethan from NavoNixx". */
+export const senderFromName = (senderName: string) => `${senderFirstName(senderName)} from ${STUDIO.name}`;

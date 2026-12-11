@@ -90,12 +90,16 @@ function leadFacts(lead: Lead): string {
     .join("\n");
 }
 
+export type AiImage = { base64: string; mediaType: "image/jpeg" | "image/png" | "image/webp" };
+
 /** Structured JSON from whichever provider is configured; null when unavailable or refused. */
 export async function parse<T extends z.ZodObject>(
   schema: T,
   name: string,
   system: string,
   prompt: string,
+  images: AiImage[] = [],
+  effort: "low" | "medium" = "low",
 ): Promise<z.infer<T> | null> {
   const provider = aiProvider();
 
@@ -106,9 +110,19 @@ export async function parse<T extends z.ZodObject>(
       max_tokens: 16000,
       betas: ["server-side-fallback-2026-07-01"],
       fallbacks: "default",
-      output_config: { effort: "low", format: betaZodOutputFormat(schema) },
+      output_config: { effort, format: betaZodOutputFormat(schema) },
       system,
-      messages: [{ role: "user", content: prompt }],
+      messages: [
+        {
+          role: "user",
+          content: images.length
+            ? [
+                ...images.map((i) => ({ type: "image" as const, source: { type: "base64" as const, media_type: i.mediaType, data: i.base64 } })),
+                { type: "text" as const, text: prompt },
+              ]
+            : prompt,
+        },
+      ],
     });
     if (response.stop_reason === "refusal" || !response.parsed_output) return null;
     return response.parsed_output as z.infer<T>;
@@ -116,11 +130,21 @@ export async function parse<T extends z.ZodObject>(
 
   if (provider === "openai") {
     openai ??= new OpenAI();
-    const reasoning = /^(gpt-5|gpt-6|o\d)/.test(OPENAI_MODEL) ? { reasoning: { effort: "low" as const } } : {};
+    const reasoning = /^(gpt-5|gpt-6|o\d)/.test(OPENAI_MODEL) ? { reasoning: { effort } } : {};
     const response = await openai.responses.parse({
       model: OPENAI_MODEL,
       instructions: system,
-      input: prompt,
+      input: images.length
+        ? [
+            {
+              role: "user" as const,
+              content: [
+                ...images.map((i) => ({ type: "input_image" as const, detail: "low" as const, image_url: `data:${i.mediaType};base64,${i.base64}` })),
+                { type: "input_text" as const, text: prompt },
+              ],
+            },
+          ]
+        : prompt,
       text: { format: zodTextFormat(schema, name) },
       ...reasoning,
     });
@@ -198,7 +222,7 @@ const BuildSchema = z.object({
   hook: z.string().describe("The single most distinctive true thing on their site, ideally their own phrase quoted"),
   weakness: z.string().describe("One honest content-based weakness of their current site, one sentence"),
   theme: z.enum(["fresh", "clean", "airy", "workshop", "blue", "warm", "editorial", "noir", "bold"]),
-  photos: z.array(z.string()).describe("Exactly 4 photo keys from the library; the first is the hero"),
+  photos: z.array(z.string()).describe("0 to 4 photo keys from the library that truly show this kind of business; [] when none do"),
   sample: SampleSchema,
   emailSubject: z.string(),
   emailBody: z.string(),
@@ -232,7 +256,7 @@ Write as the business ("we", or "I" if it is clearly a one-person company) speak
 PART 3 — look
 theme: pick the best fit.
 ${THEME_GUIDE}
-photos: pick exactly 4 keys from the photo library that match their real services; the first is the hero.
+photos: pick up to 4 keys from the photo library, only ones that clearly show what this business does. Return [] when none fit (the library is mostly lawns, painting, cleaning, cafés, salons and gyms). A wrong photo is much worse than none.
 
 PART 4 — the email
 ${EMAIL_SYSTEM_PROMPT}

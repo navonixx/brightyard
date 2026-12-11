@@ -1,3 +1,4 @@
+import { STUDIO } from "@/lib/brand";
 import type { Lead } from "./leads";
 import type { Sender } from "./outreach";
 
@@ -23,7 +24,7 @@ export function replyTemplates(lead: Lead, preview: string | null, me: Sender): 
     },
     {
       when: "“Who are you?” / “Is this a scam?”",
-      text: ["Fair to ask! I'm with Alderwell Creative, a small studio that builds websites and marketing for local businesses.", `I noticed ${top}, so I made a preview first instead of asking you to pay for anything: ${link}`, "Nothing is charged unless you decide you want it live — no card needed.", footer(me)].join("\n"),
+      text: [`Fair to ask. I'm with ${STUDIO.name}, a small studio that builds websites and marketing for local businesses: ${STUDIO.url}`, `I noticed ${top}, so I made a preview first instead of asking you to pay for anything: ${link}`, "Nothing is charged unless you decide you want it live — no card needed.", footer(me)].join("\n"),
     },
     {
       when: "“We already have someone” / “We're happy with our site”",
@@ -38,17 +39,4 @@ export function replyTemplates(lead: Lead, preview: string | null, me: Sender): 
       text: ["Understood — I won't contact you again. Sorry for the interruption, and all the best.", footer(me)].join("\n"),
     },
   ];
-}
-
-/** Short follow-ups for leads that haven't replied (day 3 and day 7). */
-export function followUpDraft(lead: Lead, step: 1 | 2, me: Sender): { subject: string; body: string } {
-  const top = lead.pain_signals?.[0]?.label?.toLowerCase().replace(/\s*—.*$/, "") ?? "a few things on your website";
-  const body =
-    step === 1
-      ? ["Hi,", "", `Just bumping this up in case it got buried — happy to send over the quick idea for ${lead.name}. Want me to?`]
-      : ["Hi,", "", `Last note from me. If fixing ${top} is ever on your list, just reply and I'll send the idea over.`, "If not, no worries at all — I won't follow up again."];
-  return {
-    subject: `Re: ${lead.name}`,
-    body: [...body, "", "Thanks,", me.name || "[your name]", "", me.address || "[your postal address]", "If you'd rather not hear from me, just reply “no”."].join("\n"),
-  };
 }

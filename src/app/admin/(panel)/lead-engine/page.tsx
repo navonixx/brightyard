@@ -10,7 +10,7 @@ import { LeRunner } from "@/components/admin/lead-engine/runner";
 import { leStep } from "../../lead-engine-actions";
 import { getSettings } from "@/lib/data";
 import { followUpsDue } from "@/lib/leadengine/followups";
-import { followUpDraft } from "@/lib/leadengine/replies";
+import { followEmail } from "@/lib/leadengine/pitch";
 import { LeFollowUps, type FollowUpItem } from "@/components/admin/lead-engine/replies";
 
 // Every engine step (one search, or a batch of website checks) runs inside this page's server action.
@@ -42,13 +42,12 @@ async function Dashboard({ searchParams }: { searchParams: SP }) {
     followUpsDue(),
     getSettings(),
   ]);
-  const me = { name: settings.senderName, company: "Alderwell Creative", site: "", address: settings.businessAddress };
   // Request-time server render: reading the clock here is intended.
   // eslint-disable-next-line react-hooks/purity
   const now = Date.now();
   const days = (d: unknown) => Math.max(1, Math.round((now - new Date(String(d)).getTime()) / 86_400_000));
   const followUps: FollowUpItem[] = due.map((l) => {
-    const d = followUpDraft(l, l.step, me);
+    const d = followEmail(l, l.step, settings);
     return { id: l.id, name: l.name, email: l.email!, step: l.step, subject: d.subject, body: d.body, sentAgo: `${days(l.contacted_at)} days ago` };
   });
 

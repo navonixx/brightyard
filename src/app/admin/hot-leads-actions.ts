@@ -4,43 +4,70 @@ import { refresh } from "next/cache";
 import { requireAdmin } from "@/lib/auth";
 import { q } from "@/lib/leadengine/db";
 import type { ActionState } from "./actions";
+import { leSendFollowUp, leSendOne } from "./lead-engine-actions";
 
-/** Builds the free website for a hot lead (copies it into Leads first if needed). */
-export async function hlBuild(id: number): Promise<ActionState> {
+/**
+ * Checks how their current site looks before we spend a minute rebuilding it. A site that already
+ * looks good is not worth pitching: it drops out of the list and nothing is built.
+ */
+export async function hlCheckLook(id: number): Promise<{ ok: boolean; score: number | null; message: string }> {
   await requireAdmin();
-  const { buildPreview } = await import("@/lib/leadengine/preview");
-  const r = await buildPreview(Number(id));
-  return { ok: r.ok, message: r.message };
+  const { checkLook } = await import("@/lib/leadengine/look");
+  const r = await checkLook(Number(id));
+  refresh();
+  return r;
 }
 
-/** Writes a new DM (and its follow-up) for the lead. */
-export async function hlWriteDm(id: number): Promise<ActionState> {
+/** Builds the free website for a hot lead (copies it into Leads first if needed). */
+export async function hlBuild(id: number, rebuild = false): Promise<ActionState> {
   await requireAdmin();
-  const { writeDm } = await import("@/lib/leadengine/dm");
-  const r = await writeDm(Number(id));
+  const { buildPreview } = await import("@/lib/leadengine/preview");
+  const r = await buildPreview(Number(id), rebuild);
   refresh();
   return { ok: r.ok, message: r.message };
 }
 
-export async function hlSaveDm(id: number, text: string): Promise<ActionState> {
+/** Writes every message for the lead: email, DM, follow-ups and the answer to a yes. */
+export async function hlWrite(id: number): Promise<ActionState> {
   await requireAdmin();
+  const { writePitch } = await import("@/lib/leadengine/pitch");
+  const r = await writePitch(Number(id));
+  refresh();
+  return { ok: r.ok, message: r.message };
+}
+
+/** Keeps an edited message. */
+export async function hlSave(id: number, field: string, text: string): Promise<ActionState> {
+  await requireAdmin();
+  if (!["subject", "email", "dm", "followEmail", "followDm", "yes"].includes(field)) return { message: "Not allowed." };
   if (!text.trim()) return { message: "The message is empty." };
-  await q(`UPDATE le_leads SET updated_at = now(), extra = extra || jsonb_build_object('dm', $2::text) WHERE id = $1`, [Number(id), text.slice(0, 3000)]);
+  await q(
+    `UPDATE le_leads SET updated_at = now(), extra = jsonb_set(extra, ARRAY['pitch', $2::text], to_jsonb($3::text)) WHERE id = $1 AND extra ? 'pitch'`,
+    [Number(id), field, text.slice(0, 4000)],
+  );
   return { ok: true, message: "Saved." };
 }
 
-export async function hlMarkSent(id: number, via: string, text: string): Promise<ActionState> {
+/** Sends the first email, or a follow-up, from the studio Gmail. */
+export async function hlSendEmail(id: number, kind: "first" | "follow", subject: string, body: string): Promise<ActionState> {
+  await requireAdmin();
+  const r = kind === "first" ? await leSendOne(Number(id), subject, body) : await leSendFollowUp(Number(id), body);
+  refresh();
+  return { ok: r.ok, message: r.message };
+}
+
+export async function hlMarkSent(id: number, via: string): Promise<ActionState> {
   await requireAdmin();
   if (!["facebook", "instagram", "linkedin", "other"].includes(via)) return { message: "Unknown platform." };
-  const { markDmSent } = await import("@/lib/leadengine/dm");
-  await markDmSent(Number(id), via, text.trim() ? text.slice(0, 3000) : undefined);
+  const { markDmSent } = await import("@/lib/leadengine/hot");
+  await markDmSent(Number(id), via);
   refresh();
-  return { ok: true, message: "Marked as sent. The follow-up shows up here in 3 days." };
+  return { ok: true, message: "Marked as sent." };
 }
 
 export async function hlUndoSent(id: number): Promise<ActionState> {
   await requireAdmin();
-  const { undoDmSent } = await import("@/lib/leadengine/dm");
+  const { undoDmSent } = await import("@/lib/leadengine/hot");
   await undoDmSent(Number(id));
   refresh();
   return { ok: true, message: "Undone." };
@@ -48,10 +75,37 @@ export async function hlUndoSent(id: number): Promise<ActionState> {
 
 export async function hlFollowUpSent(id: number): Promise<ActionState> {
   await requireAdmin();
-  const { markDmFollowUp } = await import("@/lib/leadengine/dm");
+  const { markDmFollowUp } = await import("@/lib/leadengine/hot");
   await markDmFollowUp(Number(id));
   refresh();
-  return { ok: true, message: "Follow-up marked as sent." };
+  return { ok: true, message: "Marked as sent." };
+}
+
+export async function hlCalled(id: number): Promise<ActionState> {
+  await requireAdmin();
+  const { markCalled } = await import("@/lib/leadengine/hot");
+  await markCalled(Number(id));
+  refresh();
+  return { ok: true, message: "Call saved." };
+}
+
+export async function hlImportLoved(): Promise<ActionState> {
+  await requireAdmin();
+  const { importLovedFromGoogle } = await import("@/lib/leadengine/hot");
+  const r = await importLovedFromGoogle();
+  refresh();
+  return { ok: true, message: r.added + r.merged ? `${r.added} new, ${r.merged} matched to businesses you already had.` : "Nothing new to add." };
+}
+
+/** The lead turned out to have a website: it leaves the "No website" list. */
+export async function hlHasSite(id: number, url: string): Promise<ActionState> {
+  await requireAdmin();
+  const { domainOf, isRealSite } = await import("@/lib/leadengine/web");
+  const clean = /^https?:\/\//i.test(url.trim()) ? url.trim() : `https://${url.trim()}`;
+  if (!/^https?:\/\/[^\s/]+\.[a-z]{2,}/i.test(clean) || !isRealSite(clean)) return { message: "That doesn't look like a website address." };
+  await q("UPDATE le_leads SET website = $2, domain = $3, enrich_status = 'pending', updated_at = now() WHERE id = $1", [Number(id), clean.slice(0, 300), domainOf(clean)]);
+  refresh();
+  return { ok: true, message: "Saved. The Lead Engine will check that site next time it runs." };
 }
 
 export async function hlSetStatus(id: number, status: string): Promise<ActionState> {

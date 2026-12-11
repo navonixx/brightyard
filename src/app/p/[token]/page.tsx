@@ -1,13 +1,25 @@
+import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
-import { SiteTemplate, THEMES, type ThemeKey } from "@/components/site-template";
+import { ClientSite } from "@/components/client-site/client-site";
 import { getLeadByToken } from "@/lib/data";
 import { templateSample } from "@/lib/templates";
-import { TRADE_FALLBACK } from "@/lib/photos";
-import { BRAND } from "@/lib/brand";
+import { BRAND, STUDIO } from "@/lib/brand";
 import { PreviewChrome } from "./preview-chrome";
+
+/** What a chat app shows under the link: their name and their photo, not ours. */
+export async function generateMetadata({ params }: PageProps<"/p/[token]">): Promise<Metadata> {
+  const { token } = await params;
+  await connection();
+  const lead = await getLeadByToken(token);
+  if (!lead || lead.status === "opted_out") return {};
+  const title = `A new website for ${lead.businessName}`;
+  const description = lead.sample?.subheadline ?? `A preview made by ${STUDIO.name}`;
+  const photo = lead.images.find((i) => i.own)?.url;
+  return { title, description, openGraph: { title, description, siteName: STUDIO.name, images: photo ? [photo] : [] }, twitter: { card: "summary_large_image", title, description, images: photo ? [photo] : [] } };
+}
 
 export default function PreviewPage({ params }: PageProps<"/p/[token]">) {
   return (
@@ -34,26 +46,11 @@ async function Preview({ params }: { params: PageProps<"/p/[token]">["params"] }
     );
   }
 
-  const sample = lead.sample ?? templateSample(lead);
-  // Until real photos are uploaded, show a fitting sample photo so the preview never looks empty.
-  const images = lead.images.length ? lead.images : [TRADE_FALLBACK[lead.trade]];
-  const theme = lead.theme && lead.theme in THEMES ? (lead.theme as ThemeKey) : undefined;
-  // Only real websites count as a "current site" to compare against (not social profiles).
-  const currentSite =
-    lead.website && !/facebook.com|instagram.com|yelp.com/i.test(lead.website)
-      ? lead.website.startsWith("http") ? lead.website : `https://${lead.website}`
-      : null;
-
   return (
-    <div style={{ "--site-top": "2.75rem" } as CSSProperties} className="pb-28">
-      <PreviewChrome
-        token={lead.token}
-        businessName={lead.businessName}
-        claimed={lead.status === "interested" || lead.status === "won"}
-        prices={BRAND.suggestedPrices}
-        currentSite={currentSite}
-      />
-      <SiteTemplate data={{ ...lead, sample, images, theme }} />
+    <div style={{ "--site-top": "2.75rem" } as CSSProperties}>
+      <PreviewChrome token={lead.token} businessName={lead.businessName} claimed={lead.status === "interested" || lead.status === "won"} prices={BRAND.suggestedPrices}>
+        <ClientSite lead={lead} sample={lead.sample ?? templateSample(lead)} />
+      </PreviewChrome>
     </div>
   );
 }

@@ -6,7 +6,9 @@ import { requireAdmin } from "@/lib/auth";
 import { getSettings } from "@/lib/data";
 import { getLead } from "@/lib/leadengine/leads";
 import { one } from "@/lib/leadengine/db";
-import { describe, draftEmail } from "@/lib/leadengine/outreach";
+import { describe } from "@/lib/leadengine/outreach";
+import { batchEmail } from "@/lib/leadengine/pitch";
+import { senderFirstName, STUDIO } from "@/lib/brand";
 import { SOURCES, type SourceId } from "@/lib/leadengine/sources/meta";
 import { ActionButton } from "@/components/admin/ui";
 import { PageSkeleton } from "@/components/admin/skeleton";
@@ -37,14 +39,9 @@ async function LeadDetail({ params }: { params: Promise<{ id: string }> }) {
   if (!lead) notFound();
   const settings = await getSettings();
   const sentToday = Number((await one<{ n: number }>("SELECT count(*)::int n FROM le_leads WHERE contacted_at >= date_trunc('day', now())"))?.n ?? 0);
-  const draft = draftEmail(lead, {
-    name: settings.senderName,
-    company: "Alderwell Creative",
-    site: (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/^https?:\/\//, ""),
-    address: settings.businessAddress,
-  });
+  const draft = batchEmail(lead, settings);
   const previewUrl = await previewUrlFor(lead.lead_id);
-  const me = { name: settings.senderName, company: "Alderwell Creative", site: "", address: settings.businessAddress };
+  const me = { name: senderFirstName(settings.senderName), company: STUDIO.name, site: "", address: settings.businessAddress };
   const replies = replyTemplates(lead, previewUrl, me);
   const build = leBuildPreview.bind(null, lead.id);
   const solutions = [...new Set(lead.pain_signals.map((p) => p.solution).filter(Boolean))] as string[];
@@ -202,8 +199,8 @@ async function LeadDetail({ params }: { params: Promise<{ id: string }> }) {
             Written only from what we found. Edit anything, then open it in Gmail.{" "}
             {settings.businessAddress ? "" : <>Add your business address in <Link href="/admin/settings" className="text-brand hover:underline">Settings</Link> — US law requires it in cold emails.</>}
           </p>
-          <p className={`mb-4 rounded-xl px-3 py-2 text-sm ${sentToday >= 20 ? "bg-red-50 text-danger" : "bg-paper"}`}>
-            Sent today: <strong>{sentToday}</strong> / 20. {sentToday >= 20 ? "Stop for today — more than this from one Gmail lands in spam." : "A new Gmail should send about 15–20 a day, by hand, a few minutes apart."}
+          <p className={`mb-4 rounded-xl px-3 py-2 text-sm ${sentToday >= 10 ? "bg-red-50 text-danger" : "bg-paper"}`}>
+            Sent today: <strong>{sentToday}</strong> / 10. {sentToday >= 10 ? "Stop for today — more than this from one Gmail lands in spam." : "A new Gmail should send about 10 a day, by hand, a few minutes apart."}
           </p>
           <LeEmailDraft id={lead.id} to={lead.email} subject={draft.subject} body={draft.body} />
 
