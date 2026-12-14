@@ -2,7 +2,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ExternalLink, Phone } from "lucide-react";
+import { ExternalLink, Phone } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
 import { getSettings } from "@/lib/data";
 import { getLead } from "@/lib/leadengine/leads";
@@ -12,6 +12,7 @@ import { emailFooter, readPitch } from "@/lib/leadengine/pitch";
 import { describe } from "@/lib/leadengine/outreach";
 import { screenshotUrl } from "@/lib/sitecheck";
 import { PageSkeleton } from "@/components/admin/skeleton";
+import { LeadNav } from "@/components/admin/hot-leads/lead-nav";
 import { BuildSiteButton, CopyLine, HasSite, Messages, PrepareButton, StatusButtons } from "@/components/admin/hot-leads/workbench";
 
 // Building the website reads their site and writes it with AI inside a server action.
@@ -55,9 +56,7 @@ async function Detail({ params }: { params: Promise<{ id: string }> }) {
 
   return (
     <div className="space-y-5">
-      <Link href="/admin/hot-leads" className="inline-flex items-center gap-1 text-sm text-muted hover:text-ink">
-        <ArrowLeft className="size-4" /> Hot leads
-      </Link>
+      <LeadNav id={lead.id} />
 
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
@@ -125,7 +124,7 @@ async function Detail({ params }: { params: Promise<{ id: string }> }) {
               <p className="text-sm text-muted">{stopped ? "Nothing to send." : "Write back to them personally, today."}</p>
             ) : pitch ? (
               <>
-                {segment === "weak" && preview && !pitch.built ? (
+                {segment === "weak" && preview && !pitch.built && !sent.email && !extra.dmSentAt ? (
                   <p className="mb-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">Their website is built now, but these messages were written before that. Press “Write new messages”.</p>
                 ) : null}
                 <Messages
@@ -153,7 +152,7 @@ async function Detail({ params }: { params: Promise<{ id: string }> }) {
                 <p className="text-sm text-muted">
                   {segment === "nosite"
                     ? "Check on Google that they really have no website, then write the messages. The website itself is built after they say yes."
-                    : "We look at their site, build a better one with their own logo and photos, then write an email and a social message that offer to show it."}
+                    : "First we check how their current site looks. If it already looks good, you'll be told to skip it."}
                 </p>
                 <PrepareButton id={lead.id} segment={segment} hasPreview={Boolean(preview)} hasPitch={false} lookScore={lookScore} />
               </div>
@@ -197,7 +196,7 @@ async function Detail({ params }: { params: Promise<{ id: string }> }) {
               </div>
             ) : (
               <p className="mt-2 text-sm text-muted">
-                Not built yet.{lookScore != null ? ` Their current site looks ${lookScore}/10. ${String(extra.lookWhy ?? "")}` : ""}
+                Not built yet. Build it when they say yes, in the “When they say yes” tab.{lookScore != null ? ` Their current site looks ${lookScore}/10. ${String(extra.lookWhy ?? "")}` : ""}
               </p>
             )}
           </section>

@@ -61,7 +61,7 @@ STYLE
 - "Mock up" is fine for something not made yet. Never say "it" about a business or a person.
 - Do not open like any of the RECENT OPENINGS.
 
-TWO EXAMPLES OF THE RIGHT SOUND. Copy the sound, never the sentences.
+EXAMPLES OF THE RIGHT SOUND. Copy the sound, never the sentences.
 
 NO WEBSITE, a plumber with reviews:
 email: Hi,
@@ -74,6 +74,14 @@ followEmail: Hi,
 
 Still glad to mock up that homepage. And if you get all the work you need from word of mouth, I get it, just say so.
 followDm: Last one from me. If you ever want to see what a Baxter Plumbing site could look like, I'm here.
+
+WEAK WEBSITE, BUILT no, a roofer:
+email: Hi,
+
+I opened the Summit Roofing site on my phone and had to pinch and zoom to read it. Most people checking a roofer are on their phone, so that stuck with me.
+
+I make websites. Want me to show you how your homepage could look? No cost to look, and you can tell me it's not for you.
+dm: Hi, I opened your site on my phone and had to zoom in a lot to read it. I make websites for roofers. Want me to show you how the homepage could look?
 
 WEAK WEBSITE, BUILT yes, a law office:
 email: Hi Dana,

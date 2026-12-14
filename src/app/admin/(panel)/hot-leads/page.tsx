@@ -10,6 +10,7 @@ import { NICHES, nicheLabel } from "@/lib/leadengine/niches";
 import { PageSkeleton } from "@/components/admin/skeleton";
 import { ActionButton } from "@/components/admin/ui";
 import { FilterForm } from "@/components/admin/hot-leads/filter-form";
+import { RememberList } from "@/components/admin/hot-leads/lead-nav";
 import { hlImportLoved } from "../../hot-leads-actions";
 
 type SP = Promise<Record<string, string | string[] | undefined>>;
@@ -29,7 +30,7 @@ const INTRO: Record<Tab, string> = {
   today: "Work from the top. Follow-ups come first, then new businesses. Open one, read the message, send it.",
   yes: "People who said yes or wrote back. Answer these before anything else.",
   nosite: "Businesses with no website. Ask first, and build the site only after they say yes.",
-  weak: "Businesses whose website has a problem anyone can see. We rebuild it first, then offer to show it.",
+  weak: "Businesses whose website has a problem anyone can see. Offer to show them a better one.",
   sent: "Already contacted, no answer yet. Follow-ups show up in Send today on the right day.",
 };
 
@@ -95,6 +96,7 @@ async function Today({ now }: { now: number }) {
           </div>
         ))}
       </div>
+      <RememberList href="/admin/hot-leads" leads={[...due, ...fresh].map((r) => ({ id: r.lead.id, name: r.lead.name }))} />
       <Group title="Follow-ups due" empty="No follow-ups due today." rows={due} />
       <Group title="New businesses" empty={used.email >= cap ? "Today's limit is reached. Come back tomorrow." : "No new businesses waiting. Press Start on the Lead Engine to find more."} rows={fresh} />
     </>
@@ -135,6 +137,7 @@ async function List({ tab, sp, now, extraYes }: { tab: Exclude<Tab, "today">; sp
   };
   return (
     <>
+      <RememberList href={href(page)} leads={rows.map((l) => ({ id: l.id, name: l.name }))} />
       {tab !== "yes" ? (
         <FilterForm key={JSON.stringify({ ...f, page: 1 })}>
           <input type="hidden" name="tab" value={tab} />

@@ -4,6 +4,7 @@ import { useState, useTransition, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { Check, Copy, Hammer, Loader2, Mail, MessageCircle, PenLine, Phone, RotateCcw, Undo2 } from "lucide-react";
 import { copyText } from "@/lib/copy-text";
+import { NextLead } from "./lead-nav";
 import { leMarkContacted } from "@/app/admin/lead-engine-actions";
 import { hlBuild, hlCalled, hlCheckLook, hlFollowUpSent, hlHasSite, hlMarkSent, hlSave, hlSendEmail, hlSetStatus, hlUndoSent, hlWrite } from "@/app/admin/hot-leads-actions";
 
@@ -53,18 +54,26 @@ function Msg({ note }: { note: Note }) {
 
 const spin = (on: boolean, icon: ReactNode) => (on ? <Loader2 className="size-4 animate-spin" /> : icon);
 
-/** One button that gets a lead ready: look at their site, rebuild it, write the messages. */
+/**
+ * Gets a lead ready. The first message never carries a link, so a website isn't needed yet:
+ * "message only" is the normal way, and the site is built the day they say yes. Building first
+ * takes longer but lets the message truthfully say "I already redid your homepage".
+ */
 export function PrepareButton({ id, segment, hasPreview, hasPitch, lookScore }: { id: number; segment: "nosite" | "weak"; hasPreview: boolean; hasPitch: boolean; lookScore: number | null }) {
   const router = useRouter();
   const [step, setStep] = useState("");
   const [goodSite, setGoodSite] = useState<string | null>(null);
   const { pending, note, run } = useAction();
 
-  const prepare = (force: boolean) =>
+  const [mode, setMode] = useState<"message" | "site">("message");
+  const choose = segment === "weak" && !hasPreview && !hasPitch;
+
+  const prepare = (how: "message" | "site", force = false) =>
     run(async () => {
+      setMode(how);
       setGoodSite(null);
       try {
-        if (segment === "weak" && !hasPreview) {
+        if (choose) {
           if (!force) {
             let score = lookScore;
             let said = score != null ? `Their site already looks good (${score}/10).` : "";
@@ -79,9 +88,11 @@ export function PrepareButton({ id, segment, hasPreview, hasPitch, lookScore }: 
               return null;
             }
           }
-          setStep("Building their new website… about a minute");
-          const b = await hlBuild(id);
-          if (!b?.ok) return b;
+          if (how === "site") {
+            setStep("Building their new website… about a minute");
+            const b = await hlBuild(id);
+            if (!b?.ok) return b;
+          }
         }
         setStep("Writing the messages…");
         return await hlWrite(id);
@@ -90,12 +101,34 @@ export function PrepareButton({ id, segment, hasPreview, hasPitch, lookScore }: 
       }
     });
 
-  const label = hasPitch ? "Write new messages" : segment === "nosite" || hasPreview ? "Write the messages" : "Build their website and write the messages";
   return (
-    <div className="space-y-2">
-      <button type="button" className={hasPitch ? "btn-ghost" : "btn-primary px-6 py-3"} disabled={pending} onClick={() => prepare(false)}>
-        {spin(pending, hasPitch ? <RotateCcw className="size-4" /> : <PenLine className="size-4" />)} {pending ? step || "Working…" : label}
-      </button>
+    <div className="space-y-3">
+      {choose ? (
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div className="flex flex-col items-start gap-3 rounded-xl border-2 border-brand bg-brand-soft/50 p-4">
+            <div>
+              <p className="font-semibold">Message only</p>
+              <p className="mt-1 text-sm text-muted">About 15 seconds. The message asks if they&apos;d like to see a better homepage. Build it only if they say yes.</p>
+            </div>
+            <button type="button" className="btn-primary mt-auto" disabled={pending} onClick={() => prepare("message")}>
+              {spin(pending && mode === "message", <PenLine className="size-4" />)} {pending && mode === "message" ? step || "Working…" : "Write the messages"}
+            </button>
+          </div>
+          <div className="flex flex-col items-start gap-3 rounded-xl border border-line p-4">
+            <div>
+              <p className="font-semibold">Website first</p>
+              <p className="mt-1 text-sm text-muted">About a minute. The message says their new homepage is ready. Keep this for your best leads.</p>
+            </div>
+            <button type="button" className="btn-ghost mt-auto" disabled={pending} onClick={() => prepare("site")}>
+              {spin(pending && mode === "site", <Hammer className="size-4" />)} {pending && mode === "site" ? step || "Working…" : "Build and write"}
+            </button>
+          </div>
+        </div>
+      ) : (
+        <button type="button" className={hasPitch ? "btn-ghost" : "btn-primary px-6 py-3"} disabled={pending} onClick={() => prepare("message")}>
+          {spin(pending, hasPitch ? <RotateCcw className="size-4" /> : <PenLine className="size-4" />)} {pending ? step || "Working…" : hasPitch ? "Write new messages" : "Write the messages"}
+        </button>
+      )}
       {goodSite ? (
         <div className="rounded-xl bg-amber-50 p-3 text-sm">
           <p className="font-medium text-amber-900">{goodSite}</p>
@@ -104,8 +137,8 @@ export function PrepareButton({ id, segment, hasPreview, hasPitch, lookScore }: 
             <button type="button" className="btn-ghost px-3 py-1.5 text-xs" onClick={() => run(() => hlSetStatus(id, "skip"), () => router.push("/admin/hot-leads"))}>
               Skip this lead
             </button>
-            <button type="button" className="btn-ghost px-3 py-1.5 text-xs" onClick={() => prepare(true)}>
-              Build anyway
+            <button type="button" className="btn-ghost px-3 py-1.5 text-xs" onClick={() => prepare(mode, true)}>
+              Continue anyway
             </button>
           </div>
         </div>
@@ -245,7 +278,12 @@ function EmailTab({ id, to, pitch, footer, hasAddress, sentAt }: { id: number; t
   const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(full)}`;
   return (
     <div className="space-y-3">
-      {sentAt ? <SentPill>Email sent · {sentAt}</SentPill> : null}
+      {sentAt ? (
+        <div className="flex flex-wrap items-center gap-3">
+          <SentPill>Email sent · {sentAt}</SentPill>
+          <NextLead id={id} />
+        </div>
+      ) : null}
       <div>
         <label className="label" htmlFor="hl-subject">
           Subject
@@ -330,6 +368,7 @@ function SocialTab({ id, text: saved, socials, sentAt, via }: { id: number; text
           <button type="button" className="text-xs text-muted hover:text-ink" disabled={pending} onClick={() => run(() => hlUndoSent(id))}>
             <Undo2 className="inline size-3.5" /> Undo
           </button>
+          <NextLead id={id} />
         </div>
       ) : (
         <div className="rounded-xl bg-paper p-4">
