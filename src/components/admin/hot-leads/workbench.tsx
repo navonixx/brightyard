@@ -108,7 +108,7 @@ export function PrepareButton({ id, segment, hasPreview, hasPitch, lookScore }: 
           <div className="flex flex-col items-start gap-3 rounded-xl border-2 border-brand bg-brand-soft/50 p-4">
             <div>
               <p className="font-semibold">Message only</p>
-              <p className="mt-1 text-sm text-muted">About 15 seconds. The message asks if they&apos;d like to see a better homepage. Build it only if they say yes.</p>
+              <p className="mt-1 text-sm text-muted">Quicker. The message asks if they&apos;d like to see a better homepage. Build it only if they say yes.</p>
             </div>
             <button type="button" className="btn-primary mt-auto" disabled={pending} onClick={() => prepare("message")}>
               {spin(pending && mode === "message", <PenLine className="size-4" />)} {pending && mode === "message" ? step || "Working…" : "Write the messages"}
@@ -117,7 +117,7 @@ export function PrepareButton({ id, segment, hasPreview, hasPitch, lookScore }: 
           <div className="flex flex-col items-start gap-3 rounded-xl border border-line p-4">
             <div>
               <p className="font-semibold">Website first</p>
-              <p className="mt-1 text-sm text-muted">About a minute. The message says their new homepage is ready. Keep this for your best leads.</p>
+              <p className="mt-1 text-sm text-muted">Takes longer. The message says their new homepage is ready. Keep this for your best leads.</p>
             </div>
             <button type="button" className="btn-ghost mt-auto" disabled={pending} onClick={() => prepare("site")}>
               {spin(pending && mode === "site", <Hammer className="size-4" />)} {pending && mode === "site" ? step || "Working…" : "Build and write"}
