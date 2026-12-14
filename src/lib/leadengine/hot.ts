@@ -69,9 +69,13 @@ export const HOT_PAGE = 50;
 export async function listHot(f: HotFilter) {
   const params: unknown[] = [];
   const parts = [WHERE[f.tab]];
-  if (f.channel === "email") parts.push("email IS NOT NULL");
+  if (f.tab === "sent") {
+    // Here the question is where we wrote to them, not how they could be reached.
+    if (f.channel === "email") parts.push(`(extra ? 'emailAt' OR (email IS NOT NULL AND COALESCE(extra->>'contactVia', 'email') = 'email'))`);
+    else if (f.channel && f.channel in SOCIAL_CAPS) parts.push(`(extra ? 'dmSentAt' AND extra->>'dmVia' = '${f.channel}')`);
+  } else if (f.channel === "email") parts.push("email IS NOT NULL");
   else if (f.channel === "loved") parts.push(LOVED);
-  else if (f.channel && ["facebook", "instagram", "linkedin"].includes(f.channel)) parts.push(`socials ? '${f.channel}'`);
+  else if (f.channel && f.channel in SOCIAL_CAPS) parts.push(`socials ? '${f.channel}'`);
   if (f.state && /^[A-Z]{2}$/.test(f.state)) {
     params.push(f.state);
     parts.push(`state = $${params.length}`);

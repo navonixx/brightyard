@@ -9,6 +9,7 @@ import { STATES } from "@/lib/leadengine/cities";
 import { NICHES, nicheLabel } from "@/lib/leadengine/niches";
 import { PageSkeleton } from "@/components/admin/skeleton";
 import { ActionButton } from "@/components/admin/ui";
+import { FilterForm } from "@/components/admin/hot-leads/filter-form";
 import { hlImportLoved } from "../../hot-leads-actions";
 
 type SP = Promise<Record<string, string | string[] | undefined>>;
@@ -135,7 +136,7 @@ async function List({ tab, sp, now, extraYes }: { tab: Exclude<Tab, "today">; sp
   return (
     <>
       {tab !== "yes" ? (
-        <form className="card flex flex-wrap items-end gap-2 p-4" action="/admin/hot-leads">
+        <FilterForm key={JSON.stringify({ ...f, page: 1 })}>
           <input type="hidden" name="tab" value={tab} />
           <input name="q" defaultValue={f.q} placeholder="Search business or city" aria-label="Search" className="input w-52 py-2" />
           <select name="niche" defaultValue={f.niche} className="input w-auto py-2" aria-label="Business type">
@@ -146,12 +147,12 @@ async function List({ tab, sp, now, extraYes }: { tab: Exclude<Tab, "today">; sp
               </option>
             ))}
           </select>
-          <select name="channel" defaultValue={f.channel} className="input w-auto py-2" aria-label="How to reach them">
-            <option value="">Any contact</option>
-            <option value="email">Has email</option>
-            <option value="facebook">Facebook</option>
-            <option value="instagram">Instagram</option>
-            <option value="linkedin">LinkedIn</option>
+          <select name="channel" defaultValue={f.channel} className="input w-auto py-2" aria-label={tab === "sent" ? "Where you wrote to them" : "How to reach them"}>
+            <option value="">{tab === "sent" ? "Sent anywhere" : "Any contact"}</option>
+            <option value="email">{tab === "sent" ? "Sent by email" : "Has email"}</option>
+            <option value="facebook">{tab === "sent" ? "Sent on Facebook" : "Has Facebook"}</option>
+            <option value="instagram">{tab === "sent" ? "Sent on Instagram" : "Has Instagram"}</option>
+            <option value="linkedin">{tab === "sent" ? "Sent on LinkedIn" : "Has LinkedIn"}</option>
             {tab === "nosite" ? <option value="loved">Good Google reviews</option> : null}
           </select>
           <select name="state" defaultValue={f.state} className="input w-auto py-2" aria-label="State">
@@ -166,7 +167,7 @@ async function List({ tab, sp, now, extraYes }: { tab: Exclude<Tab, "today">; sp
           <Link href={`/admin/hot-leads?tab=${tab}`} className="btn-ghost py-2">
             Reset
           </Link>
-        </form>
+        </FilterForm>
       ) : null}
 
       {tab === "nosite" ? (
