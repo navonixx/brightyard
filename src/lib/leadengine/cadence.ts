@@ -26,21 +26,23 @@ const at = (v: unknown): number | null => {
   return Number.isNaN(t) ? null : t;
 };
 
-export const hasSocial = (l: Lead) => Boolean(l.socials?.facebook || l.socials?.instagram || l.socials?.linkedin);
+/** A Facebook page nobody looks at any more doesn't count as a way to reach them. */
+export const hasSocial = (l: Lead) => Boolean((l.socials?.facebook && !l.extra?.fbDead) || l.socials?.instagram || l.socials?.linkedin);
 
 /** When each kind of contact happened. Older leads only have contacted_at, which meant an email. */
 export function history(l: Lead) {
   const x = l.extra ?? {};
-  const dm = at(x.dmSentAt);
+  // A message on a dead page reached nobody: plan as if it was never sent.
+  const dm = x.fbDead && x.dmVia === "facebook" ? null : at(x.dmSentAt);
   const follows = Number(x.followups ?? 0);
   const firstWasEmail = Boolean(l.email) && x.contactVia !== "dm" && x.contactVia !== "call";
   const email = at(x.emailAt) ?? (firstWasEmail ? at(l.contacted_at) : null);
   return {
     email,
-    social: dm ?? (!l.email && x.contactVia !== "call" ? at(l.contacted_at) : null),
+    social: dm ?? (!l.email && x.contactVia !== "call" && !x.fbDead ? at(l.contacted_at) : null),
     emailFollow: follows >= 1 ? (at(x.lastFollowUp) ?? email) : null,
     emailLast: follows >= 2 ? (at(x.lastFollowUp) ?? email) : null,
-    socialFollow: at(x.dmFollowAt),
+    socialFollow: dm == null && x.fbDead ? null : at(x.dmFollowAt),
     call: at(x.calledAt),
   } satisfies Record<TouchKey, number | null>;
 }

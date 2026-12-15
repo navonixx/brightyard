@@ -1,4 +1,5 @@
 import "server-only";
+import { ACTIVE_SQL } from "./active";
 import { log, one, q } from "./db";
 import { enrichBatch } from "./enrich";
 import { saveLeads } from "./leads";
@@ -36,7 +37,7 @@ export async function engineStatus(): Promise<Omit<EngineStatus, "idle" | "did" 
        count(*) FILTER (WHERE enrich_status IN ('pending','working'))::int pending,
        count(*) FILTER (WHERE enrich_status IN ('done','no_site','failed'))::int scored,
        count(email)::int email,
-       count(*) FILTER (WHERE pay_score >= 30 AND pain_score >= 30 AND email IS NOT NULL AND status = 'new')::int hot
+       count(*) FILTER (WHERE ${ACTIVE_SQL} AND status = 'new')::int hot
      FROM le_leads`,
   );
   return {

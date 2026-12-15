@@ -13,6 +13,7 @@ import { describe } from "@/lib/leadengine/outreach";
 import { screenshotUrl } from "@/lib/sitecheck";
 import { PageSkeleton } from "@/components/admin/skeleton";
 import { LeadNav } from "@/components/admin/hot-leads/lead-nav";
+import { FacebookPage } from "@/components/admin/hot-leads/finder";
 import { BuildSiteButton, CopyLine, HasSite, Messages, PrepareButton, StatusButtons } from "@/components/admin/hot-leads/workbench";
 
 // Building the website reads their site and writes it with AI inside a server action.
@@ -39,7 +40,7 @@ async function Detail({ params }: { params: Promise<{ id: string }> }) {
   const now = Date.now();
   const [preview, settings] = await Promise.all([previewFor(lead), getSettings()]);
   const segment = segmentOf(lead);
-  const socials = socialLinks(lead.socials ?? {});
+  const socials = socialLinks(lead.socials ?? {}).filter((s) => !(s.key === "facebook" && lead.extra?.fbDead));
   const pitch = readPitch(lead);
   const sent = history(lead);
   const next = nextTouch(lead, now);
@@ -50,6 +51,7 @@ async function Detail({ params }: { params: Promise<{ id: string }> }) {
   const google = `https://www.google.com/search?q=${encodeURIComponent(`${lead.name} ${lead.city ?? ""} ${lead.state ?? ""}`)}`;
   const findFacebook = `https://www.facebook.com/search/pages/?q=${encodeURIComponent(`${lead.name} ${lead.city ?? ""}`)}`;
   const pains = lead.pain_signals ?? [];
+  const issues = (Array.isArray(extra.siteIssues) ? (extra.siteIssues as string[]) : []).slice(0, 6);
   const lookScore = extra.lookScore != null ? Number(extra.lookScore) : null;
   const firstTab = lead.email ? "email" : socials.length ? "social" : "yes";
   const initialTab = claimed || lead.status === "replied" ? "yes" : next?.key === "social" ? "social" : next && ["emailFollow", "emailLast", "socialFollow"].includes(next.key) ? "follow" : firstTab;
@@ -67,6 +69,7 @@ async function Detail({ params }: { params: Promise<{ id: string }> }) {
             {lead.rating != null ? (
               <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-800">
                 ★ {lead.rating} · {lead.review_count ?? 0} Google reviews
+                {extra.gReviewAt ? `, last one ${new Date(String(extra.gReviewAt)).toLocaleDateString("en-US", { month: "short", year: "numeric" })}` : ""}
               </span>
             ) : null}
           </div>
@@ -74,6 +77,7 @@ async function Detail({ params }: { params: Promise<{ id: string }> }) {
         <StatusButtons id={lead.id} status={lead.status} />
       </div>
 
+      {extra.gOk === false ? <p className="rounded-xl bg-amber-50 px-5 py-3 text-sm text-amber-900">This business looks inactive: {String(extra.gWhy ?? "")}. Better to spend your time on another lead.</p> : null}
       {stopped ? (
         <p className="rounded-xl bg-red-50 px-5 py-4 text-sm font-medium text-danger">They asked not to be contacted. Don&apos;t email or message them again.</p>
       ) : claimed ? (
@@ -243,10 +247,15 @@ async function Detail({ params }: { params: Promise<{ id: string }> }) {
             </div>
           </section>
 
-          {segment === "weak" && pains.length ? (
+          {lead.socials?.facebook ? <FacebookPage id={lead.id} url={lead.socials.facebook} inactive={Boolean(extra.fbDead)} /> : null}
+
+          {segment === "weak" && (pains.length || issues.length) ? (
             <section className="card p-5">
               <h2 className="text-lg font-semibold">What&apos;s wrong with their site</h2>
               <ul className="mt-3 space-y-2.5 text-sm">
+                {issues.map((i) => (
+                  <li key={i}>{i}</li>
+                ))}
                 {pains.map((s) => (
                   <li key={s.key}>
                     {s.label}

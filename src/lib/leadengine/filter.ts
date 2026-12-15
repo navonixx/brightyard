@@ -10,6 +10,7 @@ export function readFilter(sp: Record<string, string | string[] | undefined>): L
     city: s("city"),
     kind: s("kind"),
     status: s("status"),
+    active: s("active") ?? "yes",
     email: s("email"),
     site: s("site"),
     minPay: Number(s("minPay") ?? 0) || undefined,

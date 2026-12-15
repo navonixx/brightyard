@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
+import { ACTIVE_SQL } from "@/lib/leadengine/active";
 import { q } from "@/lib/leadengine/db";
 import { engineStatus } from "@/lib/leadengine/engine";
 import { nicheLabel } from "@/lib/leadengine/niches";
@@ -33,7 +34,7 @@ async function Dashboard({ searchParams }: { searchParams: SP }) {
     engineStatus(),
     q<{ id: number; name: string; niche: string | null; city: string | null; state: string | null; pay_score: number; pain_score: number; pain_signals: { label: string }[] }>(
       `SELECT id, name, niche, city, state, pay_score, pain_score, pain_signals FROM le_leads
-       WHERE pay_score >= 30 AND pain_score >= 30 AND email IS NOT NULL AND status = 'new'
+       WHERE ${ACTIVE_SQL} AND (website IS NULL OR pain_score >= 20) AND email IS NOT NULL AND status = 'new'
        ORDER BY (pay_score + pain_score) DESC, id DESC LIMIT 8`,
     ),
     q<{ id: number; label: string; status: string; added: number; error: string | null }>(
@@ -71,7 +72,7 @@ async function Dashboard({ searchParams }: { searchParams: SP }) {
         <section className="card p-5">
           <div className="flex items-center justify-between">
             <h2 className="font-semibold">🔥 Best leads so far</h2>
-            <Link href="/admin/lead-engine/leads?minPay=30&minPain=30&email=yes&status=new" className="text-sm text-brand hover:underline">
+            <Link href="/admin/hot-leads" className="text-sm text-brand hover:underline">
               See all →
             </Link>
           </div>
@@ -91,7 +92,7 @@ async function Dashboard({ searchParams }: { searchParams: SP }) {
                 </li>
               ))
             ) : (
-              <li className="py-6 text-center text-sm text-muted">They show up here as soon as the first city is checked.</li>
+              <li className="py-6 text-center text-sm text-muted">Open Hot Leads and press Find active businesses.</li>
             )}
           </ul>
         </section>

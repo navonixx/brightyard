@@ -7,7 +7,7 @@ import type { Lead } from "./leads";
 export async function followUpsDue(now = Date.now()): Promise<(Lead & { step: 1 | 2 })[]> {
   const rows = await q<Lead>(
     `SELECT l.* FROM le_leads l LEFT JOIN leads m ON m.id = l.lead_id
-     WHERE l.status = 'contacted' AND l.email IS NOT NULL AND NOT (l.extra ? 'optedOutAt')
+     WHERE l.status = 'contacted' AND l.email IS NOT NULL AND NOT (l.extra ? 'optedOutAt') AND COALESCE(l.extra->>'gOk', 'true') <> 'false'
        AND COALESCE(m.status, '') NOT IN ('opted_out', 'interested', 'won', 'lost')
        AND l.contacted_at > now() - interval '31 days'
      ORDER BY l.contacted_at LIMIT 500`,

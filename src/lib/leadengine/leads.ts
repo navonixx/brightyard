@@ -1,4 +1,5 @@
 import "server-only";
+import { ACTIVE_SQL } from "./active";
 import { one, pgArray, q } from "./db";
 import { domainOf, formatPhone, isRealSite, phoneKey } from "./web";
 import type { Signal } from "./signals";
@@ -186,6 +187,8 @@ export type LeadFilter = {
   city?: string;
   kind?: string;
   status?: string;
+  /** "yes" = open and reviewed this year, "no" = closed or quiet, "unchecked", or "all" */
+  active?: string;
   email?: string; // "yes" | "no"
   site?: string; // "yes" | "no"
   minPay?: number;
@@ -211,6 +214,9 @@ function where(f: LeadFilter) {
   if (f.kind) add("kind = ?", f.kind);
   if (f.status) add("status = ?", f.status);
   else parts.push("status <> 'skip'");
+  if (f.active === "yes") parts.push(ACTIVE_SQL);
+  if (f.active === "no") parts.push("extra->>'gOk' = 'false'");
+  if (f.active === "unchecked") parts.push("extra->>'gOk' IS NULL");
   if (f.email === "yes") parts.push("email IS NOT NULL");
   if (f.email === "no") parts.push("email IS NULL");
   if (f.site === "yes") parts.push("website IS NOT NULL");

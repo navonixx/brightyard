@@ -2,16 +2,16 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { ChevronRight, Globe, Mail, MessageCircle, Phone } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
-import { HOT_PAGE, hotCounts, listHot, segmentOf, SOCIAL_CAPS, TABS, todayList, yesFromLeads, type Tab, type TodayRow } from "@/lib/leadengine/hot";
+import { HOT_PAGE, hotCounts, listHot, segmentOf, SOCIAL_CAPS, TABS, todayList, uncheckedCount, yesFromLeads, type Tab, type TodayRow } from "@/lib/leadengine/hot";
+import { checksThisMonth, MONTHLY_CHECKS } from "@/lib/leadengine/verify";
 import { hasSocial, history, nextTouch, type TouchKey } from "@/lib/leadengine/cadence";
 import type { Lead } from "@/lib/leadengine/leads";
 import { STATES } from "@/lib/leadengine/cities";
 import { NICHES, nicheLabel } from "@/lib/leadengine/niches";
 import { PageSkeleton } from "@/components/admin/skeleton";
-import { ActionButton } from "@/components/admin/ui";
 import { FilterForm } from "@/components/admin/hot-leads/filter-form";
 import { RememberList } from "@/components/admin/hot-leads/lead-nav";
-import { hlImportLoved } from "../../hot-leads-actions";
+import { Finder } from "@/components/admin/hot-leads/finder";
 
 type SP = Promise<Record<string, string | string[] | undefined>>;
 
@@ -29,8 +29,8 @@ const day = (t: number | null) => (t ? new Date(t).toLocaleDateString("en-US", {
 const INTRO: Record<Tab, string> = {
   today: "Work from the top. Follow-ups come first, then new businesses. Open one, read the message, send it.",
   yes: "People who said yes or wrote back. Answer these before anything else.",
-  nosite: "Businesses with no website. Ask first, and build the site only after they say yes.",
-  weak: "Businesses whose website has a problem anyone can see. Offer to show them a better one.",
+  nosite: "Active businesses with no website, checked on Google. Ask first, and build the site only after they say yes.",
+  weak: "Active businesses, checked on Google, whose website has a problem anyone can see. Offer to show them a better one.",
   sent: "Already contacted, no answer yet. Follow-ups show up in Send today on the right day.",
 };
 
@@ -96,11 +96,17 @@ async function Today({ now }: { now: number }) {
           </div>
         ))}
       </div>
+      <FinderCard />
       <RememberList href="/admin/hot-leads" leads={[...due, ...fresh].map((r) => ({ id: r.lead.id, name: r.lead.name }))} />
       <Group title="Follow-ups due" empty="No follow-ups due today." rows={due} />
-      <Group title="New businesses" empty={used.email >= cap ? "Today's limit is reached. Come back tomorrow." : "No new businesses waiting. Press Start on the Lead Engine to find more."} rows={fresh} />
+      <Group title="New businesses" empty={used.email >= cap ? "Today's limit is reached. Come back tomorrow." : "No checked businesses waiting. Press Find active businesses above."} rows={fresh} />
     </>
   );
+}
+
+async function FinderCard() {
+  const [used, waiting] = await Promise.all([checksThisMonth(), uncheckedCount()]);
+  return <Finder used={used} cap={MONTHLY_CHECKS} waiting={waiting} />;
 }
 
 function Group({ title, rows, empty }: { title: string; rows: TodayRow[]; empty: string }) {
@@ -173,14 +179,7 @@ async function List({ tab, sp, now, extraYes }: { tab: Exclude<Tab, "today">; sp
         </FilterForm>
       ) : null}
 
-      {tab === "nosite" ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-brand-soft/60 px-5 py-3 text-sm">
-          <p>Business Finder also has businesses with good Google reviews and no website. Add them to this list.</p>
-          <ActionButton action={hlImportLoved} className="btn-ghost" pendingText="Adding…">
-            Add from Google
-          </ActionButton>
-        </div>
-      ) : null}
+      {tab === "nosite" || tab === "weak" ? <FinderCard /> : null}
 
       <div className="card overflow-hidden">
         {rows.length || extraYes.length ? (
@@ -205,7 +204,7 @@ async function List({ tab, sp, now, extraYes }: { tab: Exclude<Tab, "today">; sp
             })}
           </ul>
         ) : (
-          <p className="p-10 text-center text-sm text-muted">{tab === "yes" ? "Nobody yet. The first yes shows up here, and you get an email the moment it happens." : "Nothing here right now."}</p>
+          <p className="p-10 text-center text-sm text-muted">{tab === "yes" ? "Nobody yet. The first yes shows up here, and you get an email the moment it happens." : tab === "sent" ? "Nothing here right now." : "Nothing here yet. Press Find active businesses above."}</p>
         )}
       </div>
 
@@ -234,7 +233,9 @@ const ICON: Record<TouchKey, typeof Mail> = { email: Mail, emailFollow: Mail, em
 
 function Row({ lead: l, action, actionKey, step, won }: { lead: Lead; action: string | null; actionKey?: TouchKey; step?: string; won?: boolean }) {
   const seg = segmentOf(l);
-  const loved = l.rating != null && l.rating >= 4.3 && (l.review_count ?? 0) >= 10;
+  const loved = l.rating != null && (l.review_count ?? 0) >= 1;
+  const reviewed = l.extra?.gReviewAt ? new Date(String(l.extra.gReviewAt)) : null;
+  const quiet = l.extra?.gOk === false;
   const top = seg === "weak" ? l.pain_signals?.find((p) => ["not_mobile", "stale", "site_broken", "no_https"].includes(p.key)) : null;
   const h = history(l);
   const via = String(l.extra?.dmVia ?? "message");
@@ -250,8 +251,10 @@ function Row({ lead: l, action, actionKey, step, won }: { lead: Lead; action: st
             {loved ? (
               <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">
                 ★ {l.rating} · {l.review_count}
+                {reviewed && !quiet ? ` · last ${reviewed.toLocaleDateString("en-US", { month: "short", year: "numeric" })}` : ""}
               </span>
             ) : null}
+            {quiet ? <span className="rounded-full bg-red-50 px-2 py-0.5 text-[11px] font-semibold text-danger">Looks inactive: {String(l.extra?.gWhy ?? "")}</span> : null}
             {marks.map((m) => (
               <span key={m} className="rounded-full bg-emerald-600 px-2 py-0.5 text-[11px] font-semibold text-white">
                 ✓ {m}

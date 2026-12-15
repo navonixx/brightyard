@@ -3,6 +3,7 @@
 import { refresh } from "next/cache";
 import { requireAdmin } from "@/lib/auth";
 import { q } from "@/lib/leadengine/db";
+import type { FinderStep } from "@/lib/leadengine/verify";
 import type { ActionState } from "./actions";
 import { leSendFollowUp, leSendOne } from "./lead-engine-actions";
 
@@ -89,12 +90,19 @@ export async function hlCalled(id: number): Promise<ActionState> {
   return { ok: true, message: "Call saved." };
 }
 
-export async function hlImportLoved(): Promise<ActionState> {
+/** Checks the next business on Google. The page calls this again and again until the daily limit. */
+export async function hlFindNext(): Promise<FinderStep> {
   await requireAdmin();
-  const { importLovedFromGoogle } = await import("@/lib/leadengine/hot");
-  const r = await importLovedFromGoogle();
+  const { finderStep } = await import("@/lib/leadengine/verify");
+  return finderStep();
+}
+
+export async function hlPageInactive(id: number, inactive: boolean): Promise<ActionState> {
+  await requireAdmin();
+  const { markPageInactive } = await import("@/lib/leadengine/hot");
+  await markPageInactive(Number(id), inactive);
   refresh();
-  return { ok: true, message: r.added + r.merged ? `${r.added} new, ${r.merged} matched to businesses you already had.` : "Nothing new to add." };
+  return { ok: true, message: inactive ? "Facebook is off for this lead. Use email or the phone." : "Facebook is back on for this lead." };
 }
 
 /** The lead turned out to have a website: it leaves the "No website" list. */

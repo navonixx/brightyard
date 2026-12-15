@@ -147,6 +147,16 @@ const SEEN: Record<string, string> = {
   no_tap_call: "I couldn't tap the phone number to call",
 };
 
+const ISSUES: [RegExp, string][] = [
+  [/not built for phones/i, SEEN.not_mobile],
+  [/no https/i, SEEN.no_https],
+  [/footer still/i, SEEN.stale],
+  [/no clear call to action/i, "I had to look around to find how to ask for a quote"],
+  [/very little information/i, SEEN.thin],
+  [/only a single page/i, "everything sits on one page, so it's hard to find one service"],
+  [/tap-to-call/i, SEEN.no_tap_call],
+];
+
 export function mainProblem(lead: Lead): string | null {
   for (const p of lead.pain_signals ?? []) {
     if (p.key === "site_broken") {
@@ -156,6 +166,9 @@ export function mainProblem(lead: Lead): string | null {
     }
     if (["not_mobile", "no_https", "stale"].includes(p.key)) return SEEN[p.key];
   }
+  // Business Finder read the same site and wrote down what it saw in words.
+  const issues = (lead.extra?.siteIssues as string[] | undefined) ?? [];
+  for (const [re, said] of ISSUES) if (issues.some((i) => re.test(i))) return said;
   const other = (lead.pain_signals ?? []).find((p) => SEEN[p.key]);
   return other ? SEEN[other.key] : null;
 }
@@ -177,7 +190,7 @@ function facts(lead: Lead, main: Main, built: boolean) {
   return [
     `SITUATION: ${seg === "nosite" ? "NO WEBSITE" : "WEAK WEBSITE"}`,
     `BUILT: ${seg === "weak" && built ? "yes" : "no"}`,
-    seg === "weak" ? `What you saw on their site: ${problem ?? "it was hard to find how to contact them"}` : null,
+    seg === "weak" ? (problem ? `What you saw on their site: ${problem}` : "What you saw on their site: nothing broken. Do NOT claim a problem. Say only that you have an idea for their homepage.") : null,
     `SHORT NAME: ${shortName(lead.name)}`,
     `What they do: ${nicheLabel(lead.niche)}`,
     lead.city ? `City: ${lead.city}${lead.state ? `, ${lead.state}` : ""}` : null,
@@ -219,12 +232,13 @@ export function templatePitch(lead: Lead, built: boolean): Pitch {
       yes,
     };
   }
-  const saw = mainProblem(lead) ?? "it was hard to find how to contact you";
+  const found = mainProblem(lead);
+  const saw = found ?? "had an idea for the homepage";
   const ask = built ? "So I redid the homepage to see how it could look.\n\nOkay if I send it over?" : "I make websites, and I could show you how it might look instead.\n\nWant me to?";
   return {
     subject: `${name} website`,
-    email: `Hi,\n\nI was on the ${name} website today and ${saw}.\n\n${ask}`,
-    dm: `Hi, I was on your website today and ${saw}. ${built ? "I redid the homepage to see how it could look. Okay if I send it over?" : "I make websites and could show you how it might look. Want me to?"}`,
+    email: `Hi,\n\nI was on the ${name} website and ${saw}.\n\n${ask}`,
+    dm: `Hi, I was on your website and ${saw}. ${built ? "I redid the homepage to see how it could look. Okay if I send it over?" : "I make websites and could show you how it might look. Want me to?"}`,
     followEmail: built ? `Hi,\n\nThe new homepage for ${name} is still here if you'd like to see it. If not, no worries.` : `Hi,\n\nHappy to show you an idea for the ${name} website whenever it suits. If not, no worries.`,
     followDm: `Hi again. No problem if the timing's off. I'll leave it with you.`,
     yes,

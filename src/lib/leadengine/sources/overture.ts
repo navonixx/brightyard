@@ -100,7 +100,8 @@ export async function runOverture(params: { city: string; state: string; niches:
           const b = r.bbox;
           if (!b || b.xmin < box.w || b.xmin > box.e || b.ymin < box.s || b.ymin > box.n) continue;
           if (!cats.has(r.taxonomy?.primary ?? "")) continue;
-          if ((r.confidence ?? 0) < 0.5 || ["permanently_closed", "closed"].includes(r.operating_status ?? "")) continue;
+          // Only places the map data itself calls open and is sure about. Whether they're really busy is checked on Google later.
+          if ((r.confidence ?? 0) < 0.9 || r.operating_status !== "open") continue;
           rows.push(r);
         }
       }),

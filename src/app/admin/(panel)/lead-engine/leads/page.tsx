@@ -56,7 +56,7 @@ async function Leads({ searchParams }: { searchParams: SP }) {
       <LeHeader active="/admin/lead-engine/leads" title="Leads" intro={`${total.toLocaleString("en-US")} leads · businesses that can pay and need help come first. Tick the best ones and “Send to Leads” to build previews and do outreach there.`} />
 
       <div className="flex flex-wrap gap-2">
-        <Link href="/admin/lead-engine/leads?minPay=30&minPain=30&email=yes&status=new" className="btn-ghost px-3 py-1.5 text-sm">🔥 Hot leads</Link>
+        <Link href="/admin/hot-leads" className="btn-ghost px-3 py-1.5 text-sm">🔥 Hot leads</Link>
         <a href={`/admin/lead-engine/export${qs({ page: undefined })}`} className="btn-ghost px-3 py-1.5 text-sm"><Download className="size-4" /> Export CSV</a>
       </div>
 
@@ -75,6 +75,12 @@ async function Leads({ searchParams }: { searchParams: SP }) {
           {states.map((s) => <option key={s} value={s}>{s}</option>)}
         </select>
         <input name="city" defaultValue={f.city} placeholder="City" className="input w-32 py-2" />
+        <select name="active" defaultValue={f.active ?? "yes"} className="input w-auto py-2" aria-label="Activity">
+          <option value="yes">Active this year</option>
+          <option value="unchecked">Not checked yet</option>
+          <option value="no">Closed or quiet</option>
+          <option value="all">All</option>
+        </select>
         <select name="email" defaultValue={f.email ?? ""} className="input w-auto py-2" aria-label="Email">
           <option value="">Email: any</option>
           <option value="yes">Has email</option>

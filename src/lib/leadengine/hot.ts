@@ -1,6 +1,7 @@
 import "server-only";
 import { previewBase } from "@/lib/brand";
 import { getLead as getMainLead } from "@/lib/data";
+import { ACTIVE_SQL } from "./active";
 import { nextTouch, type Touch } from "./cadence";
 import { getSetting, one, q } from "./db";
 import type { Lead } from "./leads";
@@ -19,19 +20,16 @@ const FREE_MAIL = [
   "comcast.net", "att.net", "sbcglobal.net", "bellsouth.net", "verizon.net", "cox.net", "charter.net", "earthlink.net", "frontier.com", "windstream.net",
 ];
 const FREE = `split_part(lower(email), '@', 2) IN (${FREE_MAIL.map((d) => `'${d}'`).join(",")})`;
-const SOCIAL = `socials ?| array['facebook','instagram','linkedin']`;
 const OPEN = `kind = 'business' AND status NOT IN ('lost','skip') AND NOT (extra ? 'optedOutAt')`;
 /** Good Google reviews: worth a call even without a social page. */
 const LOVED = `(rating >= 4.3 AND review_count >= 10)`;
 
-const NOSITE = `${OPEN} AND website IS NULL AND (enrich_status <> 'pending' OR ${LOVED}) AND (phone IS NOT NULL OR email IS NOT NULL)
-  AND (email IS NULL OR ${FREE}) AND ((${SOCIAL} AND pay_score >= 10) OR ${LOVED})`;
+const NOSITE = `${OPEN} AND ${ACTIVE_SQL} AND website IS NULL AND (email IS NULL OR ${FREE})`;
 
 // Only problems an owner can see with their own eyes. "No analytics" never convinced anyone.
-const WEAK = `${OPEN} AND website IS NOT NULL AND COALESCE(domain, '') NOT LIKE '%.gov' AND pay_score >= 30 AND pain_score >= 30 AND (email IS NOT NULL OR ${SOCIAL})
-  AND COALESCE((extra->>'lookScore')::int, 0) <= 6
-  AND EXISTS (SELECT 1 FROM jsonb_array_elements(pain_signals) p WHERE p->>'key' IN ('not_mobile','stale','no_https')
-    OR (p->>'key' = 'site_broken' AND p->>'label' ~* 'parked|404|410'))`;
+const WEAK = `${OPEN} AND ${ACTIVE_SQL} AND website IS NOT NULL AND COALESCE(domain, '') NOT LIKE '%.gov' AND COALESCE((extra->>'lookScore')::int, 0) <= 6
+  AND (COALESCE((extra->>'siteScore')::int, 0) >= 35 OR EXISTS (SELECT 1 FROM jsonb_array_elements(pain_signals) p WHERE p->>'key' IN ('not_mobile','stale','no_https','cheap_template','thin')
+    OR (p->>'key' = 'site_broken' AND p->>'label' ~* 'parked|404|410')))`;
 
 const YES = `(status IN ('replied','won') OR extra ? 'claimAt') AND status NOT IN ('lost','skip')`;
 
@@ -49,10 +47,12 @@ export const segmentOf = (l: Lead): Segment => (l.website ? "weak" : "nosite");
 
 // The trades whose site shows best, and who earn the most from one new job.
 const HOME = `(niche IN ('remodeling','roofing','hvac','plumbing','electrician','landscaping','painting','concrete','fencing','flooring','pool','solar','restoration','garage_door','cleaning','pest_control'))`;
-const REACH = `(email IS NOT NULL)::int + (phone IS NOT NULL)::int + (socials ? 'facebook')::int`;
+/** Facebook counts only while their page is alive (see "This page is inactive" on a lead). */
+const CAN_DM = `(socials ?| array['instagram','linkedin'] OR (socials ? 'facebook' AND NOT (extra ? 'fbDead')))`;
+const REACH = `(CASE WHEN email IS NOT NULL THEN 2 ELSE 0 END + CASE WHEN ${CAN_DM} THEN 1 ELSE 0 END)`;
 const ORDER: Record<"nosite" | "weak" | "sent" | "yes", string> = {
-  nosite: `COALESCE(${LOVED}, false) DESC, COALESCE(${HOME}, false) DESC, pay_score DESC, ${REACH} DESC, id DESC`,
-  weak: `(lead_id IS NOT NULL) DESC, COALESCE(${HOME}, false) DESC, (pay_score + pain_score) DESC, id DESC`,
+  nosite: `${REACH} DESC, COALESCE(${HOME}, false) DESC, extra->>'gReviewAt' DESC, id DESC`,
+  weak: `(lead_id IS NOT NULL) DESC, ${REACH} DESC, COALESCE(${HOME}, false) DESC, extra->>'gReviewAt' DESC, id DESC`,
   sent: `contacted_at DESC NULLS LAST`,
   yes: `(extra ? 'claimAt') DESC, (status = 'won') ASC, updated_at DESC`,
 };
@@ -134,6 +134,7 @@ export async function todayList(now: number) {
     q<Lead>(
       `SELECT l.* FROM le_leads l LEFT JOIN leads m ON m.id = l.lead_id
        WHERE l.status = 'contacted' AND l.kind = 'business' AND NOT (l.extra ? 'optedOutAt') AND NOT (l.extra ? 'claimAt')
+         AND COALESCE(l.extra->>'gOk', 'true') <> 'false'
          AND COALESCE(m.status, '') NOT IN ('opted_out','interested','won','lost') AND l.contacted_at > now() - interval '31 days'
        ORDER BY l.contacted_at LIMIT 400`,
     ),
@@ -153,7 +154,7 @@ export async function todayList(now: number) {
   const [a, b, c] = await Promise.all([
     emailLeft ? q<Lead>(`SELECT * FROM le_leads WHERE ${WHERE.nosite} AND email IS NOT NULL ORDER BY ${ORDER.nosite} LIMIT ${half}`) : [],
     emailLeft - half > 0 ? q<Lead>(`SELECT * FROM le_leads WHERE ${WHERE.weak} AND email IS NOT NULL ORDER BY ${ORDER.weak} LIMIT ${emailLeft - half}`) : [],
-    socialLeft ? q<Lead>(`SELECT * FROM le_leads WHERE ${WHERE.nosite} AND email IS NULL AND socials ? 'facebook' ORDER BY ${ORDER.nosite} LIMIT ${socialLeft}`) : [],
+    socialLeft ? q<Lead>(`SELECT * FROM le_leads WHERE ${WHERE.nosite} AND email IS NULL AND ${CAN_DM} ORDER BY ${ORDER.nosite} LIMIT ${socialLeft}`) : [],
   ]);
   const fresh: TodayRow[] = [...a, ...b, ...c].flatMap((lead) => {
     const touch = nextTouch(lead, now);
@@ -238,15 +239,22 @@ export async function markCalled(id: number) {
   );
 }
 
+/** True when a lead shows up under No website or Weak website. */
+export async function isListed(id: number): Promise<boolean> {
+  const r = await one<{ ok: boolean }>(`SELECT ((${NOSITE}) OR (${WEAK})) AS ok FROM le_leads WHERE id = $1`, [id]);
+  return Boolean(r?.ok);
+}
+
 /**
- * Businesses Google lists WITHOUT a website but with good reviews (collected by Business Finder).
- * Saving them here merges each one into the same business from the map data by phone number, which
- * is how many of them get their Facebook page and email.
+ * Brings over what Business Finder found on Google itself: real businesses with at least ten
+ * reviews and either no website (or only a Facebook page) or a weak one. The same business in the
+ * map data is merged by website or phone, which often adds an email or a Facebook page.
  */
-export async function importLovedFromGoogle(): Promise<{ added: number; merged: number }> {
-  const rows = await q<{ place_id: string; niche: string; name: string; phone: string | null; address: string | null; city: string | null; state: string | null; rating: number; review_count: number }>(
-    `SELECT place_id, niche, name, phone, address, city, state, rating, review_count FROM prospects
-     WHERE website IS NULL AND rating >= 4.3 AND review_count >= 10 LIMIT 2000`,
+export async function importFromGoogle(): Promise<{ added: number; merged: number }> {
+  const rows = await q<{ place_id: string; niche: string; name: string; phone: string | null; website: string | null; email: string | null; address: string | null; city: string | null; state: string | null; rating: number | null; review_count: number; site_score: number | null; site_issues: string[] | null }>(
+    `SELECT p.place_id, p.niche, p.name, p.phone, p.website, p.email, p.address, p.city, p.state, p.rating, p.review_count, p.site_score, p.site_issues FROM prospects p
+     WHERE p.review_count >= 10 AND COALESCE(p.rating, 5) >= 3.8 AND (p.enrich_status IN ('no_site','social') OR p.site_score >= 35)
+       AND NOT EXISTS (SELECT 1 FROM le_leads l WHERE l.extra->>'placeId' = p.place_id) LIMIT 3000`,
   );
   if (!rows.length) return { added: 0, merged: 0 };
   const { saveLeads } = await import("./leads");
@@ -269,9 +277,28 @@ export async function importLovedFromGoogle(): Promise<{ added: number; merged: 
       state: p.state,
       address: p.address,
       phone: p.phone,
+      website: p.website,
+      email: p.email,
       rating: p.rating,
       reviewCount: p.review_count,
+      extra: { placeId: p.place_id, ...(p.site_score != null ? { siteScore: p.site_score, siteIssues: p.site_issues ?? [] } : {}) },
     })),
   );
   return { added: r.added, merged: r.merged };
+}
+
+/** How many businesses are still waiting for their Google check. */
+export async function uncheckedCount(): Promise<number> {
+  const r = await one<{ n: number }>(`SELECT count(*)::int n FROM le_leads WHERE ${OPEN} AND status = 'new' AND NOT (extra ? 'gAt') AND (extra ? 'placeId' OR (website IS NULL AND phone IS NOT NULL AND pay_score >= 10))`);
+  return Number(r?.n ?? 0);
+}
+
+/** Their Facebook page is dead: leave it alone and use email or the phone instead. */
+export async function markPageInactive(id: number, inactive: boolean) {
+  await q(
+    inactive
+      ? "UPDATE le_leads SET updated_at = now(), extra = extra || jsonb_build_object('fbDead', now()) WHERE id = $1"
+      : "UPDATE le_leads SET updated_at = now(), extra = extra - 'fbDead' WHERE id = $1",
+    [id],
+  );
 }

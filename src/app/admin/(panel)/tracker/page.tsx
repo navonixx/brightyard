@@ -176,7 +176,7 @@ async function Tracker({ searchParams }: { searchParams: SP }) {
         </div>
         {!rows.length ? (
           <p className="py-10 text-center text-sm text-muted">
-            {all.length ? "Nothing in this filter." : <>No emails yet. Open a hot lead in the <Link href="/admin/lead-engine/leads?minPay=30&minPain=30&email=yes&status=new" className="text-brand hover:underline">Lead Engine</Link> and press “Open in Gmail”.</>}
+            {all.length ? "Nothing in this filter." : <>No emails yet. Open a hot lead in the <Link href="/admin/lead-engine/leads" className="text-brand hover:underline">Lead Engine</Link> and press “Open in Gmail”.</>}
           </p>
         ) : null}
       </section>

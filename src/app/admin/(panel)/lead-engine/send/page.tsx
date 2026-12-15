@@ -3,6 +3,7 @@ import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
 import { getSettings } from "@/lib/data";
 import { getSetting, q } from "@/lib/leadengine/db";
+import { ACTIVE_SQL } from "@/lib/leadengine/active";
 import { followUpsDue } from "@/lib/leadengine/followups";
 import type { Lead } from "@/lib/leadengine/leads";
 import { mailReady, sentToday } from "@/lib/leadengine/mailer";
@@ -35,7 +36,7 @@ async function Send({ searchParams }: { searchParams: SP }) {
 
   // Best hot leads first; topped up with other scored leads that have an email.
   const leads = await q<Lead>(
-    `SELECT * FROM le_leads WHERE status = 'new' AND email IS NOT NULL AND enrich_status IN ('done','no_site','failed') AND pain_score >= 20
+    `SELECT * FROM le_leads WHERE status = 'new' AND email IS NOT NULL AND ${ACTIVE_SQL} AND (website IS NULL OR pain_score >= 20)
      ORDER BY (pay_score >= 30 AND pain_score >= 30) DESC, (pay_score * 0.4 + pain_score * 0.4 + LEAST(pay_score, pain_score) * 0.6) DESC, id
      LIMIT $1`,
     [n],

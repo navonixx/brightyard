@@ -107,7 +107,7 @@ export function LeRunner({ initial, step, autoStart = false }: { initial: Stats;
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <Stat label="Leads found" value={stats.total} />
         <Stat label="With email" value={stats.email} />
-        <Stat label="🔥 Hot leads" value={stats.hot} accent="text-brand" />
+        <Stat label="Active this year" value={stats.hot} accent="text-brand" />
         <Stat label="Websites left to check" value={stats.pending} />
       </div>
       {error ? <p className="text-sm text-danger">{error}</p> : null}
