@@ -8,17 +8,17 @@ import type { Pitch } from "./pitch";
  * `extra.saw` is one sentence about their own website, written after looking at it on a phone.
  */
 
-const TRADE: Record<string, [many: string, work: string]> = {
-  remodeling: ["contractors", "remodeling work"], roofing: ["roofers", "roofing jobs"], plumbing: ["plumbers", "plumbing work"], electrician: ["electricians", "electrical work"],
-  hvac: ["heating and air companies", "heating and air work"], landscaping: ["landscapers", "yard work"], painting: ["painters", "paint jobs"], pool: ["pool companies", "pools"],
-  flooring: ["flooring companies", "floors"], fencing: ["fence companies", "fences"], concrete: ["concrete crews", "concrete work"], cleaning: ["cleaning companies", "cleaning work"],
-  pest_control: ["pest control companies", "services"], garage_door: ["garage door companies", "work"], restoration: ["restoration companies", "work"], solar: ["solar companies", "work"],
-  auto_repair: ["auto shops", "work"], auto_dealer: ["car dealers", "cars"], lawyer: ["law firms", "practice"], dentist: ["dental offices", "practice"], salon: ["salons", "work"],
-  spa: ["spas", "services"], restaurant: ["restaurants", "menu"], gym: ["gyms", "classes"], insurance: ["insurance agents", "services"], real_estate: ["real estate offices", "listings"],
-};
-
-/** What the name says beats the category: "landscaping" covers tree crews, "cleaning" covers carpets. */
+/**
+ * The trade, read from the business name. The category in the data is too rough for this (it calls a
+ * tow truck a landscaper), so when the name doesn't say what they do, the message doesn't either.
+ */
 const BY_NAME: [RegExp, [many: string, work: string]][] = [
+  [/nursery|\bfarm\b|plant products/i, ["nurseries and garden centers", "plants"]],
+  [/towing|automotive|\bauto\b|mechanic\b|body shop/i, ["auto shops", "work"]],
+  [/excavat|demolition|wrecking/i, ["excavation and demolition crews", "past jobs"]],
+  [/\bwelding/i, ["welders", "work"]],
+  [/foundation repair/i, ["foundation repair companies", "past jobs"]],
+  [/water well|\bpump\b/i, ["well and pump companies", "work"]],
   [/\btree|stump|arbor/i, ["tree services", "tree work"]],
   [/irrigation|sprinkler/i, ["irrigation companies", "sprinkler work"]],
   [/\blawn|mowing|turf/i, ["lawn companies", "lawn work"]],
@@ -34,6 +34,11 @@ const BY_NAME: [RegExp, [many: string, work: string]][] = [
   [/heat|hvac|cooling|air cond/i, ["heating and air companies", "heating and air work"]],
   [/construction|remodel|contracting/i, ["contractors", "past jobs"]],
   [/fenc/i, ["fence companies", "fences"]],
+  [/restoration/i, ["restoration companies", "past jobs"]],
+  [/landscap|garden|outdoor|\bsod\b/i, ["landscapers", "yard work"]],
+  [/clean|maid|janitor|housekeep|homekeep/i, ["cleaning companies", "cleaning work"]],
+  [/builders|renovation|contractors/i, ["contractors", "past jobs"]],
+  [/\btile|floor/i, ["tile and flooring companies", "past jobs"]],
   [/pest|termite|wildlife/i, ["pest control companies", "services"]],
 ];
 
@@ -59,7 +64,7 @@ export function readyPitch(lead: Lead, built = false, version = 0, problem: stri
   const x = lead.extra ?? {};
   const name = spokenName(lead.name);
   const town = townOf(lead);
-  const [many, work] = BY_NAME.find(([re]) => re.test(name))?.[1] ?? TRADE[lead.niche ?? ""] ?? ["small businesses", "work"];
+  const [many, work] = BY_NAME.find(([re]) => re.test(name))?.[1] ?? ["small businesses", "work"];
   const reviews = lead.review_count ?? 0;
   const loved = reviews >= 10 && (lead.rating ?? 0) >= 4.3;
   const around = town ? ` around ${town}` : "";
