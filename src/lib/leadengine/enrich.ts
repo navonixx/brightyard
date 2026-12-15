@@ -54,6 +54,12 @@ export async function enrichLead(lead: Lead): Promise<void> {
   );
 }
 
+/**
+ * Whose website is worth opening: businesses Google confirmed as active, and the ones you searched
+ * for yourself. The rest of the map data is only kept to match emails and Facebook pages.
+ */
+export const WORTH_READING = `(extra->>'gOk' = 'true' OR extra ? 'manual' OR source NOT IN ('overture','osm'))`;
+
 let offlineSeen = false;
 
 /** Enriches up to `n` waiting leads, a few at a time. Returns how many were processed (throws if the internet is down). */
@@ -61,7 +67,7 @@ export async function enrichBatch(n = 12, parallel = 6): Promise<number> {
   offlineSeen = false;
   const batch = await q<Lead>(
     `UPDATE le_leads SET enrich_status = 'working', claimed_at = now()
-     WHERE id IN (SELECT id FROM le_leads WHERE enrich_status = 'pending' OR (enrich_status = 'working' AND claimed_at < now() - interval '5 minutes')
+     WHERE id IN (SELECT id FROM le_leads WHERE ${WORTH_READING} AND (enrich_status = 'pending' OR (enrich_status = 'working' AND claimed_at < now() - interval '5 minutes'))
                   ORDER BY (website IS NULL), id LIMIT $1 FOR UPDATE SKIP LOCKED)
      RETURNING *`,
     [n],

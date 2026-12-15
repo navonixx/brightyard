@@ -10,3 +10,9 @@ export function activeSince(now = Date.now()): Date {
 
 /** The same rule in SQL, for the columns of le_leads. verify.ts fills in gOk and gReviewAt. */
 export const ACTIVE_SQL = `(extra->>'gOk' = 'true' AND (extra->>'gReviewAt')::timestamptz >= LEAST(date_trunc('year', now()), now() - interval '182 days'))`;
+
+/** Fewer Google reviews than this and the business is too small or too quiet to be worth a lookup. */
+export const MIN_REVIEWS = 10;
+export const MIN_RATING = 3.8;
+/** A Business Finder site score from here up means the website is visibly weak. */
+export const WEAK_SITE = 35;

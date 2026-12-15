@@ -30,6 +30,25 @@ function unit(i: number) {
   return { source: "osm", label: `Auto · ${city}, ${state} · OpenStreetMap (all types)`, params: { city, state, niches: NICHES.map((n) => n.key) }, city, state, what: "OpenStreetMap" };
 }
 
+/** The trades the Google pass looks for in every city: good money per job, and owners who answer. */
+const GOOGLE_TRADES = ["roofing", "landscaping", "plumbing", "electrician", "tree_service", "hvac", "remodeling", "painting", "concrete", "fencing", "flooring", "pest_control"];
+
+/**
+ * When a city's map searches are done, Google is searched in the same city. The map data supplies
+ * emails and Facebook pages; Google decides who is open, busy and reviewed this year. Returns the
+ * city when its Google searches were just queued.
+ */
+export async function queueGoogleFor(): Promise<string | null> {
+  const cursor = Number(await getSetting("autoCursor", "0"));
+  if (!cursor || cursor % PER_CITY !== 0 || (await getSetting("autoGoogleAt")) === String(cursor)) return null;
+  const { city, state } = AUTO_CITIES[cursor / PER_CITY - 1];
+  const { queueHarvest } = await import("@/lib/harvest");
+  await queueHarvest(GOOGLE_TRADES, [`${city}, ${state}`], "city", true);
+  await setSetting("autoGoogleAt", String(cursor));
+  await setSetting("autoGoogleCity", `${city}, ${state}`);
+  return `${city}, ${state}`;
+}
+
 /** Queues the next city/business-group search. Returns false when every city is done. */
 export async function queueNextAuto(): Promise<boolean> {
   const cursor = Number(await getSetting("autoCursor", "0"));

@@ -7,6 +7,7 @@ import { nicheFor, nicheLabel } from "./niches";
 import { legacyPlaceDetails, legacyTextSearch, scoreLead } from "./places";
 import { fetchEmailsFrom } from "./emails";
 import { analyzeSite, fetchHomepage, WEAK_SITE_THRESHOLD } from "./sitecheck";
+import { MIN_RATING, MIN_REVIEWS } from "./leadengine/active";
 
 /**
  * Monthly limits, so the Google bill never surprises anyone.
@@ -43,12 +44,13 @@ export type QueueOrder = "niche" | "city";
 
 /**
  * Adds one search per niche × city. "niche" order works every city of niche 1, then niche 2, …;
- * "city" order works every niche in city 1, then city 2, …
+ * "city" order works every niche in city 1, then city 2, … With `first` they go ahead of
+ * everything already waiting (the Lead Engine uses this for the city it is working on).
  */
-export async function queueHarvest(niches: string[], markets: string[], order: QueueOrder = "niche"): Promise<number> {
+export async function queueHarvest(niches: string[], markets: string[], order: QueueOrder = "niche", first = false): Promise<number> {
   const db = await getDb();
-  const [{ max }] = rowsOf<{ max: number | null }>(await db.execute(sql`SELECT max(position)::int AS max FROM harvest_jobs`));
-  const base = (max ?? 0) + 1;
+  const [{ min, max }] = rowsOf<{ min: number | null; max: number | null }>(await db.execute(sql`SELECT min(position)::int AS min, max(position)::int AS max FROM harvest_jobs`));
+  const base = first ? (min ?? 0) - niches.length * markets.length : (max ?? 0) + 1;
   const values = niches.flatMap((niche, i) =>
     markets.map((market, j) => ({
       niche,
@@ -190,9 +192,18 @@ export async function harvestStep({ search = true }: { search?: boolean } = {}):
     log.push(`Opened ${batch.length} websites · ${emails} email${emails === 1 ? "" : "s"} found`);
   }
 
+  // The last filter: a customer review this year. What passes goes straight to Hot Leads.
+  const { checkNewFinds } = await import("./leadengine/verify");
+  const finds = await checkNewFinds(Date.now() - started > 32_000 ? 5 : 10).catch((e) => {
+    console.error("activity check failed", e);
+    return null;
+  });
+  if (finds?.checked) log.push(`Activity check: ${finds.good} of ${finds.checked} active this year → Hot Leads`);
+  else if (finds?.waiting && finds.full) log.push(`${finds.waiting} new businesses wait for their activity check: this month's free checks are used, the rest happens on the 1st.`);
+
   const progress = await harvestProgress();
   // Idle = nothing was left to claim (or another tab holds the last of it).
-  return { ...progress, log, error, idle: !jobId && !batch.length };
+  return { ...progress, log, error, idle: !jobId && !batch.length && !finds?.checked };
 }
 
 async function claimJob(): Promise<number | null> {
@@ -261,7 +272,10 @@ async function runJobPage(jobId: number, log: string[]): Promise<boolean> {
   await count("searches");
 
   const marketState = job.market.split(",")[1]?.trim().toUpperCase();
-  const inState = page.hits.filter((h) => !marketState || !h.state || h.state === marketState);
+  const near = page.hits.filter((h) => !marketState || !h.state || h.state === marketState);
+  // Closed, nearly unreviewed or badly rated: dropped here, before a lookup is paid for.
+  const inState = near.filter((h) => (h.reviewCount ?? 0) >= MIN_REVIEWS && (h.rating ?? 5) >= MIN_RATING);
+  const quiet = near.length - inState.length;
   // Only pay for a details lookup on businesses we haven't stored yet.
   const known = inState.length
     ? new Set(
@@ -365,6 +379,7 @@ async function runJobPage(jobId: number, log: string[]): Promise<boolean> {
   log.push(
     `${nicheLabel(job.niche)} · ${job.market}: +${inserted.length} new` +
       (candidates.length - inserted.length > 0 ? `, ${candidates.length - inserted.length} duplicate${candidates.length - inserted.length === 1 ? "" : "s"} skipped` : "") +
+      (quiet ? `, ${quiet} too quiet` : "") +
       ` (${found} total${finished ? " — Google has no more here" : ""})`,
   );
   return finished;

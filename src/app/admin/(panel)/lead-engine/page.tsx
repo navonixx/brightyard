@@ -57,7 +57,7 @@ async function Dashboard({ searchParams }: { searchParams: SP }) {
       <LeHeader
         active="/admin/lead-engine"
         title="Lead Engine"
-        intro="Press Start. It goes city by city across the US, finds every kind of business, checks each website and scores who can pay and what's wrong — then moves to the next city on its own."
+        intro="Press Start. City by city, it finds home-service businesses on Google and keeps only those that are open, have 10+ reviews, got a review this year, and have no website or a weak one. They appear in Hot Leads by themselves."
       />
 
       <LeRunner initial={status} step={leStep} autoStart={autoStart} />

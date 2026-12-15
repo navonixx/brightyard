@@ -86,7 +86,7 @@ async function Database({ searchParams }: { searchParams: PageProps<"/admin/data
         <h1 className="font-display text-3xl font-semibold tracking-tight">Business Finder</h1>
         <p className="mt-1 max-w-3xl text-sm text-muted">
           Collect thousands of local businesses at once: every niche, city by city. Each website is opened, scored for weakness and searched for an email.
-          Then tick the best ones and send them to Leads — with or without a ready-built redesign.
+          Closed businesses and those with fewer than 10 Google reviews are left out. The ones with no website or a weak one are then checked for a review this year, and go to Hot Leads by themselves.
         </p>
       </div>
 

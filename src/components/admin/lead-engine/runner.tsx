@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { Loader2, Pause, Play } from "lucide-react";
 import type { EngineStatus } from "@/lib/leadengine/engine";
 
-type Stats = Omit<EngineStatus, "idle" | "did" | "log">;
+type Stats = Omit<EngineStatus, "idle" | "did" | "log" | "stopped">;
 
 function Stat({ label, value, accent }: { label: string; value: number; accent?: string }) {
   return (
@@ -31,6 +31,7 @@ export function LeRunner({ initial, step, autoStart = false }: { initial: Stats;
   const [running, setRunning] = useState(false);
   const [log, setLog] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const [doing, setDoing] = useState<string | null>(null);
   const stop = useRef(false);
 
   const start = async () => {
@@ -48,6 +49,11 @@ export function LeRunner({ initial, step, autoStart = false }: { initial: Stats;
         if (r.log.length) {
           const time = new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
           setLog((prev) => [...r.log.map((l) => `${time}  ${l}`), ...prev].slice(0, 40));
+        }
+        setDoing(r.did);
+        if (r.stopped) {
+          setError(r.stopped);
+          break;
         }
         if (r.idle) {
           setLog((prev) => ["All cities are done.", ...prev]);
@@ -85,10 +91,10 @@ export function LeRunner({ initial, step, autoStart = false }: { initial: Stats;
         <div className="min-w-0">
           <p className="text-sm font-medium text-muted">{running ? "Running — keep this tab open" : stats.total ? "Paused" : "Ready"}</p>
           <p className="mt-1 truncate font-display text-2xl font-semibold">
-            {running && a.current ? a.current : a.next ? `Next: ${a.next}` : a.current ?? "All cities done"}
+            {running && (doing ?? a.current) ? (doing ?? a.current)!.replace(/^Auto · /, "") : a.next ? `Next: ${a.next}` : a.current ?? "All cities done"}
           </p>
           <p className="mt-1 text-sm text-muted">
-            City {Math.max(a.cityIndex, a.citiesDone)} of {a.cityTotal} · every business type in each city, high-value ones first · then the next city by itself
+            City {Math.max(a.cityIndex, a.citiesDone)} of {a.cityTotal} · only open businesses reviewed this year are kept · then the next city by itself
           </p>
         </div>
         {running ? (

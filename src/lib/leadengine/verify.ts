@@ -121,3 +121,23 @@ export async function checkLead(lead: Lead): Promise<{ good: boolean; why: strin
   const listed = await isListed(lead.id);
   return { good: listed, why: listed ? "active in " + new Date().getFullYear() : "active, but their website is fine" };
 }
+
+/** Runs inside every Business Finder step: new finds are checked the moment they are collected. */
+export async function checkNewFinds(limit: number): Promise<{ checked: number; good: number; waiting: number; full: boolean }> {
+  await importFromGoogle();
+  const left = MONTHLY_CHECKS - (await checksThisMonth());
+  const WAITING = `extra ? 'placeId' AND NOT (extra ? 'gAt') AND status = 'new' AND NOT (extra ? 'optedOutAt')`;
+  if (left <= 0) {
+    const w = await one<{ n: number }>(`SELECT count(*)::int n FROM le_leads WHERE ${WAITING}`);
+    return { checked: 0, good: 0, waiting: Number(w?.n ?? 0), full: true };
+  }
+  const rows = await q<Lead>(`SELECT * FROM le_leads WHERE ${WAITING} ORDER BY (email IS NOT NULL OR socials ? 'facebook') DESC, review_count DESC NULLS LAST LIMIT ${Math.min(limit, left)}`);
+  let good = 0;
+  let checked = 0;
+  for (let i = 0; i < rows.length; i += 5) {
+    const results = await Promise.all(rows.slice(i, i + 5).map((l) => checkLead(l)));
+    checked += results.length;
+    good += results.filter((r) => r.good).length;
+  }
+  return { checked, good, waiting: 0, full: false };
+}

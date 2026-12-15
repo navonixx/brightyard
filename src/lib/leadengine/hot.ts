@@ -1,7 +1,7 @@
 import "server-only";
 import { previewBase } from "@/lib/brand";
 import { getLead as getMainLead } from "@/lib/data";
-import { ACTIVE_SQL } from "./active";
+import { ACTIVE_SQL, MIN_RATING, MIN_REVIEWS, WEAK_SITE } from "./active";
 import { nextTouch, type Touch } from "./cadence";
 import { getSetting, one, q } from "./db";
 import type { Lead } from "./leads";
@@ -28,7 +28,7 @@ const NOSITE = `${OPEN} AND ${ACTIVE_SQL} AND website IS NULL AND (email IS NULL
 
 // Only problems an owner can see with their own eyes. "No analytics" never convinced anyone.
 const WEAK = `${OPEN} AND ${ACTIVE_SQL} AND website IS NOT NULL AND COALESCE(domain, '') NOT LIKE '%.gov' AND COALESCE((extra->>'lookScore')::int, 0) <= 6
-  AND (COALESCE((extra->>'siteScore')::int, 0) >= 35 OR EXISTS (SELECT 1 FROM jsonb_array_elements(pain_signals) p WHERE p->>'key' IN ('not_mobile','stale','no_https','cheap_template','thin')
+  AND (COALESCE((extra->>'siteScore')::int, 0) >= ${WEAK_SITE} OR EXISTS (SELECT 1 FROM jsonb_array_elements(pain_signals) p WHERE p->>'key' IN ('not_mobile','stale','no_https','cheap_template','thin')
     OR (p->>'key' = 'site_broken' AND p->>'label' ~* 'parked|404|410')))`;
 
 const YES = `(status IN ('replied','won') OR extra ? 'claimAt') AND status NOT IN ('lost','skip')`;
@@ -253,7 +253,7 @@ export async function isListed(id: number): Promise<boolean> {
 export async function importFromGoogle(): Promise<{ added: number; merged: number }> {
   const rows = await q<{ place_id: string; niche: string; name: string; phone: string | null; website: string | null; email: string | null; address: string | null; city: string | null; state: string | null; rating: number | null; review_count: number; site_score: number | null; site_issues: string[] | null }>(
     `SELECT p.place_id, p.niche, p.name, p.phone, p.website, p.email, p.address, p.city, p.state, p.rating, p.review_count, p.site_score, p.site_issues FROM prospects p
-     WHERE p.review_count >= 10 AND COALESCE(p.rating, 5) >= 3.8 AND (p.enrich_status IN ('no_site','social') OR p.site_score >= 35)
+     WHERE p.review_count >= ${MIN_REVIEWS} AND COALESCE(p.rating, 5) >= ${MIN_RATING} AND (p.enrich_status IN ('no_site','social') OR p.site_score >= ${WEAK_SITE})
        AND NOT EXISTS (SELECT 1 FROM le_leads l WHERE l.extra->>'placeId' = p.place_id) LIMIT 3000`,
   );
   if (!rows.length) return { added: 0, merged: 0 };

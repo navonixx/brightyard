@@ -1,10 +1,10 @@
 import "server-only";
 import { ACTIVE_SQL } from "./active";
-import { log, one, q } from "./db";
-import { enrichBatch } from "./enrich";
+import { getSetting, log, one, q } from "./db";
+import { enrichBatch, WORTH_READING } from "./enrich";
 import { saveLeads } from "./leads";
 import { RUNNERS, type SourceKey } from "./sources";
-import { autoProgress, queueNextAuto } from "./autopilot";
+import { autoProgress, queueGoogleFor, queueNextAuto } from "./autopilot";
 
 /**
  * One small unit of work, called again and again by the runner on the Lead Engine page
@@ -26,15 +26,17 @@ export type EngineStatus = {
   did: string | null;
   auto: Awaited<ReturnType<typeof autoProgress>>;
   log: string[];
+  /** Why it stopped by itself (for example: this month's free Google checks are used). */
+  stopped?: string;
 };
 
-export async function engineStatus(): Promise<Omit<EngineStatus, "idle" | "did" | "log">> {
+export async function engineStatus(): Promise<Omit<EngineStatus, "idle" | "did" | "log" | "stopped">> {
   const auto = await autoProgress();
   const j = await q<{ status: string; n: number }>("SELECT status, count(*)::int n FROM le_jobs GROUP BY status");
   const c = Object.fromEntries(j.map((x) => [x.status, Number(x.n)])) as Record<string, number>;
   const l = await one<{ total: number; pending: number; scored: number; email: number; hot: number }>(
     `SELECT count(*)::int total,
-       count(*) FILTER (WHERE enrich_status IN ('pending','working'))::int pending,
+       count(*) FILTER (WHERE enrich_status IN ('pending','working') AND ${WORTH_READING})::int pending,
        count(*) FILTER (WHERE enrich_status IN ('done','no_site','failed'))::int scored,
        count(email)::int email,
        count(*) FILTER (WHERE ${ACTIVE_SQL} AND status = 'new')::int hot
@@ -53,6 +55,22 @@ export async function engineStatus(): Promise<Omit<EngineStatus, "idle" | "did" 
   };
 }
 
+/**
+ * One step of the Google searches for the city the engine is on, or null when they're finished.
+ * Searches queued by hand on the Business Finder page stay there and run from that page.
+ */
+async function googlePass(): Promise<{ lines: string[]; did: string; stopped?: string } | null> {
+  const waiting = await one<{ label: string | null }>("SELECT niche || ' · ' || market AS label FROM harvest_jobs WHERE status = 'queued' AND market = $1 ORDER BY position, id LIMIT 1", [await getSetting("autoGoogleCity")]).catch(() => null);
+  if (!waiting?.label) return null;
+  const { checksThisMonth, MONTHLY_CHECKS } = await import("./verify");
+  if ((await checksThisMonth()) >= MONTHLY_CHECKS) {
+    return { lines: [], did: waiting.label, stopped: `This month's ${MONTHLY_CHECKS} free Google activity checks are used. It continues on the 1st.` };
+  }
+  const { harvestStep } = await import("@/lib/harvest");
+  const r = await harvestStep();
+  return { lines: r.log, did: `Google · ${waiting.label}`, stopped: r.error };
+}
+
 export async function engineStep(budgetMs = 30_000): Promise<EngineStatus> {
   const started = Date.now();
   const lines: string[] = [];
@@ -62,12 +80,27 @@ export async function engineStep(budgetMs = 30_000): Promise<EngineStatus> {
   await q("UPDATE le_jobs SET status = 'queued' WHERE status = 'running' AND started_at < now() - interval '3 minutes' AND attempts < 3");
   await q("UPDATE le_jobs SET status = 'failed', error = 'Took too long three times' WHERE status = 'running' AND started_at < now() - interval '3 minutes'");
 
+  // Google searches for the current city come first: they are what produces leads.
+  const google = await googlePass();
+  if (google) {
+    for (const line of google.lines) await log(line);
+    const status = await engineStatus();
+    return { ...status, idle: false, did: google.did, log: google.lines, stopped: google.stopped };
+  }
+
   // Autopilot: nothing queued and the website checks have caught up → queue the next city / business group.
   let autoDone = false;
   const waiting = await one<{ queued: number; pending: number }>(
-    "SELECT (SELECT count(*)::int FROM le_jobs WHERE status = 'queued') queued, (SELECT count(*)::int FROM le_leads WHERE enrich_status = 'pending') pending",
+    "SELECT (SELECT count(*)::int FROM le_jobs WHERE status = 'queued') queued, (SELECT count(*)::int FROM le_leads WHERE enrich_status = 'pending' AND " + WORTH_READING + ") pending",
   );
-  if (!Number(waiting?.queued) && Number(waiting?.pending ?? 0) < 150) autoDone = !(await queueNextAuto());
+  if (!Number(waiting?.queued) && Number(waiting?.pending ?? 0) < 150) {
+    const city = await queueGoogleFor();
+    if (city) {
+      const status = await engineStatus();
+      return { ...status, idle: false, did: `Google · ${city}`, log: [`Map data for ${city} is in. Now searching Google there for active businesses.`] };
+    }
+    autoDone = !(await queueNextAuto());
+  }
 
   const job = await one<{ id: number; source: SourceKey; label: string; params: Record<string, unknown>; attempts: number }>(
     `UPDATE le_jobs SET status = 'running', attempts = attempts + 1, started_at = now()
@@ -81,7 +114,9 @@ export async function engineStep(budgetMs = 30_000): Promise<EngineStatus> {
       if (!runner) throw new Error(`Unknown source ${job.source}`);
       const params = typeof job.params === "string" ? JSON.parse(job.params) : job.params;
       const { leads, note } = await runner(params);
-      const { added, merged } = await saveLeads(leads);
+      // A search you set up yourself gets its websites read right away.
+      const manual = !job.label.startsWith("Auto ·");
+      const { added, merged } = await saveLeads(manual ? leads.map((l) => ({ ...l, extra: { ...l.extra, manual: true } })) : leads);
       await q("UPDATE le_jobs SET status = 'done', found = $2, added = $3, merged = $4, error = NULL, finished_at = now() WHERE id = $1", [job.id, leads.length, added, merged]);
       lines.push(`✓ ${job.label} — ${note}. +${added} new, ${merged} merged`);
     } catch (e) {

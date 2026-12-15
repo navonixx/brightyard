@@ -137,7 +137,7 @@ export async function legacyTextSearch(
   if (data.status !== "OK") throw new Error(data.error_message || `Places API error: ${data.status}`);
 
   const hits = (data.results ?? [])
-    .filter((r) => r.business_status !== "CLOSED_PERMANENTLY")
+    .filter((r) => !r.business_status || r.business_status === "OPERATIONAL")
     .map((r) => ({
       placeId: r.place_id,
       name: r.name,
