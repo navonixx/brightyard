@@ -53,7 +53,8 @@ async function Detail({ params }: { params: Promise<{ id: string }> }) {
   const pains = lead.pain_signals ?? [];
   const issues = (Array.isArray(extra.siteIssues) ? (extra.siteIssues as string[]) : []).slice(0, 6);
   const lookScore = extra.lookScore != null ? Number(extra.lookScore) : null;
-  const firstTab = lead.email ? "email" : socials.length ? "social" : "yes";
+  const firstTab = lead.email ? "email" : "social";
+  const fromSearch = extra.fbFrom === "name";
   const initialTab = claimed || lead.status === "replied" ? "yes" : next?.key === "social" ? "social" : next && ["emailFollow", "emailLast", "socialFollow"].includes(next.key) ? "follow" : firstTab;
 
   return (
@@ -139,6 +140,7 @@ async function Detail({ params }: { params: Promise<{ id: string }> }) {
                   footer={emailFooter(settings)}
                   hasAddress={Boolean(settings.businessAddress.trim())}
                   socials={socials}
+                  findFacebook={findFacebook}
                   previewUrl={preview?.url ?? null}
                   sent={{
                     email: when(sent.email),
@@ -247,6 +249,7 @@ async function Detail({ params }: { params: Promise<{ id: string }> }) {
             </div>
           </section>
 
+          {lead.socials?.facebook && fromSearch ? <p className="rounded-xl bg-amber-50 px-5 py-3 text-sm text-amber-900">This page was matched by name and town, not by phone number. Check it&apos;s really them before you write.</p> : null}
           {lead.socials?.facebook ? <FacebookPage id={lead.id} url={lead.socials.facebook} inactive={Boolean(extra.fbDead)} /> : null}
 
           {segment === "weak" && (pains.length || issues.length) ? (

@@ -255,6 +255,7 @@ function Row({ lead: l, action, actionKey, step, won }: { lead: Lead; action: st
               </span>
             ) : null}
             {quiet ? <span className="rounded-full bg-red-50 px-2 py-0.5 text-[11px] font-semibold text-danger">Looks inactive: {String(l.extra?.gWhy ?? "")}</span> : null}
+            {!marks.length && l.extra?.pitch ? <span className="rounded-full bg-violet-100 px-2 py-0.5 text-[11px] font-semibold text-violet-800">Message ready</span> : null}
             {marks.map((m) => (
               <span key={m} className="rounded-full bg-emerald-600 px-2 py-0.5 text-[11px] font-semibold text-white">
                 ✓ {m}

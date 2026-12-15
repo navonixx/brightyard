@@ -8,6 +8,7 @@ import { one, q } from "./db";
 import { previewFor, segmentOf } from "./hot";
 import type { Lead } from "./leads";
 import { nicheLabel } from "./niches";
+import { readyPitch } from "./ready";
 
 /**
  * Everything we say to one lead, written together so it reads like one person:
@@ -186,7 +187,7 @@ function facts(lead: Lead, main: Main, built: boolean) {
   const loved = lead.rating != null && (lead.review_count ?? 0) >= 10 && lead.rating >= 4.3;
   const hook = noteLine(main?.notes, "Hook");
   const seg = segmentOf(lead);
-  const problem = mainProblem(lead);
+  const problem = typeof lead.extra?.saw === "string" ? lead.extra.saw : mainProblem(lead);
   return [
     `SITUATION: ${seg === "nosite" ? "NO WEBSITE" : "WEAK WEBSITE"}`,
     `BUILT: ${seg === "weak" && built ? "yes" : "no"}`,
@@ -203,47 +204,8 @@ function facts(lead: Lead, main: Main, built: boolean) {
     .join("\n");
 }
 
-const TRADE_WORD: Record<string, string> = {
-  remodeling: "contractors", roofing: "roofers", plumbing: "plumbers", electrician: "electricians", hvac: "heating and air companies", landscaping: "landscapers",
-  painting: "painters", pool: "pool companies", flooring: "flooring companies", fencing: "fence companies", concrete: "concrete crews", cleaning: "cleaning companies",
-  auto_repair: "auto shops", auto_dealer: "car dealers", lawyer: "law firms", dentist: "dental offices", salon: "salons", spa: "spas", restaurant: "restaurants",
-  gym: "gyms", insurance: "insurance agents", real_estate: "real estate offices", senior_care: "care companies",
-};
-
-/** Used when AI is off, and by the batch email page: still specific, still honest. */
-export function templatePitch(lead: Lead, built: boolean): Pitch {
-  const name = shortName(lead.name);
-  const where = lead.city ? ` in ${lead.city}` : "";
-  const who = TRADE_WORD[lead.niche ?? ""] ?? "small businesses";
-  const loved = lead.rating != null && (lead.review_count ?? 0) >= 10 && lead.rating >= 4.3;
-  const yes = `Thanks for saying yes. Here it is:\n\n${LINK}\n\nIt works on a phone too. Tell me what's off and I'll change it. If you want to keep it, you decide what it's worth and I'll put it on your own web address.`;
-  if (segmentOf(lead) === "nosite") {
-    const open = loved
-      ? `${name} has ${lead.review_count} Google reviews, but I couldn't find a website for you.`
-      : lead.socials?.facebook
-        ? `I looked up ${name}${where} and found your Facebook page, but no website.`
-        : `I looked up ${name}${where} and couldn't find a website.`;
-    return {
-      subject: `${name} website`,
-      email: `Hi,\n\n${open} People who search on Google may not find you at all.\n\nI make websites for ${who}. I could put a homepage together so you can see what yours might look like. It costs nothing to look.\n\nShould I?`,
-      dm: `Hi, ${open} I make websites for ${who}. Okay if I put a homepage together for you to look at? No cost to look.`,
-      followEmail: `Hi,\n\nStill happy to make that homepage for ${name}. A yes or a no is fine either way.`,
-      followDm: `Hi again. If a website isn't on your list right now, no problem at all. The offer stands if that changes.`,
-      yes,
-    };
-  }
-  const found = mainProblem(lead);
-  const saw = found ?? "had an idea for the homepage";
-  const ask = built ? "So I redid the homepage to see how it could look.\n\nOkay if I send it over?" : "I make websites, and I could show you how it might look instead.\n\nWant me to?";
-  return {
-    subject: `${name} website`,
-    email: `Hi,\n\nI was on the ${name} website and ${saw}.\n\n${ask}`,
-    dm: `Hi, I was on your website and ${saw}. ${built ? "I redid the homepage to see how it could look. Okay if I send it over?" : "I make websites and could show you how it might look. Want me to?"}`,
-    followEmail: built ? `Hi,\n\nThe new homepage for ${name} is still here if you'd like to see it. If not, no worries.` : `Hi,\n\nHappy to show you an idea for the ${name} website whenever it suits. If not, no worries.`,
-    followDm: `Hi again. No problem if the timing's off. I'll leave it with you.`,
-    yes,
-  };
-}
+/** Used when AI is off, for every newly listed lead, and by the batch email page: specific and honest. */
+export const templatePitch = (lead: Lead, built: boolean, version = 0): Pitch => readyPitch(lead, built && segmentOf(lead) === "weak", version, mainProblem(lead));
 
 function problemsIn(p: Pitch, me: string, built: boolean): string[] {
   const out: string[] = [];
@@ -310,6 +272,13 @@ ${openings.length ? `\nRECENT OPENINGS (start differently):\n${openings.map((o) 
     }
   }
   return { ...clean(templatePitch(lead, built)), source: "template" };
+}
+
+/** Gives a listed lead its messages if it has none yet. Costs nothing, so it runs for every new find. */
+export async function readyMessages(lead: Lead): Promise<void> {
+  if (readPitch(lead)) return;
+  const p = templatePitch(lead, false);
+  await savePitch(lead.id, { ...p, email: humanize(p.email), dm: humanize(p.dm) }, { built: false, source: "ready", version: 0 });
 }
 
 /** Writes (or rewrites) every message for a lead and saves it on the lead. */

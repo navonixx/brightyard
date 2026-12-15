@@ -187,7 +187,7 @@ export function sameSiteLinks(html: string, base: string, pattern: RegExp, max =
 export function findSocials(html: string): Record<string, string> {
   const out: Record<string, string> = {};
   const patterns: [string, RegExp][] = [
-    ["facebook", /https?:\/\/(?:www\.|m\.)?facebook\.com\/(?!sharer|share|plugins|tr\b|dialog|2008|login|policies|policy|help|hashtag|privacy|legal|v\d)[A-Za-z0-9.\-_/?=]+/i],
+    ["facebook", /https?:\/\/(?:www\.|m\.)?facebook\.com\/(?!sharer|share|groups\/|wix\b|weebly\b|godaddy\b|squarespace\b|wordpress|profile\.php(?!\?id=)|plugins|tr\b|dialog|2008|login|policies|policy|help|hashtag|privacy|legal|v\d)[A-Za-z0-9.\-_/?=]+/i],
     ["instagram", /https?:\/\/(?:www\.)?instagram\.com\/(?!p\/|explore|reel|accounts|stories|share|embed)[A-Za-z0-9._]+/i],
     ["linkedin", /https?:\/\/(?:www\.)?linkedin\.com\/(?:company|in)\/[A-Za-z0-9\-_%]+/i],
     ["youtube", /https?:\/\/(?:www\.)?youtube\.com\/(?:@|channel\/|c\/|user\/)[A-Za-z0-9\-_]+/i],

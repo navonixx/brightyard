@@ -4,6 +4,7 @@ import { bump, getSetting, one, q, setSetting } from "./db";
 import { enrichLead } from "./enrich";
 import { importFromGoogle, isListed } from "./hot";
 import { getLead, type Lead } from "./leads";
+import { readyMessages } from "./pitch";
 import { domainOf, isRealSite } from "./web";
 
 /**
@@ -119,6 +120,10 @@ export async function checkLead(lead: Lead): Promise<{ good: boolean; why: strin
   const fresh = await getLead(lead.id);
   if (fresh && (fresh.enrich_status === "pending" || fresh.enrich_status === "working")) await enrichLead(fresh).catch((e) => console.error("enrich after check failed", e));
   const listed = await isListed(lead.id);
+  if (listed) {
+    const ready = await getLead(lead.id);
+    if (ready) await readyMessages(ready).catch((e) => console.error("writing messages failed", e));
+  }
   return { good: listed, why: listed ? "active in " + new Date().getFullYear() : "active, but their website is fine" };
 }
 

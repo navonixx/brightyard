@@ -6,7 +6,7 @@ import { Check, Copy, Hammer, Loader2, Mail, MessageCircle, PenLine, Phone, Rota
 import { copyText } from "@/lib/copy-text";
 import { NextLead } from "./lead-nav";
 import { leMarkContacted } from "@/app/admin/lead-engine-actions";
-import { hlBuild, hlCalled, hlCheckLook, hlFollowUpSent, hlHasSite, hlMarkSent, hlSave, hlSendEmail, hlSetStatus, hlUndoSent, hlWrite } from "@/app/admin/hot-leads-actions";
+import { hlBuild, hlCalled, hlCheckLook, hlFollowUpSent, hlHasFacebook, hlHasSite, hlMarkSent, hlSave, hlSendEmail, hlSetStatus, hlUndoSent, hlWrite } from "@/app/admin/hot-leads-actions";
 
 type Social = { key: string; label: string; page: string; chat: string | null };
 type Note = { ok?: boolean; text: string } | null;
@@ -182,6 +182,7 @@ export function Messages({
   footer,
   hasAddress,
   socials,
+  findFacebook,
   previewUrl,
   sent,
   initialTab,
@@ -193,6 +194,7 @@ export function Messages({
   footer: string;
   hasAddress: boolean;
   socials: Social[];
+  findFacebook: string;
   previewUrl: string | null;
   sent: Sent;
   initialTab: "email" | "social" | "follow" | "yes";
@@ -200,7 +202,7 @@ export function Messages({
   const [tab, setTab] = useState(initialTab);
   const tabs = [
     ...(email ? [{ k: "email" as const, label: "Email", done: sent.email }] : []),
-    ...(socials.length ? [{ k: "social" as const, label: socials.map((s) => s.label).join(" / "), done: sent.social }] : []),
+    { k: "social" as const, label: socials.map((s) => s.label).join(" / ") || "Facebook", done: sent.social },
     ...(email || socials.length ? [{ k: "follow" as const, label: "Follow-ups", done: null }] : []),
     { k: "yes" as const, label: "When they say yes", done: null },
   ];
@@ -220,7 +222,7 @@ export function Messages({
         ))}
       </div>
       {tab === "email" && email ? <EmailTab id={id} to={email} pitch={pitch} footer={footer} hasAddress={hasAddress} sentAt={sent.email} /> : null}
-      {tab === "social" ? <SocialTab id={id} text={pitch.dm} socials={socials} sentAt={sent.social} via={sent.via} /> : null}
+      {tab === "social" ? <SocialTab id={id} text={pitch.dm} socials={socials} findFacebook={findFacebook} sentAt={sent.social} via={sent.via} /> : null}
       {tab === "follow" ? <FollowTab id={id} pitch={pitch} email={email} socials={socials} sent={sent} /> : null}
       {tab === "yes" ? <YesTab id={id} text={pitch.yes} previewUrl={previewUrl} /> : null}
       {!email && !socials.length && phone ? <CallBox id={id} phone={phone} calledAt={sent.call} /> : null}
@@ -347,7 +349,7 @@ function ChatLinks({ socials, text }: { socials: Social[]; text: string }) {
   ));
 }
 
-function SocialTab({ id, text: saved, socials, sentAt, via }: { id: number; text: string; socials: Social[]; sentAt: string | null; via: string | null }) {
+function SocialTab({ id, text: saved, socials, findFacebook, sentAt, via }: { id: number; text: string; socials: Social[]; findFacebook: string; sentAt: string | null; via: string | null }) {
   const [text, setText] = useDraft(saved);
   const { copied, copy } = useCopy();
   const { pending, note, run } = useAction();
@@ -359,7 +361,20 @@ function SocialTab({ id, text: saved, socials, sentAt, via }: { id: number; text
           {copied ? <Check className="size-4" /> : <Copy className="size-4" />} {copied ? "Copied" : "Copy message"}
         </button>
         <ChatLinks socials={socials} text={text} />
+        {!socials.length ? (
+          <a href={findFacebook} target="_blank" rel="noopener noreferrer" className="btn-ghost" onClick={() => void copyText(text)} title="Copies the message and searches Facebook for this business">
+            <MessageCircle className="size-4" /> Find them on Facebook
+          </a>
+        ) : null}
       </div>
+      {!socials.length ? (
+        <form className="flex flex-wrap items-center gap-2 text-sm" action={(f) => run(() => hlHasFacebook(id, String(f.get("url") ?? "")))}>
+          <input name="url" required placeholder="Found it? Paste the page link" aria-label="Their Facebook page" className="input w-72 py-1.5 text-sm" />
+          <button className="btn-ghost px-3 py-1.5 text-xs" disabled={pending}>
+            Save page
+          </button>
+        </form>
+      ) : null}
       {sentAt ? (
         <div className="flex flex-wrap items-center gap-3">
           <SentPill>
@@ -374,7 +389,7 @@ function SocialTab({ id, text: saved, socials, sentAt, via }: { id: number; text
         <div className="rounded-xl bg-paper p-4">
           <p className="text-sm font-medium">After you send it, press where:</p>
           <div className="mt-2 flex flex-wrap gap-2">
-            {[...socials.map((s) => ({ key: s.key, label: `Sent on ${s.label}` })), { key: "other", label: "Sent somewhere else" }].map((s) => (
+            {[...(socials.length ? socials : [{ key: "facebook", label: "Facebook" }]).map((s) => ({ key: s.key, label: `Sent on ${s.label}` })), { key: "other", label: "Sent somewhere else" }].map((s) => (
               <button key={s.key} type="button" className="btn-ghost px-3 py-1.5 text-sm" disabled={pending} onClick={() => run(() => hlMarkSent(id, s.key))}>
                 {s.label}
               </button>
@@ -457,7 +472,7 @@ function CallBox({ id, phone, calledAt }: { id: number; phone: string; calledAt:
   const { pending, note, run } = useAction();
   return (
     <div className="rounded-xl bg-paper p-4">
-      <p className="text-sm">No email or social page found. Call them, or search for their Facebook page.</p>
+      <p className="text-sm">No email found. If they aren&apos;t on Facebook either, call them.</p>
       <div className="mt-2 flex flex-wrap gap-2">
         <a href={`tel:${phone}`} className="btn-primary">
           <Phone className="size-4" /> {phone}

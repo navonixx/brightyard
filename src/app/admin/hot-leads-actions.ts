@@ -105,6 +105,16 @@ export async function hlPageInactive(id: number, inactive: boolean): Promise<Act
   return { ok: true, message: inactive ? "Facebook is off for this lead. Use email or the phone." : "Facebook is back on for this lead." };
 }
 
+/** You found their Facebook page by hand. */
+export async function hlHasFacebook(id: number, url: string): Promise<ActionState> {
+  await requireAdmin();
+  const clean = url.trim().replace(/^(?!https?:)/i, "https://").replace(/^https?:\/\/(m|web|mbasic)\.facebook/i, "https://www.facebook");
+  if (!/^https:\/\/(www\.)?(facebook|fb)\.com\/[^\s?#]{2,}/i.test(clean)) return { message: "Paste the link of their Facebook page." };
+  await q(`UPDATE le_leads SET updated_at = now(), socials = socials || jsonb_build_object('facebook', $2::text), extra = (extra - 'fbDead') || jsonb_build_object('fbFrom', 'hand') WHERE id = $1`, [Number(id), clean.slice(0, 300)]);
+  refresh();
+  return { ok: true, message: "Saved. The message button now opens their page." };
+}
+
 /** The lead turned out to have a website: it leaves the "No website" list. */
 export async function hlHasSite(id: number, url: string): Promise<ActionState> {
   await requireAdmin();
