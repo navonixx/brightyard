@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useTransition, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { ExternalLink, Loader2, RefreshCw, Undo2 } from "lucide-react";
+import { Check, Copy, ExternalLink, Loader2, RefreshCw, Undo2 } from "lucide-react";
 import { sxRewrite, sxSaveText, sxSetCap, sxStep, sxUndo, type SxStep } from "@/app/admin/social-clients-actions";
 import { copyNow, copyText } from "@/lib/copy-text";
 import type { Post, SxTexts, Task } from "@/lib/socialclients/store";
@@ -18,6 +18,12 @@ export type DeskLead = {
   texts: SxTexts;
   via: string | null;
   messaged: string | null;
+  phone: string | null;
+  email: string | null;
+  address: string | null;
+  google: string | null;
+  facts: string[];
+  offer: string | null;
   links: { instagram: string; instagramChat: string; facebook: string | null; facebookChat: string | null; website: string | null; ads: string };
 };
 
@@ -97,11 +103,22 @@ function One({ lead, follow, busy, run }: { lead: DeskLead; follow: boolean; bus
     <div className="space-y-5">
       <header>
         <h2 className="font-display text-2xl font-semibold tracking-tight">{lead.name}</h2>
-        <p className="mt-0.5 text-sm text-muted">{[lead.kind, lead.place, lead.post.proof].filter(Boolean).join(" · ")}</p>
-        <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm">
-          <Out href={l.instagram}>@{lead.handle}</Out>
+        <p className="mt-0.5 text-sm text-muted">{[lead.kind, lead.place, `@${lead.handle}`].filter(Boolean).join(" · ")}</p>
+        <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          <Out href={l.instagram}>Instagram</Out>
+          {l.facebook ? <Out href={l.facebook}>Facebook</Out> : null}
           {l.website ? <Out href={l.website}>Website</Out> : null}
+          <Out href={l.ads}>See their ads</Out>
         </div>
+        <dl className="mt-4 grid gap-x-6 gap-y-2 border-t border-line pt-4 text-sm sm:grid-cols-2">
+          <Fact name="Phone">{lead.phone ? <a href={`tel:${lead.phone.replace(/[^\d+]/g, "")}`} className="hover:underline">{lead.phone}</a> : null}</Fact>
+          <Fact name="Email">{lead.email}</Fact>
+          <Fact name="Address">{lead.address}</Fact>
+          <Fact name="Google">{lead.google}</Fact>
+          <Fact name="Active">{lead.post.proof}</Fact>
+          <Fact name="You offer">{lead.offer}</Fact>
+          <Fact name="About them">{lead.facts.join(". ")}</Fact>
+        </dl>
       </header>
 
       {follow ? (
@@ -113,10 +130,13 @@ function One({ lead, follow, busy, run }: { lead: DeskLead; follow: boolean; bus
       <Text id={lead.id} field={field} label={follow ? "Follow-up, ready to send" : "Message, ready to send"} value={text} onChange={setText} rows={4} />
 
       <div>
-        <CopyOpen text={text} href={main.href} disabled={busy || writing || !text.trim()} big onDone={() => send(main)}>
-          Send on {main.label}
-        </CopyOpen>
-        <p className="mt-2 text-sm text-muted">The message is copied and the chat opens. Paste it there (Ctrl + V) and press send.</p>
+        <div className="flex flex-wrap items-start gap-3">
+          <CopyOpen text={text} href={main.href} disabled={busy || writing || !text.trim()} big onDone={() => send(main)}>
+            Send on {main.label}
+          </CopyOpen>
+          <CopyOnly text={text} />
+        </div>
+        <p className="mt-2 text-sm text-muted">Send on {main.label} copies the message, opens the chat and counts it as sent. Paste it there (Ctrl + V) and press send.</p>
       </div>
 
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-line pt-4 text-sm">
@@ -154,6 +174,32 @@ function One({ lead, follow, busy, run }: { lead: DeskLead; follow: boolean; bus
     </div>
   );
 }
+
+/** Only copies. Nothing is opened or counted. */
+function CopyOnly({ text }: { text: string }) {
+  const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
+  return (
+    <button
+      type="button"
+      className="btn-ghost w-full justify-center py-4 text-base sm:w-auto sm:px-8"
+      disabled={!text.trim()}
+      onClick={async () => {
+        setState((await copyText(text)) ? "copied" : "failed");
+        setTimeout(() => setState("idle"), 2000);
+      }}
+    >
+      {state === "copied" ? <Check className="size-4" /> : <Copy className="size-4" />} {state === "copied" ? "Copied" : state === "failed" ? "Couldn't copy" : "Copy message"}
+    </button>
+  );
+}
+
+const Fact = ({ name, children }: { name: string; children: ReactNode }) =>
+  children ? (
+    <div className="min-w-0">
+      <dt className="text-muted">{name}</dt>
+      <dd className="break-words">{children}</dd>
+    </div>
+  ) : null;
 
 const LINK = "text-muted underline underline-offset-2 hover:text-ink";
 

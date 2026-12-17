@@ -75,12 +75,18 @@ export type SxLead = {
   city: string | null;
   state: string | null;
   website: string | null;
+  phone: string | null;
+  email: string | null;
+  address: string | null;
+  rating: number | null;
+  review_count: number | null;
+  pay_signals: { key: string; label: string }[] | null;
   socials: Record<string, string>;
   fb_dead: boolean;
 };
 
 const COLS = `x.lead_id, x.handle, x.niche, x.stage, x.post, x.texts, x.version, x.via, x.dm_at, x.follow_at, x.replied_at, x.sample_at, x.client_at, x.closed_at,
-  l.name, l.city, l.state, l.website, l.socials, (l.extra ? 'fbDead') AS fb_dead`;
+  l.name, l.city, l.state, l.website, l.phone, l.email, l.address, l.rating, l.review_count, l.pay_signals, l.socials, (l.extra ? 'fbDead') AS fb_dead`;
 const FROM = `sx_leads x JOIN le_leads l ON l.id = x.lead_id`;
 /** They asked us to stop, anywhere in the app. */
 const ALLOWED = `NOT (l.extra ? 'optedOutAt') AND l.status <> 'lost'`;

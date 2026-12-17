@@ -48,6 +48,13 @@ const forDesk = (l: SxLead): DeskLead => ({
   texts: l.texts ?? {},
   via: l.via,
   messaged: day(l.dm_at),
+  phone: l.phone,
+  email: l.email,
+  address: l.address,
+  google: l.rating ? `${Number(l.rating).toFixed(1)} stars${l.review_count ? `, ${l.review_count.toLocaleString("en-US")} reviews` : ""}` : null,
+  // Only what is safe to say as a fact; a tracking tag on the site doesn't prove an ad is running.
+  facts: (l.pay_signals ?? []).filter((s) => ["established", "hiring", "paid_tools"].includes(s.key)).map((s) => s.label),
+  offer: l.post?.offer ? `${OFFERS[offerKey(l.post.offer)].label}${l.post.hook ? ` for ${l.post.hook}` : ""}` : null,
   links: linksFor(l),
 });
 
