@@ -110,7 +110,7 @@ const ANGLES = [
   "Start by saying what you do in five words or fewer, then get to them.",
 ];
 
-const BANNED =
+export const BANNED =
   /hope this finds|came across|stumbled upon|reach(ing)? out|touch base|circl(e|ing) back|following up|quick question|checking in|bumping|online presence|\bdigital\b|elevate|enhance|\bboost|leverage|seamless|stunning|sleek|\bmodern\b|game.?changer|next level|unlock|transform|cutting.edge|\bsolutions?\b|tailored|robust|passionate|delve|wanted to|\bi noticed\b|got buried|\bjust (leaving|sending|dropping|thought)|thought i'd/i;
 
 /** Stable pseudo-random pick. */

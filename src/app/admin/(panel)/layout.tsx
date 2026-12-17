@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
-import { BookOpenCheck, Database, Flame, LayoutDashboard, LogOut, MailCheck, Megaphone, Radar, Search, Send, Settings, Users } from "lucide-react";
+import { BookOpenCheck, Database, Flame, LayoutDashboard, LogOut, MailCheck, Megaphone, MessageCircle, Radar, Search, Send, Settings, Users } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { logout } from "../actions";
 import { HelpBot } from "@/components/admin/helper/help-bot";
@@ -19,6 +19,7 @@ const NAV = [
   { href: "/admin/lead-engine", label: "Lead Engine", icon: Radar },
   { href: "/admin/leads", label: "Leads", icon: Users },
   { href: "/admin/hot-leads", label: "Hot Leads", icon: Flame },
+  { href: "/admin/social-clients", label: "Social Clients", icon: MessageCircle },
   { href: "/admin/outreach", label: "Outreach", icon: Send },
   { href: "/admin/tracker", label: "Email Tracker", icon: MailCheck },
   { href: "/admin/social", label: "Social", icon: Megaphone },

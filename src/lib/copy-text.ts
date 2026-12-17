@@ -11,6 +11,11 @@ export async function copyText(text: string): Promise<boolean> {
   } catch {
     /* fall through */
   }
+  return copyNow(text);
+}
+
+/** Copies before the next line runs: needed when the same click also opens a new tab, which takes the focus away. */
+export function copyNow(text: string): boolean {
   const area = document.createElement("textarea");
   area.value = text;
   area.setAttribute("readonly", "");

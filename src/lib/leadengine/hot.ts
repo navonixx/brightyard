@@ -20,7 +20,8 @@ const FREE_MAIL = [
   "comcast.net", "att.net", "sbcglobal.net", "bellsouth.net", "verizon.net", "cox.net", "charter.net", "earthlink.net", "frontier.com", "windstream.net",
 ];
 const FREE = `split_part(lower(email), '@', 2) IN (${FREE_MAIL.map((d) => `'${d}'`).join(",")})`;
-const OPEN = `kind = 'business' AND status NOT IN ('lost','skip') AND NOT (extra ? 'optedOutAt')`;
+// 'sxAt' = being worked on the Social Clients page. One business, one conversation.
+const OPEN = `kind = 'business' AND status NOT IN ('lost','skip') AND NOT (extra ? 'optedOutAt') AND NOT (extra ? 'sxAt')`;
 /** Good Google reviews: worth a call even without a social page. */
 const LOVED = `(rating >= 4.3 AND review_count >= 10)`;
 
@@ -31,7 +32,7 @@ const WEAK = `${OPEN} AND ${ACTIVE_SQL} AND website IS NOT NULL AND COALESCE(dom
   AND (COALESCE((extra->>'siteScore')::int, 0) >= ${WEAK_SITE} OR EXISTS (SELECT 1 FROM jsonb_array_elements(pain_signals) p WHERE p->>'key' IN ('not_mobile','stale','no_https','cheap_template','thin')
     OR (p->>'key' = 'site_broken' AND p->>'label' ~* 'parked|404|410')))`;
 
-const YES = `(status IN ('replied','won') OR extra ? 'claimAt') AND status NOT IN ('lost','skip')`;
+const YES = `(status IN ('replied','won') OR extra ? 'claimAt') AND status NOT IN ('lost','skip') AND NOT (extra ? 'sxAt')`;
 
 export const TABS = {
   today: { label: "Send today" },

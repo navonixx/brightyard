@@ -198,6 +198,7 @@ export async function leSendOne(id: number, subject: string, body: string): Prom
   if (today >= cap) return { ok: false, stop: true, sentToday: today, message: `Daily limit reached (${cap}). More from one Gmail in a day lands in spam — continue tomorrow.` };
   const lead = await getLead(Number(id));
   if (!lead?.email) return { ok: false, sentToday: today, message: "No email address." };
+  if (lead.extra?.sxAt) return { ok: false, sentToday: today, message: `${lead.name} is being worked on the Social Clients page, so no email was sent.` };
   // A lead you already messaged on social media may still get its first email.
   const emailed = Boolean(lead.extra?.emailAt) || (lead.status === "contacted" && !["dm", "call"].includes(String(lead.extra?.contactVia ?? "")));
   if (emailed || !["new", "contacted"].includes(lead.status)) return { ok: false, sentToday: today, message: `${lead.name} was already contacted — skipped.` };
