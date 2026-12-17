@@ -3,10 +3,11 @@ import { getSetting, one, q, setSetting } from "@/lib/leadengine/db";
 
 /**
  * Social Clients: businesses set up for Facebook/Instagram ads (Meta Pixel on their site; that
- * alone doesn't prove an ad is running today) and with an Instagram account. They are won in small steps, all by hand:
- *   comment on a post, message a day later, one follow-up, free sample, monthly work.
+ * alone doesn't prove an ad is running today) and with an Instagram account. The app does the
+ * looking and the writing (prepare.ts); the user presses one button per business and sends by hand:
+ *   message, one follow-up, free sample, monthly work.
  *
- * It has its own table and its own numbers. The moment one is touched, `extra.sxAt` is set on the
+ * It has its own table and its own numbers. Once a message is ready, `extra.sxAt` is set on the
  * Lead Engine row, which takes the business out of Hot Leads and the email list: nobody hears from
  * us twice.
  */
@@ -48,11 +49,11 @@ function ready(): Promise<void> {
   return g.__sxReady;
 }
 
-export type Stage = "new" | "warm" | "messaged" | "replied" | "sample" | "client" | "no" | "skip";
-export type Task = "warm" | "dm" | "follow";
-export type PostKind = "video" | "result" | "offer" | "event" | "team" | "photo";
-export type Post = { kind?: PostKind; detail?: string; ads?: "yes" | "no"; offer?: string };
-export type SxTexts = { comment?: string; dm?: string; follow?: string; yes?: string; sample?: string; monthly?: string };
+export type Stage = "new" | "messaged" | "replied" | "sample" | "client" | "no" | "skip";
+export type Task = "dm" | "follow";
+/** What the app found out: what to offer, the thing on their website the message names, why we think they are active. */
+export type Post = { offer?: string; hook?: string; who?: string; proof?: string; readyAt?: string; prepAt?: string; notBefore?: string; tries?: number };
+export type SxTexts = { dm?: string; follow?: string; yes?: string; sample?: string; monthly?: string };
 
 export type SxLead = {
   lead_id: number;
@@ -63,8 +64,6 @@ export type SxLead = {
   texts: SxTexts;
   version: number;
   via: string | null;
-  warmed_at: Date | string | null;
-  dm_from: Date | string | null;
   dm_at: Date | string | null;
   follow_at: Date | string | null;
   replied_at: Date | string | null;
@@ -80,7 +79,7 @@ export type SxLead = {
   fb_dead: boolean;
 };
 
-const COLS = `x.lead_id, x.handle, x.niche, x.stage, x.post, x.texts, x.version, x.via, x.warmed_at, x.dm_from, x.dm_at, x.follow_at, x.replied_at, x.sample_at, x.client_at, x.closed_at,
+const COLS = `x.lead_id, x.handle, x.niche, x.stage, x.post, x.texts, x.version, x.via, x.dm_at, x.follow_at, x.replied_at, x.sample_at, x.client_at, x.closed_at,
   l.name, l.city, l.state, l.website, l.socials, (l.extra ? 'fbDead') AS fb_dead`;
 const FROM = `sx_leads x JOIN le_leads l ON l.id = x.lead_id`;
 /** They asked us to stop, anywhere in the app. */
@@ -89,12 +88,10 @@ const ALLOWED = `NOT (l.extra ? 'optedOutAt') AND l.status <> 'lost'`;
 const UNTOUCHED = `l.status = 'new' AND l.contacted_at IS NULL AND NOT EXISTS (SELECT 1 FROM le_leads s WHERE s.domain = l.domain AND s.id <> l.id AND (s.status <> 'new' OR s.extra ? 'optedOutAt'))`;
 
 export const FOLLOW_AFTER_DAYS = 3;
-/** Message the day after the comment: long enough to look natural, short enough to be remembered. */
-const DM_AFTER = "20 hours";
 
+const FRESH = `x.stage = 'new' AND ${ALLOWED} AND ${UNTOUCHED}`;
 const TASK_WHERE: Record<Task, string> = {
-  warm: `x.stage = 'new' AND ${ALLOWED} AND ${UNTOUCHED}`,
-  dm: `x.stage = 'warm' AND x.dm_from <= now() AND ${ALLOWED}`,
+  dm: `${FRESH} AND x.texts ? 'dm'`,
   follow: `x.stage = 'messaged' AND x.follow_at IS NULL AND x.dm_at <= now() - interval '${FOLLOW_AFTER_DAYS} days' AND x.dm_at > now() - interval '30 days' AND ${ALLOWED}`,
 };
 
@@ -130,61 +127,87 @@ export async function fillList(): Promise<number> {
 
 export async function nicheCounts(): Promise<{ niche: string; n: number }[]> {
   await ready();
-  const rows = await q<{ niche: string; n: number }>(`SELECT x.niche, count(*)::int AS n FROM ${FROM} WHERE ${TASK_WHERE.warm} AND x.niche IS NOT NULL GROUP BY 1 ORDER BY 2 DESC`);
+  const rows = await q<{ niche: string; n: number }>(`SELECT x.niche, count(*)::int AS n FROM ${FROM} WHERE ${FRESH} AND x.niche IS NOT NULL GROUP BY 1 ORDER BY 2 DESC`);
   return rows.map((r) => ({ niche: r.niche, n: Number(r.n) }));
+}
+
+// ── Getting ready (see prepare.ts) ─────────────────────────────────────
+
+const IN_NICHES = `x.niche = ANY(string_to_array($1, ','))`;
+
+export async function readyCount(niches: readonly string[]): Promise<number> {
+  await ready();
+  return Number((await one<{ n: number }>(`SELECT count(*)::int AS n FROM ${FROM} WHERE ${TASK_WHERE.dm} AND ${IN_NICHES}`, [niches.join(",")]))?.n ?? 0);
+}
+
+/** Takes the next few to get ready. Marked while being worked on, so two open tabs don't do the same one twice. */
+export async function claimNext(niches: readonly string[], n: number): Promise<SxLead[]> {
+  await ready();
+  const rows = await q<{ lead_id: number }>(
+    `UPDATE sx_leads SET post = post || jsonb_build_object('prepAt', now(), 'tries', COALESCE((post->>'tries')::int, 0) + 1)
+     WHERE lead_id IN (
+       SELECT x.lead_id FROM ${FROM}
+       WHERE ${FRESH} AND NOT (x.texts ? 'dm') AND ${IN_NICHES} AND COALESCE((x.post->>'tries')::int, 0) < 3
+         AND COALESCE((x.post->>'prepAt')::timestamptz, '-infinity') < now() - interval '3 minutes' AND COALESCE((x.post->>'notBefore')::timestamptz, '-infinity') < now()
+       ORDER BY COALESCE((x.post->>'tries')::int, 0), x.score DESC, x.lead_id LIMIT ${Math.floor(n)} FOR UPDATE OF x SKIP LOCKED)
+     RETURNING lead_id`,
+    [niches.join(",")],
+  );
+  return rows.length ? q<SxLead>(`SELECT ${COLS} FROM ${FROM} WHERE x.lead_id = ANY(string_to_array($1, ',')::int[])`, [rows.map((r) => r.lead_id).join(",")]) : [];
+}
+
+/** The message is written: from here on this business belongs to this page. */
+export async function saveReady(id: number, post: Post, texts: SxTexts, version: number) {
+  const rows = await q(`UPDATE sx_leads SET post = $2::text::jsonb, texts = $3::text::jsonb, version = $4, updated_at = now() WHERE lead_id = $1 AND stage = 'new' RETURNING lead_id`, [id, JSON.stringify(post), JSON.stringify(texts), version]);
+  if (rows.length) await claim(id);
+}
+
+/** Not worth writing to: closed, quiet, a chain, or somebody else's website. */
+export async function drop(id: number, why: string): Promise<void> {
+  await q(`UPDATE sx_leads SET stage = 'skip', closed_at = now(), why = $2, updated_at = now() WHERE lead_id = $1 AND stage = 'new'`, [id, why]);
+}
+
+/** Can't be checked now; try again from this day on. */
+export async function later(id: number, from: Date): Promise<void> {
+  await q(`UPDATE sx_leads SET post = jsonb_build_object('notBefore', $2::text) WHERE lead_id = $1`, [id, from.toISOString()]);
 }
 
 // ── Today ──────────────────────────────────────────────────────────────
 
 export const DM_CAPS = [5, 10, 15] as const;
-export const WARM_CAPS = [10, 20, 30] as const;
+/** Messages kept ready on top of today's, so nobody has to wait for one. */
+export const READY_AHEAD = 4;
 
-export async function caps() {
-  const [dm, warm] = await Promise.all([getSetting("sxDmCap", "5"), getSetting("sxWarmCap", "20")]);
-  return { dm: Number(dm) || 5, warm: Number(warm) || 20 };
-}
+export const getCap = async () => Number(await getSetting("sxDmCap", "5")) || 5;
 
-export async function setCap(which: "dm" | "warm", n: number) {
-  const ok = which === "dm" ? (DM_CAPS as readonly number[]).includes(n) : (WARM_CAPS as readonly number[]).includes(n);
-  if (ok) await setSetting(which === "dm" ? "sxDmCap" : "sxWarmCap", String(n));
+export async function setCap(n: number) {
+  const ok = (DM_CAPS as readonly number[]).includes(n);
+  if (ok) await setSetting("sxDmCap", String(n));
   return ok;
 }
 
 export type QueueItem = { lead: SxLead; task: Task };
 
-const pick = (task: Task, extra: string, order: string, limit: number, params: unknown[] = []) =>
-  limit > 0 ? q<SxLead>(`SELECT ${COLS} FROM ${FROM} WHERE ${TASK_WHERE[task]} ${extra} ORDER BY ${order} LIMIT ${Math.floor(limit)}`, params) : Promise.resolve([] as SxLead[]);
-
 export async function today(niches: readonly string[]) {
   await ready();
-  const cap = await caps();
-  const [used, due] = await Promise.all([
-    one<{ dm: number; warm: number }>(
-      `SELECT (count(*) FILTER (WHERE dm_at >= date_trunc('day', now())) + count(*) FILTER (WHERE follow_at >= date_trunc('day', now())))::int AS dm,
-              count(*) FILTER (WHERE warmed_at >= date_trunc('day', now()))::int AS warm FROM sx_leads`,
-    ),
-    one<{ dm: number; follow: number }>(`SELECT count(*) FILTER (WHERE ${TASK_WHERE.dm})::int AS dm, count(*) FILTER (WHERE ${TASK_WHERE.follow})::int AS follow FROM ${FROM}`),
-  ]);
-  const done = { dm: Number(used?.dm ?? 0), warm: Number(used?.warm ?? 0) };
-  const waiting = Number(due?.dm ?? 0) + Number(due?.follow ?? 0);
-  const left = { dm: Math.max(0, cap.dm - done.dm), warm: Math.max(0, cap.warm - done.warm) };
-  const follows = await pick("follow", "", "x.dm_at, x.lead_id", left.dm);
-  const [dms, warms] = await Promise.all([
-    pick("dm", "", "x.dm_from, x.lead_id", left.dm - follows.length),
-    pick("warm", `AND x.niche = ANY(string_to_array($1, ','))`, "x.score DESC, x.lead_id", left.warm, [niches.join(",")]),
-  ]);
-  const queue: QueueItem[] = [
-    ...follows.map((lead) => ({ lead, task: "follow" as const })),
-    ...dms.map((lead) => ({ lead, task: "dm" as const })),
-    ...warms.map((lead) => ({ lead, task: "warm" as const })),
-  ];
-  return { queue, cap, done, heldBack: Math.max(0, waiting - follows.length - dms.length) };
+  const cap = await getCap();
+  const used = await one<{ n: number }>(
+    `SELECT (count(*) FILTER (WHERE dm_at >= date_trunc('day', now())) + count(*) FILTER (WHERE follow_at >= date_trunc('day', now())))::int AS n FROM sx_leads`,
+  );
+  const done = Number(used?.n ?? 0);
+  const left = Math.max(0, cap - done);
+  const follows = left ? await q<SxLead>(`SELECT ${COLS} FROM ${FROM} WHERE ${TASK_WHERE.follow} ORDER BY x.dm_at, x.lead_id LIMIT ${left}`) : [];
+  const open = left - follows.length;
+  // In the order they got ready: one that gets ready now must never replace the one on the screen.
+  const dms = open > 0 ? await q<SxLead>(`SELECT ${COLS} FROM ${FROM} WHERE ${TASK_WHERE.dm} AND ${IN_NICHES} ORDER BY x.post->>'readyAt', x.lead_id LIMIT ${open}`, [niches.join(",")]) : [];
+  const queue: QueueItem[] = [...follows.map((lead) => ({ lead, task: "follow" as const })), ...dms.map((lead) => ({ lead, task: "dm" as const }))];
+  return { queue, cap, done, ready: await readyCount(niches) };
 }
 
 /** One lead opened by its link, if there is something to do for it right now. */
 export async function taskFor(id: number): Promise<QueueItem | null> {
   await ready();
-  for (const task of ["follow", "dm", "warm"] as const) {
+  for (const task of ["follow", "dm"] as const) {
     const lead = await one<SxLead>(`SELECT ${COLS} FROM ${FROM} WHERE x.lead_id = $1 AND ${TASK_WHERE[task]}`, [id]);
     if (lead) return { lead, task };
   }
@@ -201,7 +224,7 @@ export async function getSx(id: number): Promise<SxLead | null> {
 export async function tabCounts() {
   await ready();
   const r = await one<Record<string, number>>(
-    `SELECT count(*)::int AS total, count(*) FILTER (WHERE x.stage IN ('warm','messaged') AND ${ALLOWED})::int AS waiting, count(*) FILTER (WHERE x.stage IN ('replied','sample'))::int AS replies FROM ${FROM}`,
+    `SELECT count(*)::int AS total, count(*) FILTER (WHERE x.stage = 'messaged' AND ${ALLOWED})::int AS waiting, count(*) FILTER (WHERE x.stage IN ('replied','sample'))::int AS replies FROM ${FROM}`,
   );
   return { total: Number(r?.total ?? 0), waiting: Number(r?.waiting ?? 0), replies: Number(r?.replies ?? 0) };
 }
@@ -210,7 +233,7 @@ export async function waitingList(search: string, limit = 200): Promise<SxLead[]
   await ready();
   const s = search.trim().replace(/^@/, "");
   return q<SxLead>(
-    `SELECT ${COLS} FROM ${FROM} WHERE x.stage IN ('warm','messaged') AND ${ALLOWED} ${s ? "AND (l.name ILIKE $1 OR x.handle ILIKE $1)" : ""} ORDER BY COALESCE(x.dm_at, x.warmed_at, x.dm_from) DESC LIMIT ${limit}`,
+    `SELECT ${COLS} FROM ${FROM} WHERE x.stage = 'messaged' AND ${ALLOWED} ${s ? "AND (l.name ILIKE $1 OR x.handle ILIKE $1)" : ""} ORDER BY x.dm_at DESC LIMIT ${limit}`,
     s ? [`%${s.replace(/[%_\\]/g, "\\$&")}%`] : [],
   );
 }
@@ -220,19 +243,17 @@ export async function replyList(): Promise<SxLead[]> {
   return q<SxLead>(`SELECT ${COLS} FROM ${FROM} WHERE x.stage IN ('replied','sample') ORDER BY (x.stage = 'replied') DESC, x.updated_at LIMIT 100`);
 }
 
-export type ResultRow = { key: string; commented: number; messaged: number; replied: number; samples: number; clients: number };
-const RESULT = `count(x.warmed_at)::int AS commented, count(x.dm_at)::int AS messaged, count(*) FILTER (WHERE x.dm_at IS NOT NULL AND x.replied_at IS NOT NULL)::int AS replied, count(x.sample_at)::int AS samples, count(x.client_at)::int AS clients`;
+export type ResultRow = { key: string; messaged: number; replied: number; samples: number; clients: number };
+const RESULT = `count(x.dm_at)::int AS messaged, count(*) FILTER (WHERE x.dm_at IS NOT NULL AND x.replied_at IS NOT NULL)::int AS replied, count(x.sample_at)::int AS samples, count(x.client_at)::int AS clients`;
 
 export async function results() {
   await ready();
-  const touched = `(x.warmed_at IS NOT NULL OR x.dm_at IS NOT NULL)`;
-  const [total, niche, start, offer] = await Promise.all([
+  const [total, niche, offer] = await Promise.all([
     q<ResultRow>(`SELECT 'all' AS key, ${RESULT} FROM sx_leads x`),
-    q<ResultRow>(`SELECT x.niche AS key, ${RESULT} FROM sx_leads x WHERE ${touched} GROUP BY 1 ORDER BY 3 DESC, 2 DESC`),
-    q<ResultRow>(`SELECT CASE WHEN x.warmed_at IS NULL THEN 'cold' ELSE 'warm' END AS key, ${RESULT} FROM sx_leads x WHERE x.dm_at IS NOT NULL GROUP BY 1 ORDER BY 1 DESC`),
-    q<ResultRow>(`SELECT COALESCE(x.post->>'offer', 'video') AS key, ${RESULT} FROM sx_leads x WHERE x.dm_at IS NOT NULL GROUP BY 1 ORDER BY 3 DESC`),
+    q<ResultRow>(`SELECT x.niche AS key, ${RESULT} FROM sx_leads x WHERE x.dm_at IS NOT NULL GROUP BY 1 ORDER BY 2 DESC`),
+    q<ResultRow>(`SELECT COALESCE(x.post->>'offer', 'video') AS key, ${RESULT} FROM sx_leads x WHERE x.dm_at IS NOT NULL GROUP BY 1 ORDER BY 2 DESC`),
   ]);
-  return { total: total[0], niche, start, offer };
+  return { total: total[0], niche, offer };
 }
 
 // ── Steps ──────────────────────────────────────────────────────────────
@@ -252,33 +273,21 @@ const claim = (id: number) => q(`UPDATE le_leads SET updated_at = now(), extra =
 
 const isAllowed = async (id: number) => Boolean(await one(`SELECT 1 AS ok FROM le_leads l WHERE l.id = $1 AND ${ALLOWED}`, [id]));
 /** Checked again at the click: the same business may have been written to from Hot Leads meanwhile. */
-const isFresh = async (id: number) => Boolean(await one(`SELECT 1 AS ok FROM ${FROM} WHERE x.lead_id = $1 AND ${TASK_WHERE.warm}`, [id]));
-
-export async function markWarmed(id: number) {
-  if (!(await isFresh(id))) return false;
-  const ok = await step(id, ["new"], `stage = 'warm', warmed_at = now(), dm_from = now() + interval '${DM_AFTER}'`);
-  if (ok) await claim(id);
-  return ok;
-}
-
-/** Straight to the message, without a comment first. */
-export async function skipComment(id: number) {
-  if (!(await isFresh(id))) return false;
-  const ok = await step(id, ["new"], `stage = 'warm', dm_from = now()`);
-  if (ok) await claim(id);
-  return ok;
-}
+const isFresh = async (id: number) => Boolean(await one(`SELECT 1 AS ok FROM ${FROM} WHERE x.lead_id = $1 AND ${FRESH}`, [id]));
 
 export const VIAS = ["instagram", "facebook"] as const;
 export type Via = (typeof VIAS)[number];
 
 export async function markDm(id: number, via: Via) {
-  return (await isAllowed(id)) && step(id, ["warm"], `stage = 'messaged', dm_at = now(), via = $2`, [via]);
+  if (!(await isFresh(id))) return false;
+  const ok = await step(id, ["new"], `stage = 'messaged', dm_at = now(), via = $2`, [via]);
+  if (ok) await claim(id);
+  return ok;
 }
 export async function markFollow(id: number) {
   return (await isAllowed(id)) && step(id, ["messaged"], `follow_at = now()`);
 }
-export const markReplied = (id: number) => step(id, ["warm", "messaged"], `stage = 'replied', replied_at = now()`);
+export const markReplied = (id: number) => step(id, ["messaged"], `stage = 'replied', replied_at = now()`);
 export const markSample = (id: number) => step(id, ["replied"], `stage = 'sample', sample_at = now()`);
 
 export async function markClient(id: number) {
@@ -289,13 +298,14 @@ export async function markClient(id: number) {
 
 /** They said no. Closed everywhere: no other page may write to them again. */
 export async function markNo(id: number) {
-  const ok = await step(id, ["warm", "messaged", "replied", "sample"], `stage = 'no', closed_at = now(), replied_at = COALESCE(x.replied_at, now())`);
+  const ok = await step(id, ["messaged", "replied", "sample"], `stage = 'no', closed_at = now(), replied_at = COALESCE(x.replied_at, now())`);
   if (ok) await q(`UPDATE le_leads SET status = 'lost', updated_at = now() WHERE ${SAME}`, [id]);
   return ok;
 }
 
-export const SKIP_REASONS = ["quiet", "wrong", "nochat"] as const;
-export const markSkip = (id: number, why: (typeof SKIP_REASONS)[number]) => step(id, ["new", "warm"], `stage = 'skip', closed_at = now(), why = $2`, [why]);
+export const markSkip = (id: number) => step(id, ["new"], `stage = 'skip', closed_at = now(), why = 'skipped by you'`);
+/** Pressed right after "Send": the chat could not be opened, so it doesn't count as a message. */
+export const markNoChat = (id: number) => step(id, ["messaged"], `stage = 'skip', closed_at = now(), why = 'no chat', dm_at = NULL, via = NULL`);
 
 export async function undo(id: number): Promise<boolean> {
   await ready();
@@ -303,13 +313,12 @@ export async function undo(id: number): Promise<boolean> {
   const before = await one<{ stage: Stage }>(`SELECT stage FROM sx_leads WHERE lead_id = $1 AND prev IS NOT NULL`, [id]);
   if (!before) return false;
   const row = await one<{ stage: Stage }>(
-    `UPDATE sx_leads x SET stage = x.prev->>'stage', via = x.prev->>'via', why = x.prev->>'why', ${["warmed_at", "dm_from", "dm_at", "follow_at", "replied_at", "sample_at", "client_at", "closed_at"].map(at).join(", ")},
+    `UPDATE sx_leads x SET stage = x.prev->>'stage', via = x.prev->>'via', why = x.prev->>'why', ${["dm_at", "follow_at", "replied_at", "sample_at", "client_at", "closed_at"].map(at).join(", ")},
        prev = NULL, updated_at = now() WHERE x.lead_id = $1 RETURNING x.stage`,
     [id],
   );
   if (before.stage === "no") await q(`UPDATE le_leads SET status = 'new', updated_at = now() WHERE ${SAME} AND status = 'lost' AND NOT (extra ? 'optedOutAt')`, [id]);
   if (before.stage === "client") await q(`UPDATE le_leads SET status = 'new', updated_at = now() WHERE id = $1 AND status = 'won'`, [id]);
-  if (row?.stage === "new") await q(`UPDATE le_leads SET extra = extra - 'sxAt', updated_at = now() WHERE ${SAME}`, [id]);
   return Boolean(row);
 }
 
@@ -323,9 +332,4 @@ export async function saveTexts(id: number, post: Post, texts: SxTexts, version:
 export async function saveText(id: number, key: keyof SxTexts, text: string) {
   await ready();
   await q(`UPDATE sx_leads SET texts = texts || jsonb_build_object($2::text, $3::text), updated_at = now() WHERE lead_id = $1`, [id, key, text]);
-}
-
-export async function recentOpenings(id: number): Promise<string[]> {
-  const rows = await q<{ t: string | null }>(`SELECT texts->>'dm' AS t FROM sx_leads WHERE texts ? 'dm' AND lead_id <> $1 ORDER BY updated_at DESC LIMIT 8`, [id]);
-  return rows.map((r) => (r.t ?? "").split(/(?<=[.?])\s/)[0]).filter(Boolean);
 }

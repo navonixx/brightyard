@@ -6,10 +6,10 @@ import { getSettings } from "@/lib/data";
 import { nicheLabel } from "@/lib/leadengine/niches";
 import { linksFor } from "@/lib/socialclients/links";
 import { OFFERS, offerKey } from "@/lib/socialclients/offers";
-import { DM_CAPS, FOLLOW_AFTER_DAYS, nicheCounts, replyList, results, START_NICHES, tabCounts, taskFor, today, waitingList, WARM_CAPS, type ResultRow, type SxLead } from "@/lib/socialclients/store";
+import { DM_CAPS, FOLLOW_AFTER_DAYS, nicheCounts, replyList, results, READY_AHEAD, START_NICHES, tabCounts, taskFor, today, waitingList, type ResultRow, type SxLead } from "@/lib/socialclients/store";
 import { sxFill } from "@/app/admin/social-clients-actions";
 import { PageSkeleton } from "@/components/admin/skeleton";
-import { CapPicker, Desk, type DeskLead } from "@/components/admin/social-clients/desk";
+import { CapPicker, Desk, GetReady, type DeskLead } from "@/components/admin/social-clients/desk";
 import { Replies, Waiting, type WaitingRow } from "@/components/admin/social-clients/lists";
 import { ActionButton } from "@/components/admin/ui";
 
@@ -19,10 +19,10 @@ const TABS = { today: "Today", waiting: "Waiting", replies: "Replies", results: 
 type Tab = keyof typeof TABS;
 
 const INTRO: Record<Tab, string> = {
-  today: "Businesses whose website is set up for Facebook and Instagram ads, so they are likely to need videos, images and pages. Comment on a post first, send the message the next day.",
-  waiting: "Everyone you commented on or messaged. When someone answers, find them here and press They replied.",
+  today: "One business at a time, with the message already written. Press the button, paste, send. The next one comes by itself.",
+  waiting: "Everyone you messaged. When someone answers, find them here and press They replied.",
   replies: "People who wrote back. Answer these before you do anything else.",
-  results: "What your comments and messages brought in.",
+  results: "What your messages brought in.",
 };
 
 export default function SocialClientsPage({ searchParams }: { searchParams: SP }) {
@@ -44,9 +44,9 @@ const forDesk = (l: SxLead): DeskLead => ({
   kind: l.niche ? nicheLabel(l.niche) : "",
   handle: l.handle,
   post: l.post ?? {},
+  version: l.version,
   texts: l.texts ?? {},
   via: l.via,
-  commented: day(l.warmed_at),
   messaged: day(l.dm_at),
   links: linksFor(l),
 });
@@ -98,7 +98,7 @@ async function Today({ niche, id }: { niche: string; id: number | null }) {
   const single = counts.some((c) => c.niche === niche) ? niche : null;
   const [t, opened] = await Promise.all([today(single ? [single] : START_NICHES), id ? taskFor(id) : null]);
   const current = opened ?? t.queue[0] ?? null;
-  const upNext = t.queue.filter((x) => x.lead.lead_id !== current?.lead.lead_id).slice(0, 8);
+  const full = t.done >= t.cap;
   const n = (k: string) => counts.find((c) => c.niche === k)?.n ?? 0;
   const start = START_NICHES.reduce((a, k) => a + n(k), 0);
   const isStart = (k: string) => (START_NICHES as readonly string[]).includes(k);
@@ -116,63 +116,48 @@ async function Today({ niche, id }: { niche: string; id: number | null }) {
   );
   return (
     <>
-      <div className="grid gap-3 sm:grid-cols-2">
-        <Meter label="Comments today" n={t.done.warm} of={t.cap.warm} picker={<CapPicker which="warm" value={t.cap.warm} options={WARM_CAPS} label="Comments a day" />} />
-        <Meter
-          label="Messages today"
-          n={t.done.dm}
-          of={t.cap.dm}
-          picker={<CapPicker which="dm" value={t.cap.dm} options={DM_CAPS} label="Messages a day" />}
-          note={t.heldBack ? `${t.heldBack} more ${t.heldBack === 1 ? "is" : "are"} ready and will wait for tomorrow.` : t.cap.dm > 5 ? "New account? Stay at 5 a day for the first two weeks." : undefined}
-        />
+      <div className="flex max-w-2xl flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+        <p>
+          <span className="font-semibold tabular-nums">
+            {t.done} of {t.cap}
+          </span>{" "}
+          sent today
+        </p>
+        <div className="h-1.5 min-w-24 flex-1 overflow-hidden rounded-full bg-line/70">
+          <div className="h-full rounded-full bg-emerald-500" style={{ width: `${Math.min(100, (t.done / Math.max(1, t.cap)) * 100)}%` }} />
+        </div>
+        <CapPicker value={t.cap} options={DM_CAPS} />
+        {t.cap > 5 ? <p className="basis-full text-muted">New account? Stay at 5 a day for the first two weeks.</p> : null}
       </div>
-      <nav aria-label="Kind of business" className="flex flex-wrap items-center gap-2">
-        {chip(null, "Gyms, salons and spas", start)}
-        {START_NICHES.filter((k) => n(k)).map((k) => chip(k, nicheLabel(k), n(k)))}
-        {others.length ? (
-          <details className="basis-full" open={Boolean(single && !isStart(single))}>
-            <summary className="cursor-pointer py-1 text-sm text-muted hover:text-ink">Other kinds of business</summary>
-            <div className="mt-2 flex flex-wrap gap-2">{others.map((c) => chip(c.niche, nicheLabel(c.niche), c.n))}</div>
-          </details>
-        ) : null}
-      </nav>
+      {/* Always on the page, also while the next message is being written: it holds the Undo line. */}
       <Desk
         current={current ? { lead: forDesk(current.lead), task: current.task } : null}
-        upNext={upNext.map((u) => ({ id: u.lead.lead_id, name: u.lead.name, task: u.task }))}
         base={single ? `${PATH}?niche=${single}` : PATH}
-        limitReached={t.done.dm >= t.cap.dm}
         empty={
-          <div className="card p-6">
-            <h2 className="font-semibold">Done for today</h2>
-            <p className="mt-1 text-sm text-muted">
-              {t.done.warm >= t.cap.warm ? "You did all of today's comments. The messages for them are ready tomorrow." : "Nobody is left in this group. Pick another kind of business above."} Check{" "}
-              <Link href={`${PATH}?tab=waiting`} className="text-brand hover:underline">
-                Waiting
-              </Link>{" "}
-              for new answers.
-            </p>
-          </div>
+          full ? (
+            <div className="card p-6">
+              <h2 className="font-semibold">Done for today</h2>
+              <p className="mt-1 text-sm text-muted">
+                You sent today&apos;s {t.cap} messages. The next ones are ready tomorrow. Check{" "}
+                <Link href={`${PATH}?tab=waiting`} className="text-brand hover:underline">
+                  Waiting
+                </Link>{" "}
+                for new answers.
+              </p>
+            </div>
+          ) : null
         }
       />
+      <GetReady key={single ?? "start"} niche={single} short={t.ready < t.cap + READY_AHEAD} waiting={!current && !full} />
+      <details className="max-w-2xl" open={Boolean(single)}>
+        <summary className="cursor-pointer py-1 text-sm text-muted hover:text-ink">Choose another kind of business</summary>
+        <nav aria-label="Kind of business" className="mt-2 flex flex-wrap gap-2">
+          {chip(null, "Gyms, salons and spas", start)}
+          {START_NICHES.filter((k) => n(k)).map((k) => chip(k, nicheLabel(k), n(k)))}
+          {others.map((c) => chip(c.niche, nicheLabel(c.niche), c.n))}
+        </nav>
+      </details>
     </>
-  );
-}
-
-function Meter({ label, n, of, picker, note }: { label: string; n: number; of: number; picker: React.ReactNode; note?: string }) {
-  return (
-    <div className="card px-5 py-4">
-      <div className="flex items-center justify-between gap-3">
-        <p className="text-sm text-muted">{label}</p>
-        {picker}
-      </div>
-      <p className="mt-1 font-display text-2xl font-semibold tabular-nums">
-        {n} <span className="text-base font-normal text-muted">of {of}</span>
-      </p>
-      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-line/70">
-        <div className="h-full rounded-full bg-emerald-500" style={{ width: `${Math.min(100, (n / Math.max(1, of)) * 100)}%` }} />
-      </div>
-      {note ? <p className="mt-2 text-xs text-muted">{note}</p> : null}
-    </div>
   );
 }
 
@@ -186,14 +171,10 @@ const inDays = (t: number, now: number) => {
 
 function waitingRow(l: SxLead, now: number): WaitingRow {
   const dm = ms(l.dm_at);
-  const from = ms(l.dm_from) ?? 0;
   const followFrom = dm ? dm + FOLLOW_AFTER_DAYS * DAY : 0;
   let next: string;
   let ready = false;
-  if (!dm) {
-    ready = from <= now;
-    next = ready ? "Message is ready to send" : `Message them ${inDays(from, now)}`;
-  } else if (l.follow_at || now - dm > 30 * DAY) next = "Nothing more to send";
+  if (l.follow_at || (dm && now - dm > 30 * DAY)) next = "Nothing more to send";
   else {
     ready = followFrom <= now;
     next = ready ? "Follow-up is ready to send" : `Follow up ${inDays(followFrom, now)}`;
@@ -203,7 +184,7 @@ function waitingRow(l: SxLead, now: number): WaitingRow {
     name: l.name,
     handle: l.handle,
     place: [l.city, l.state].filter(Boolean).join(", "),
-    did: l.follow_at ? `Followed up ${day(l.follow_at)}` : dm ? `Messaged ${day(l.dm_at)} on ${l.via === "facebook" ? "Facebook" : "Instagram"}` : l.warmed_at ? `Commented ${day(l.warmed_at)}` : "Not commented",
+    did: l.follow_at ? `Followed up ${day(l.follow_at)}` : `Messaged ${day(l.dm_at)} on ${l.via === "facebook" ? "Facebook" : "Instagram"}`,
     next,
     ready,
     href: `${PATH}?id=${l.lead_id}`,
@@ -222,7 +203,7 @@ async function WaitingTab({ search }: { search: string }) {
         <input className="input" name="q" defaultValue={search} placeholder="Name or @instagram" aria-label="Find a business" />
         <button className="btn-ghost">Find</button>
       </form>
-      <Waiting rows={rows.map((r) => waitingRow(r, now))} empty={search ? `Nobody called "${search}" is waiting.` : "Nobody is waiting. Comment on a post in Today."} />
+      <Waiting rows={rows.map((r) => waitingRow(r, now))} empty={search ? `Nobody called "${search}" is waiting.` : "Nobody is waiting. Send your first message in Today."} />
     </>
   );
 }
@@ -242,7 +223,6 @@ async function ResultsTab() {
   const r = await results();
   const t = r.total;
   const tiles = [
-    { label: "Commented", v: Number(t?.commented ?? 0) },
     { label: "Messaged", v: Number(t?.messaged ?? 0) },
     { label: "Replied", v: Number(t?.replied ?? 0) },
     { label: "Got a sample", v: Number(t?.samples ?? 0) },
@@ -250,7 +230,7 @@ async function ResultsTab() {
   ];
   return (
     <>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {tiles.map((x) => (
           <div key={x.label} className="card px-5 py-4">
             <p className="text-sm text-muted">{x.label}</p>
@@ -260,7 +240,6 @@ async function ResultsTab() {
       </div>
       <p className="max-w-3xl text-sm text-muted">Judge a group only after about 50 messages. Below that, one reply more or less changes everything.</p>
       <Table title="By kind of business" first="Business" rows={r.niche} name={(k) => nicheLabel(k)} />
-      <Table title="Comment first, or message straight away" first="Start" rows={r.start} name={(k) => (k === "cold" ? "Message only" : "Comment first")} />
       <Table title="By free sample" first="Sample" rows={r.offer} name={(k) => OFFERS[offerKey(k)].label} />
       <div className="card flex flex-wrap items-center justify-between gap-4 p-5">
         <p className="max-w-xl text-sm text-muted">New businesses from the Lead Engine are not added by themselves. Press this after you collected more.</p>
@@ -283,7 +262,7 @@ function Table({ title, first, rows, name }: { title: string; first: string; row
           <thead className="border-b border-line text-muted">
             <tr>
               <th className="px-4 py-2.5 text-left font-medium">{first}</th>
-              {["Commented", "Messaged", "Replied", "Reply rate", "Clients"].map((h) => (
+              {["Messaged", "Replied", "Reply rate", "Clients"].map((h) => (
                 <th key={h} className="px-4 py-2.5 text-right font-medium">
                   {h}
                 </th>
@@ -294,7 +273,6 @@ function Table({ title, first, rows, name }: { title: string; first: string; row
             {rows.map((r) => (
               <tr key={r.key ?? "none"}>
                 <td className="px-4 py-2.5 font-medium">{name(r.key)}</td>
-                <td className={num}>{r.commented}</td>
                 <td className={num}>{r.messaged}</td>
                 <td className={num}>{r.replied}</td>
                 <td className={num}>{rate(r)}</td>

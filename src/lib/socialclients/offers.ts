@@ -17,17 +17,17 @@ export const OFFERS = {
   video: {
     label: "Short video ad",
     make: "make short video ads",
-    sample: "turn it into a 10 second ad for you",
+    sample: "make you a 10 second video ad",
     monthly: "make you a few video ads every month",
-    todo: "Make one 10 second vertical video from their own post, with their name and one line of text.",
+    todo: "Make one 10 second vertical video with their name and one line of text.",
     ask: "Is there one class, service or offer you'd like it to show?",
   },
   images: {
     label: "Ad images",
     make: "make ad images",
-    sample: "make you two ad images from it",
+    sample: "make you two ad images",
     monthly: "make you a fresh set of ad images every month",
-    todo: "Make two square ad images from their own photos, with one short line of text each.",
+    todo: "Make two square ad images with their name and one short line of text each.",
     ask: "Is there one service or offer you'd like them to show?",
   },
   ads: {
@@ -74,16 +74,6 @@ export const OFFERS = {
 
 export type OfferKey = keyof typeof OFFERS;
 export const offerKey = (v: unknown): OfferKey => (typeof v === "string" && v in OFFERS ? (v as OfferKey) : "video");
-
-/** What their newest post was. `noun` finishes "That ..." when nothing was typed. */
-export const POSTS = {
-  video: { label: "A video or reel", noun: "last reel", hint: "deadlift clip" },
-  result: { label: "A result or before/after", noun: "before and after", hint: "balayage result" },
-  offer: { label: "An offer", noun: "new offer", hint: "first month free offer" },
-  event: { label: "A class or event", noun: "class post", hint: "Saturday bootcamp post" },
-  team: { label: "Their team", noun: "team photo", hint: "new trainer post" },
-  photo: { label: "Just a photo", noun: "last photo", hint: "photo of the new room" },
-} as const;
 
 /** Answers that come up again and again. */
 export const quickAnswers = (me: string) => [

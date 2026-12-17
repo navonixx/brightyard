@@ -29,8 +29,8 @@ async function google<T>(path: string, params: Record<string, string>): Promise<
 
 type Details = { result?: { business_status?: string; rating?: number; user_ratings_total?: number; website?: string; reviews?: { time: number }[] } };
 
-const monthKey = () => `googleChecks:${new Date().toISOString().slice(0, 7)}`;
-export const checksThisMonth = async () => Number(await getSetting(monthKey(), "0"));
+export const checksKey = () => `googleChecks:${new Date().toISOString().slice(0, 7)}`;
+export const checksThisMonth = async () => Number(await getSetting(checksKey(), "0"));
 
 const save = (id: number, x: { ok: boolean; why: string; reviewAt: string | null; placeId: string | null }) =>
   q(
@@ -114,7 +114,7 @@ export async function finderStep(): Promise<FinderStep> {
 
 /** Google check, then read their site, then say whether the lead is worth writing to. */
 export async function checkLead(lead: Lead): Promise<{ good: boolean; why: string }> {
-  await bump(monthKey());
+  await bump(checksKey());
   const r = await verifyLead(lead);
   if (!r.ok) return { good: false, why: r.why };
   const fresh = await getLead(lead.id);
