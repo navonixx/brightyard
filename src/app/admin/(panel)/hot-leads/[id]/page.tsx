@@ -19,10 +19,12 @@ import { BuildSiteButton, CopyLine, HasSite, Messages, PrepareButton, StatusButt
 // Building the website reads their site and writes it with AI inside a server action.
 export const maxDuration = 60;
 
-export default function HotLeadPage({ params }: { params: Promise<{ id: string }> }) {
+type SP = Promise<Record<string, string | string[] | undefined>>;
+
+export default function HotLeadPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: SP }) {
   return (
     <Suspense fallback={<PageSkeleton />}>
-      <Detail params={params} />
+      <Detail params={params} searchParams={searchParams} />
     </Suspense>
   );
 }
@@ -30,7 +32,7 @@ export default function HotLeadPage({ params }: { params: Promise<{ id: string }
 const short = (url: string) => url.replace(/^https?:\/\/(www\.)?/i, "").replace(/\/$/, "");
 const when = (t: number | null) => (t ? new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : null);
 
-async function Detail({ params }: { params: Promise<{ id: string }> }) {
+async function Detail({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: SP }) {
   await requireAdmin();
   const { id } = await params;
   const lead = Number.isInteger(Number(id)) ? await getLead(Number(id)) : null;
@@ -53,7 +55,9 @@ async function Detail({ params }: { params: Promise<{ id: string }> }) {
   const pains = lead.pain_signals ?? [];
   const issues = (Array.isArray(extra.siteIssues) ? (extra.siteIssues as string[]) : []).slice(0, 6);
   const lookScore = extra.lookScore != null ? Number(extra.lookScore) : null;
-  const firstTab = lead.email ? "email" : "social";
+  // Opened from a one-app list (Instagram, Email…): start on that message.
+  const via = String((await searchParams).via ?? "");
+  const firstTab = ["facebook", "instagram", "linkedin", "phone"].includes(via) ? "social" : lead.email ? "email" : "social";
   const fromSearch = extra.fbFrom === "name";
   const initialTab = claimed || lead.status === "replied" ? "yes" : next?.key === "social" ? "social" : next && ["emailFollow", "emailLast", "socialFollow"].includes(next.key) ? "follow" : firstTab;
 

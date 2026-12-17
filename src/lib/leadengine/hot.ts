@@ -2,7 +2,7 @@ import "server-only";
 import { previewBase } from "@/lib/brand";
 import { getLead as getMainLead } from "@/lib/data";
 import { ACTIVE_SQL, MIN_RATING, MIN_REVIEWS, WEAK_SITE } from "./active";
-import { nextTouch, type Touch } from "./cadence";
+import { hasSocial, nextTouch, type Touch } from "./cadence";
 import { getSetting, one, q } from "./db";
 import type { Lead } from "./leads";
 
@@ -162,6 +162,39 @@ export async function todayList(now: number) {
   });
   return { due, fresh, used, cap };
 }
+
+/** One way to reach people, for working through Send today one app at a time. */
+export const CHANNELS = {
+  facebook: { label: "Facebook", sql: "(socials ? 'facebook' AND NOT (extra ? 'fbDead'))" },
+  instagram: { label: "Instagram", sql: "socials ? 'instagram'" },
+  linkedin: { label: "LinkedIn", sql: "socials ? 'linkedin'" },
+  email: { label: "Email", sql: "email IS NOT NULL" },
+  phone: { label: "Phone only", sql: `(email IS NULL AND NOT ${CAN_DM} AND phone IS NOT NULL)` },
+} as const;
+export type Channel = keyof typeof CHANNELS;
+
+const reaches = (l: Lead, c: Channel) =>
+  c === "email" ? Boolean(l.email) : c === "phone" ? !l.email && !hasSocial(l) && Boolean(l.phone) : Boolean(l.socials?.[c]) && !(c === "facebook" && l.extra?.fbDead);
+
+/** A follow-up belongs to a channel when its next step can really be done there. */
+export function dueOn(r: TodayRow, c: Channel): boolean {
+  const key = r.touch.key;
+  if (c === "email") return key === "email" || key === "emailFollow" || key === "emailLast";
+  if (c === "phone") return key === "call";
+  return (key === "social" || key === "socialFollow") && reaches(r.lead, c);
+}
+
+const FRESH = `((${WHERE.nosite}) OR (${WHERE.weak}))`;
+
+/** How many new businesses each channel reaches. One business can count under several. */
+export async function channelCounts(): Promise<Record<Channel, number>> {
+  const keys = Object.keys(CHANNELS) as Channel[];
+  const r = await one<Record<string, number>>(`SELECT ${keys.map((k) => `count(*) FILTER (WHERE ${CHANNELS[k].sql})::int AS ${k}`).join(", ")} FROM le_leads WHERE ${FRESH}`);
+  return Object.fromEntries(keys.map((k) => [k, Number(r?.[k] ?? 0)])) as Record<Channel, number>;
+}
+
+/** New businesses on one channel, most recently reviewed first. */
+export const freshOn = (c: Channel, limit: number) => q<Lead>(`SELECT * FROM le_leads WHERE ${FRESH} AND ${CHANNELS[c].sql} ORDER BY extra->>'gReviewAt' DESC, id DESC LIMIT ${Math.min(500, Math.max(1, Math.floor(limit)))}`);
 
 // ── Links ──────────────────────────────────────────────────────────────
 
