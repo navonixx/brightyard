@@ -5,7 +5,7 @@ import { sq } from "./db";
 import { learnings } from "./insights";
 import { dateToEastern, easternToDate } from "./plan";
 import { PILLARS, type Format } from "./strategy";
-import { createIdeas, studioStep, type StepResult } from "./studio";
+import { createIdeas, studioSettings, studioStep, type StepResult } from "./studio";
 
 /**
  * Social Autopilot: a 2-month plan (8 weekly themes), then every run it keeps the next few days of
@@ -13,11 +13,11 @@ import { createIdeas, studioStep, type StepResult } from "./studio";
  * — with auto-approve — they publish by themselves. Runs from the cron (twice a day), the ModelsLab
  * webhook and the Autopilot page while it's open.
  */
-export type AutopilotSettings = { on: boolean; perDay: number; hours: number[]; horizon: number; autoApprove: boolean; days: number; startedAt: string | null };
+export type AutopilotSettings = { on: boolean; video: boolean; perDay: number; hours: number[]; horizon: number; autoApprove: boolean; days: number; startedAt: string | null };
 export type Week = { week: number; theme: string; goal: string; ideas: string[] };
 export type Plan = { start: string; weeks: Week[]; createdAt: string };
 
-const DEFAULTS: AutopilotSettings = { on: false, perDay: 2, hours: [11, 19], horizon: 3, autoApprove: true, days: 60, startedAt: null };
+const DEFAULTS: AutopilotSettings = { on: false, video: true, perDay: 2, hours: [11, 19], horizon: 3, autoApprove: true, days: 60, startedAt: null };
 
 async function getJson<T>(key: string, fallback: T): Promise<T> {
   const [r] = await sq<{ value: string }>("SELECT value FROM so_settings WHERE key = $1", [key]);
@@ -102,8 +102,10 @@ export function upcomingSlots(s: AutopilotSettings): Date[] {
 const FIRST: Format[] = ["story_reel", "story_reel", "photo_ad", "story_reel", "story_reel", "photo_ad", "story_reel"];
 const SECOND: Format[] = ["carousel", "story_reel", "collage", "story_reel", "carousel", "story_reel", "story_reel"];
 
-function formatFor(at: Date, indexInDay: number): Format {
+function formatFor(at: Date, indexInDay: number, video: boolean, carousels: boolean): Format {
   const wd = new Date(`${dateToEastern(at).slice(0, 10)}T12:00:00Z`).getUTCDay();
+  // Pictures only: a portfolio photo first; the second post a collage every other day, or a carousel when there is a budget for its images.
+  if (!video) return indexInDay === 0 ? "photo" : wd % 2 ? "collage" : carousels ? "carousel" : "photo";
   return indexInDay === 0 ? FIRST[wd] : indexInDay === 1 ? SECOND[wd] : "story_reel";
 }
 
@@ -115,7 +117,8 @@ async function fillSlots(s: AutopilotSettings, plan: Plan | null): Promise<numbe
   const used = new Set(taken.map((t) => new Date(t.slot).toISOString()));
   const empty = slots.filter((d) => !used.has(d.toISOString())).slice(0, 6);
   if (!empty.length) return 0;
-  const mix = empty.map((d) => formatFor(d, s.hours.indexOf(Number(dateToEastern(d).slice(11, 13)))));
+  const carousels = (await studioSettings()).cap >= 1;
+  const mix = empty.map((d) => formatFor(d, s.hours.indexOf(Number(dateToEastern(d).slice(11, 13))), s.video, carousels));
   const week = currentWeek(plan);
   const topic = week ? `This week's theme: ${week.theme}. Goal: ${week.goal}. Ideas to draw from: ${week.ideas.join("; ")}` : "";
   const l = await learnings().catch(() => null);

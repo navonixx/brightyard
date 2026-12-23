@@ -105,7 +105,7 @@ async function Autopilot() {
           <p className="text-lg font-semibold">{s.on ? "🟢 Autopilot is ON" : "⚪ Autopilot is OFF"}</p>
           <p className="text-sm text-ink/80">
             {s.on
-              ? `${s.hours.length} post${s.hours.length > 1 ? "s" : ""} a day at ${s.hours.map(hourLabel).join(" & ")} US Eastern${s.autoApprove ? ", published automatically" : " — each waits for your OK"}.`
+              ? `${s.hours.length} post${s.hours.length > 1 ? "s" : ""} a day at ${s.hours.map(hourLabel).join(" & ")} US Eastern${s.autoApprove ? ", published automatically" : " — each waits for your OK"}. ${s.video ? "Videos and pictures." : "Pictures only, no videos."}`
               : "Press the button: it writes a 2-month plan, makes the first posts and keeps going by itself."}
           </p>
           {s.on && week ? <p className="text-sm text-muted">This week: <strong>{week.theme}</strong> — {week.goal}</p> : null}
@@ -279,8 +279,11 @@ async function Autopilot() {
               <label className="flex items-center gap-2 text-sm sm:col-span-2">
                 <input type="checkbox" name="autoApprove" defaultChecked={s.autoApprove} /> Publish automatically (no approval needed)
               </label>
+              <label className="flex items-center gap-2 text-sm sm:col-span-2">
+                <input type="checkbox" name="video" defaultChecked={s.video} /> Make video reels too (off = only pictures: portfolio photos, collages and, with a budget, carousels)
+              </label>
               <p className="text-xs text-muted sm:col-span-2">
-                Times are US Eastern. Posts go out at the twice-daily run (around 11 am and 7 pm ET) or right after. Each multi-scene reel costs about ${"0.24"} on ModelsLab; carousels about $0.25 (OpenAI); collages are free.
+                Times are US Eastern. Posts go out at the twice-daily run (around 11 am and 7 pm ET) or right after. Each multi-scene reel costs about ${"0.24"} on ModelsLab; carousels about $0.25 (OpenAI); collages and portfolio photos are free.
               </p>
               <div className="sm:col-span-2">
                 <SubmitButton>Save settings</SubmitButton>

@@ -48,6 +48,7 @@ class StillProcessing extends Error {
   }
 }
 
+/** Pictures are quick, but publishing before Instagram is done fails with "Media ID is not available". */
 async function waitForContainer(id: string, tries = 18) {
   for (let i = 0; i < tries; i++) {
     const s = await graph(id, { fields: "status_code" }, "GET");
@@ -69,15 +70,16 @@ async function toInstagram(post: Post, text: string, ig: string, pending?: strin
     const a = media[0];
     if (!a) throw new Error("A story needs a photo or video");
     creation = String((await graph(`${ig}/media`, a.kind === "video" ? { media_type: "STORIES", video_url: abs(a.src) } : { media_type: "STORIES", image_url: abs(a.src) })).id);
-    if (a.kind === "video") await waitForContainer(creation);
+    await waitForContainer(creation);
   } else if (media.length > 1) {
     const children: string[] = [];
     for (const a of media.slice(0, 10)) {
       const c = await graph(`${ig}/media`, a.kind === "video" ? { media_type: "VIDEO", video_url: abs(a.src), is_carousel_item: "true" } : { image_url: abs(a.src), is_carousel_item: "true" });
-      if (a.kind === "video") await waitForContainer(String(c.id));
+      await waitForContainer(String(c.id));
       children.push(String(c.id));
     }
     creation = String((await graph(`${ig}/media`, { media_type: "CAROUSEL", children: children.join(","), caption: text })).id);
+    await waitForContainer(creation);
   } else if (media[0]?.kind === "video") {
     // A JPEG cover (the Studio draws one) shows in the profile grid instead of a random frame.
     const cover = media[0].poster && /\.jpe?g($|\?)/i.test(media[0].poster) ? { cover_url: abs(media[0].poster) } : ({} as Record<string, string>);
@@ -85,6 +87,7 @@ async function toInstagram(post: Post, text: string, ig: string, pending?: strin
     await waitForContainer(creation);
   } else if (media[0]) {
     creation = String((await graph(`${ig}/media`, { image_url: abs(media[0].src), caption: text })).id);
+    await waitForContainer(creation);
   } else {
     throw new Error("Instagram needs a photo or video");
   }

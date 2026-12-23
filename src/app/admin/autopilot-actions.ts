@@ -62,7 +62,7 @@ export async function apSaveSettings(_: ActionState, form: FormData): Promise<Ac
   await requireAdmin();
   const perDay = Math.max(1, Math.min(3, Number(form.get("perDay")) || 2));
   const hours = [Number(form.get("h1")) || 11, Number(form.get("h2")) || 19, Number(form.get("h3")) || 15].slice(0, perDay);
-  await saveAutopilotSettings({ hours, autoApprove: form.get("autoApprove") === "on" });
+  await saveAutopilotSettings({ hours, autoApprove: form.get("autoApprove") === "on", video: form.get("video") === "on" });
   const model = String(form.get("model") ?? "");
   const stills = form.get("stills") === "openai" ? "openai" : "flux";
   await saveStudioSettings({

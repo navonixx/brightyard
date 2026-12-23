@@ -4,7 +4,7 @@ import { siteUrl } from "@/lib/brand";
 import { sq } from "./db";
 import { composeReel } from "./ffmpeg";
 import { IMAGE_COST, coverPrompt, imagesReady, makeCollage, makeImage, slidePrompt, thumbPrompt } from "./images";
-import { libraryById } from "./library";
+import { libraryById, libraryBySrc } from "./library";
 import { isRateLimit, stillImage, trackFor } from "./mlmedia";
 import { VIDEO_MODELS, clipSeconds, estimateCost, fetchVideo, modelslabReady, submitVideo, type JobState, type VideoModel } from "./modelslab";
 import { easternToDate, dateToEastern } from "./plan";
@@ -95,7 +95,7 @@ export async function monthSpent(): Promise<number> {
 /** Estimated cost of producing one piece with the current settings. */
 export function estimate(v: Pick<Video, "format" | "duration">, s: StudioSettings) {
   if (v.format === "carousel") return 5 * IMAGE_COST;
-  if (v.format === "collage") return 0;
+  if (v.format === "collage" || v.format === "photo") return 0;
   const model = modelFor(s.model);
   if (v.format === "story_reel") return Math.round(3 * ((s.stills === "openai" ? IMAGE_COST : STILL_COST) + estimateCost(model, 5)) * 100) / 100;
   return estimateCost(model, v.duration) + 2 * IMAGE_COST;
@@ -108,11 +108,16 @@ const errText = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
 export async function createIdeas(mix: Format[], topic: string, opts: { learnings?: string; slots?: (Date | null)[]; auto?: boolean } = {}): Promise<number[]> {
   const recent = await sq<{ title: string }>("SELECT title FROM so_videos ORDER BY id DESC LIMIT 40");
-  const ideas = await planIdeas(mix, topic, recent.map((r) => r.title), opts.learnings ?? "");
+  // Library images posted in the last 45 days, so the same picture doesn't come back soon.
+  const posted = await sq<{ src: string }>(
+    "SELECT DISTINCT jsonb_array_elements_text(media) AS src FROM so_videos WHERE format IN ('photo','collage') AND created_at > now() - interval '45 days' AND status <> 'failed'",
+  );
+  const usedImages = posted.map((p) => libraryBySrc.get(p.src)?.id).filter((id): id is string => Boolean(id));
+  const ideas = await planIdeas(mix, topic, recent.map((r) => r.title), opts.learnings ?? "", usedImages);
   const ids: number[] = [];
   for (const [n, i] of ideas.entries()) {
     const image = i.format === "photo_ad" ? libraryById.get(i.libraryIds[0])?.src ?? null : null;
-    const media = i.format === "collage" ? i.libraryIds.map((id) => libraryById.get(id)?.src).filter(Boolean) : [];
+    const media = i.format === "collage" || i.format === "photo" ? i.libraryIds.map((id) => libraryById.get(id)?.src).filter(Boolean) : [];
     let scenes: Scene[] = i.format === "story_reel" ? i.scenes.slice(0, 3).map((s) => ({ still: s.still, motion: s.motion })) : [];
     if (i.format === "story_reel" && scenes.length < 3) {
       const base = scenes[0]?.still || i.videoPrompt || i.scene;
@@ -216,6 +221,12 @@ async function produce(v: Video, s: StudioSettings, deadline: number): Promise<s
   }
   const name = `v${v.id}-${v.format}`;
   try {
+    if (v.format === "photo") {
+      // A portfolio JPEG on our own site: nothing to make.
+      if (!v.media?.[0]) throw new Error("This photo post has no picture.");
+      await sq("UPDATE so_videos SET status = 'ready', cover_url = $2, error = NULL, updated_at = now() WHERE id = $1", [v.id, v.media[0]]);
+      return `#${v.id}: photo ready`;
+    }
     if (v.format === "collage") {
       const url = await makeCollage(v.media, name);
       await sq("UPDATE so_videos SET status = 'ready', media = $2::jsonb, cover_url = $3, error = NULL, updated_at = now() WHERE id = $1", [v.id, JSON.stringify([url]), url]);

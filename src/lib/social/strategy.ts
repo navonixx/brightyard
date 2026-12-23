@@ -23,11 +23,12 @@ export const FORMATS = [
   { key: "photo_ad", label: "Photo → video ad" },
   { key: "carousel", label: "Tips carousel" },
   { key: "collage", label: "Portfolio collage" },
+  { key: "photo", label: "Portfolio photo" },
 ] as const;
 export type Format = (typeof FORMATS)[number]["key"];
 
 const Idea = z.object({
-  format: z.enum(["story_reel", "reel", "photo_ad", "carousel", "collage"]),
+  format: z.enum(["story_reel", "reel", "photo_ad", "carousel", "collage", "photo"]),
   pillar: z.string().describe("One of: photo_to_ad, cinematic_product, local_pov, tips, proof, offer"),
   title: z.string().describe("Short internal title for the team"),
   hook: z.string().describe("On-screen hook for the first 2-3 seconds. Max 8 words. Plain text, no emoji, no arrows. Curiosity or bold claim."),
@@ -44,7 +45,7 @@ const Idea = z.object({
       "story_reel only: exactly 3 scenes that tell a tiny story in ~14 s (scene 1 = the hook moment, scene 2 = the build, scene 3 = the payoff). still = a detailed photographic description of one vertical 9:16 frame (subject, setting, light, lens, mood) — same place, same style and same subject across the 3 scenes so they cut together; no text, logos or real people. motion = what moves in 5 s (camera move + subject motion). Else empty.",
     ),
   musicMood: z.enum(["upbeat", "chill", "cinematic", "luxury", "cozy"]).describe("Background music mood for video formats"),
-  libraryIds: z.array(z.string()).describe("photo_ad: exactly 1 image id from the library list. collage: exactly 4 image ids from different campaigns. Otherwise empty."),
+  libraryIds: z.array(z.string()).describe("photo_ad: exactly 1 image id from the clean list. photo: exactly 1 image id from the full library. collage: exactly 4 image ids from different campaigns. Otherwise empty."),
   slides: z.array(z.object({ headline: z.string(), body: z.string() })).describe("carousel only: 5 slides. Slide 1 = hook (max 8 words). Slides 2-4 = one tip each (headline max 7 words, body max 18 words). Slide 5 = takeaway + 'Save this'. Else empty."),
   coverText: z.string().describe("Cover/thumbnail text, max 5 words, punchy"),
   scene: z.string().describe("One sentence describing the cover/thumbnail picture (no text in it)"),
@@ -84,7 +85,7 @@ const CLEAN_FOR_VIDEO = LIBRARY.filter((l) => l.kind === "image" && /Lifestyle|D
 const CLEAN_LIST = CLEAN_FOR_VIDEO.map((l) => `${l.id}: ${l.label} (${l.industry})`).join("\n");
 
 /** Asks the AI for `count` ready-to-produce pieces in the given mix of formats. */
-export async function planIdeas(mix: Format[], topic: string, recentTitles: string[], learnings = ""): Promise<IdeaT[]> {
+export async function planIdeas(mix: Format[], topic: string, recentTitles: string[], learnings = "", usedImages: string[] = []): Promise<IdeaT[]> {
   if (!aiEnabled()) throw new Error("No AI key is set (OpenAI or Claude) — the planner needs one.");
   const r = await parse(
     Plan,
@@ -97,7 +98,9 @@ export async function planIdeas(mix: Format[], topic: string, recentTitles: stri
       learnings ? `What our account data says so far (lean into what works):
 ${learnings}` : null,
       `Images for photo_ad (clean shots without text — use ONLY these ids for photo_ad):\n${CLEAN_LIST}`,
-      `Full portfolio library (ids for collage):\n${LIBRARY_LIST}`,
+      `Full portfolio library (ids for collage and photo):\n${LIBRARY_LIST}`,
+      usedImages.length ? `Images posted recently, don't use these for photo or collage: ${usedImages.join(", ")}` : null,
+      mix.includes("photo") ? "For a photo post: the caption tells the idea behind that one image of the concept campaign and what it would do for a real business. No video fields." : null,
     ]
       .filter(Boolean)
       .join("\n\n"),
@@ -107,12 +110,21 @@ ${learnings}` : null,
   const fallbackImages = LIBRARY.filter((l) => l.kind === "image").map((l) => l.id);
   const clean = new Set(CLEAN_FOR_VIDEO.map((l) => l.id));
   const cleanIds = [...clean];
+  const used = new Set(usedImages);
+  const taken = new Set<string>();
   return r.ideas.slice(0, mix.length).map((idea, i) => {
     const format = mix[i] ?? idea.format;
     let libraryIds = idea.libraryIds.filter((id) => ids.has(id));
     if (format === "photo_ad") {
       const ok = libraryIds.filter((id) => clean.has(id));
       libraryIds = ok.length ? ok.slice(0, 1) : [cleanIds[Math.floor(Math.random() * cleanIds.length)]];
+    }
+    if (format === "photo") {
+      // One image, never one that went out recently: the least recently used one when the AI picks a repeat.
+      const fresh = (id: string) => !used.has(id) && !taken.has(id);
+      const choice = libraryIds.find(fresh) ?? fallbackImages.find(fresh) ?? fallbackImages[Math.floor(Math.random() * fallbackImages.length)];
+      taken.add(choice);
+      libraryIds = [choice];
     }
     if (format === "collage" && libraryIds.length < 4) libraryIds = [...new Set([...libraryIds, ...fallbackImages.filter((_, j) => j % 5 === 0)])].slice(0, 4);
     return { ...idea, format, libraryIds, seconds: Math.max(5, Math.min(10, idea.seconds || 8)) };
