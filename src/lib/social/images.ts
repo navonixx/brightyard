@@ -7,7 +7,7 @@ import { publicUrl, uploadToStorage } from "./storage";
  * Covers, YouTube thumbnails and carousel slides drawn by OpenAI's image model (it renders short
  * text well), then cropped to the exact platform size with sharp and stored on ImageKit.
  */
-const IMAGE_MODEL = process.env.OPENAI_IMAGE_MODEL || "gpt-image-1.5";
+const IMAGE_MODEL = process.env.OPENAI_IMAGE_MODEL || "gpt-image-2";
 export const IMAGE_COST = 0.05; // rough price of one medium-quality image
 
 export function imagesReady() {
