@@ -100,7 +100,7 @@ ${learnings}` : null,
       `Images for photo_ad (clean shots without text — use ONLY these ids for photo_ad):\n${CLEAN_LIST}`,
       `Full portfolio library (ids for collage and photo):\n${LIBRARY_LIST}`,
       usedImages.length ? `Images posted recently, don't use these for photo or collage: ${usedImages.join(", ")}` : null,
-      mix.includes("photo") ? "For a photo post: the caption tells the idea behind that one image of the concept campaign and what it would do for a real business. No video fields." : null,
+      mix.includes("photo") ? "For a photo post: the caption is about that one image only: what it shows, the idea behind it, what such a picture does for a real business. Never mention slides, steps, a list of N things or 'these' examples, because there is only one picture. Call it a concept campaign. No video fields." : null,
     ]
       .filter(Boolean)
       .join("\n\n"),
