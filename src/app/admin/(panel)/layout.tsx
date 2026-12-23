@@ -29,8 +29,8 @@ const NAV = [
 export default function PanelLayout({ children }: LayoutProps<"/admin">) {
   return (
     <div className="flex min-h-dvh flex-col md:flex-row">
-      <aside className="border-b border-line bg-card md:sticky md:top-0 md:h-dvh md:w-60 md:shrink-0 md:border-b-0 md:border-r">
-        <div className="flex items-center justify-between px-4 py-4 md:px-5 md:py-6">
+      <aside className="border-b border-line bg-card md:sticky md:top-0 md:flex md:h-dvh md:w-60 md:shrink-0 md:flex-col md:border-b-0 md:border-r">
+        <div className="flex shrink-0 items-center justify-between px-4 py-4 md:px-5 md:py-6">
           <Link href="/admin">
             <Logo />
           </Link>
@@ -40,7 +40,8 @@ export default function PanelLayout({ children }: LayoutProps<"/admin">) {
             </button>
           </form>
         </div>
-        <nav className="flex gap-1 overflow-x-auto px-3 pb-3 md:flex-col md:px-3">
+        {/* On a short screen the menu scrolls; the links below it always keep their own place. */}
+        <nav className="flex gap-1 overflow-x-auto px-3 pb-3 md:min-h-0 md:flex-1 md:flex-col md:overflow-x-visible md:overflow-y-auto md:px-3">
           {NAV.map((item) => (
             <Link
               key={item.href}
@@ -51,7 +52,7 @@ export default function PanelLayout({ children }: LayoutProps<"/admin">) {
             </Link>
           ))}
         </nav>
-        <div className="hidden px-3 md:absolute md:bottom-4 md:block md:w-60">
+        <div className="hidden shrink-0 border-t border-line px-3 py-3 md:block">
           <a href="/" target="_blank" className="block rounded-lg px-3 py-2 text-sm text-muted hover:text-ink">
             View public site ↗
           </a>
