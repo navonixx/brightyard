@@ -1,9 +1,9 @@
 import { Download } from "lucide-react";
 import { ActionButton, CopyButton } from "@/components/admin/ui";
 import { MetaConnectForm } from "@/components/admin/social/meta-connect";
-import { soConnectMeta, soDisconnectMeta } from "../../../social-actions";
+import { soConnectMeta, soDisconnectMeta, soSetAccount } from "../../../social-actions";
 import { SoHeader } from "@/components/admin/social/header";
-import { metaConfig } from "@/lib/social/publish";
+import { metaAccounts, metaConfig } from "@/lib/social/publish";
 import { Suspense } from "react";
 import { requireAdmin } from "@/lib/auth";
 import { PageSkeleton } from "@/components/admin/skeleton";
@@ -61,8 +61,9 @@ export default function SetupPage() {
 
 async function Setup() {
   await requireAdmin();
-  const cfg = await metaConfig();
+  const [cfg, accounts] = await Promise.all([metaConfig(), metaAccounts()]);
   const meta = Boolean(cfg);
+  const posting = accounts.filter((a) => a.ig || a.fb).length;
   return (
     <div className="space-y-6">
       <SoHeader active="/admin/social/setup" title="Account setup" intro="Everything to create the accounts in about an hour — names, bios, images — and what's needed later to post automatically." />
@@ -104,6 +105,47 @@ async function Setup() {
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-emerald-50 p-3 text-sm">
             <span>✅ Connected{cfg?.pageName ? <> — Facebook Page <strong>{cfg.pageName}</strong></> : null}{cfg?.igUsername ? <> and Instagram <strong>@{cfg.igUsername}</strong></> : null}. Approved posts publish by themselves every day at about 10:00 am US Eastern (or press “Publish now” on a post).</span>
             <ActionButton action={soDisconnectMeta} className="btn-ghost px-3 py-1 text-xs" confirm="Disconnect Instagram and Facebook?">Disconnect</ActionButton>
+          </div>
+        ) : null}
+        {meta ? (
+          <div className="space-y-3">
+            <h3 className="text-sm font-semibold">
+              Accounts — every post goes to each one switched on ({posting} of {accounts.length})
+            </h3>
+            <ul className="divide-y divide-line rounded-xl border border-line">
+              {accounts.map((a) => (
+                <li key={a.pageId} className="flex flex-wrap items-center gap-3 p-3 text-sm">
+                  <span className="min-w-40 flex-1 font-medium">
+                    {a.pageName}
+                    {a.pageId === cfg?.pageId ? <span className="ml-2 rounded-full bg-brand-soft px-2 py-0.5 text-xs text-brand">main</span> : null}
+                  </span>
+                  {a.igId ? (
+                    <ActionButton action={soSetAccount.bind(null, a.pageId, "ig", !a.ig)} className={a.ig ? "btn-primary px-3 py-1 text-xs" : "btn-ghost px-3 py-1 text-xs"}>
+                      Instagram @{a.igUsername || a.igId}: {a.ig ? "posting ✓" : "off"}
+                    </ActionButton>
+                  ) : (
+                    <span className="text-xs text-muted">No Instagram linked to this Page</span>
+                  )}
+                  <ActionButton action={soSetAccount.bind(null, a.pageId, "fb", !a.fb)} className={a.fb ? "btn-primary px-3 py-1 text-xs" : "btn-ghost px-3 py-1 text-xs"}>
+                    Facebook: {a.fb ? "posting ✓" : "off"}
+                  </ActionButton>
+                </li>
+              ))}
+            </ul>
+            <p className="text-xs text-muted">
+              The same post and caption go to every account switched on. Instagram can show the same post less often when it appears on several accounts the same day, so keep extra accounts for different audiences.
+            </p>
+            <details className="rounded-xl bg-paper p-3 text-sm">
+              <summary className="cursor-pointer font-medium">Add more accounts</summary>
+              <ol className="mt-2 list-decimal space-y-1 pl-5 text-ink/80">
+                <li>Each new Instagram must be a Business or Creator account, linked to its own Facebook Page (Instagram → Settings → Accounts Center), and you must be an admin of that Page.</li>
+                <li>In Graph API Explorer press <strong>Generate Access Token</strong> again; in the popup choose <strong>Edit previous settings</strong> and tick every Page and Instagram account you want here.</li>
+                <li>Paste the same App ID and App secret with the new token below and press Connect. New accounts appear above switched off; your ticks stay as they are.</li>
+              </ol>
+              <div className="mt-3">
+                <MetaConnectForm action={soConnectMeta} />
+              </div>
+            </details>
           </div>
         ) : (
           <div className="space-y-3 text-sm">

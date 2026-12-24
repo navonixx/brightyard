@@ -114,10 +114,27 @@ export async function soConnectMeta(_: ActionState, form: FormData): Promise<Act
     refresh();
     if (r.missing.length)
       return { ok: false, message: `Connected to “${r.page}” / @${r.instagram}, BUT the token is missing: ${r.missing.join(", ")}. Posting there will fail. Add these permissions in Graph API Explorer (and in the app’s use case), generate a new token, tick the Page AND the Instagram account in the popup, then Disconnect and connect again.` };
-    return { ok: true, message: `Connected: Facebook Page “${r.page}” and Instagram @${r.instagram}, with all posting permissions. Approved posts can now publish automatically.` };
+    return {
+      ok: true,
+      message:
+        r.accounts > 1
+          ? `Connected ${r.accounts} accounts. Main: Facebook Page “${r.page}” and Instagram @${r.instagram}. Switch the others on below to post there too.`
+          : `Connected: Facebook Page “${r.page}” and Instagram @${r.instagram}, with all posting permissions. Approved posts can now publish automatically.`,
+    };
   } catch (e) {
     return { message: e instanceof Error ? e.message.slice(0, 300) : String(e) };
   }
+}
+
+/** Social → Setup: post to this account's Instagram / Facebook, or stop. */
+export async function soSetAccount(pageId: string, platform: "ig" | "fb", on: boolean): Promise<ActionState> {
+  await requireAdmin();
+  if (platform !== "ig" && platform !== "fb") return { message: "Unknown platform." };
+  const { setAccountPosting } = await import("@/lib/social/connect");
+  const problem = await setAccountPosting(String(pageId).slice(0, 40), platform, Boolean(on));
+  if (problem) return { message: problem };
+  refresh();
+  return null;
 }
 
 export async function soDisconnectMeta(): Promise<ActionState> {
