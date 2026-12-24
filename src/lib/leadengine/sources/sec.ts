@@ -6,11 +6,11 @@ import type { NewLead } from "../leads";
  * phone, executives and amount raised. Free; SEC asks tools to send a User-Agent with a
  * contact, set as SEC_USER_AGENT in .env.local.
  */
-export async function runSec(params: { days: number; states: string[]; minAmount: number }): Promise<{ leads: NewLead[]; note: string }> {
+export async function runSec(params: { days: number; states: string[]; minAmount: number; /** End the window this many days ago (0 = today). */ endDaysAgo?: number }): Promise<{ leads: NewLead[]; note: string }> {
   const ua = process.env.SEC_USER_AGENT?.trim();
   if (!ua) throw new Error("SEC needs a contact: add SEC_USER_AGENT (your company name + email) in Vercel → Settings → Environment Variables, then redeploy");
   const headers = { "User-Agent": ua, Accept: "application/json" };
-  const end = new Date();
+  const end = new Date(Date.now() - Math.max(0, Math.min(400, params.endDaysAgo ?? 0)) * 86_400_000);
   const start = new Date(end.getTime() - Math.max(1, Math.min(30, params.days)) * 86_400_000);
   const d = (x: Date) => x.toISOString().slice(0, 10);
 
