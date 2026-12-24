@@ -1,6 +1,7 @@
 import "server-only";
 import { ACTIVE_SQL } from "./active";
 import { getSetting, log, one, q } from "./db";
+import { aliveBatch } from "./alive";
 import { enrichBatch, WORTH_READING } from "./enrich";
 import { saveLeads } from "./leads";
 import { RUNNERS, type SourceKey } from "./sources";
@@ -129,6 +130,8 @@ export async function engineStep(budgetMs = 30_000): Promise<EngineStatus> {
 
   // Use the rest of the time to check websites and score.
   let checked = 0;
+  let alive = 0;
+  let fresh = 0;
   // Start a new batch only while there is time for it to finish inside the 60 s server limit.
   while (Date.now() - started < budgetMs) {
     try {
@@ -136,15 +139,21 @@ export async function engineStep(budgetMs = 30_000): Promise<EngineStatus> {
       // connection drops; 12 at a time keeps it steady. Vercel's network handles the full batch.
       const n = process.env.VERCEL ? await enrichBatch(36, 36) : await enrichBatch(24, 12);
       checked += n;
-      if (!n) break;
+      if (n) continue;
+      // Every website read: then the "active this year?" check (is the website updated this year?).
+      const a = process.env.VERCEL ? await aliveBatch(30, 30) : await aliveBatch(24, 12);
+      alive += a.checked;
+      fresh += a.fresh;
+      if (!a.checked) break;
     } catch (e) {
       lines.push(e instanceof Error ? e.message : String(e));
       break;
     }
   }
   if (checked) lines.push(`Checked and scored ${checked} leads`);
+  if (alive) lines.push(`Checked ${alive} websites for activity this year: ${fresh} updated this year`);
   for (const line of lines) await log(line);
 
   const status = await engineStatus();
-  return { ...status, idle: autoDone && !job && !checked && status.queued === 0, did, log: lines };
+  return { ...status, idle: autoDone && !job && !checked && !alive && status.queued === 0, did, log: lines };
 }

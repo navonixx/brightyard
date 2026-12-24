@@ -4,6 +4,7 @@ import { requireAdmin } from "@/lib/auth";
 import { ACTIVE_SQL } from "@/lib/leadengine/active";
 import { q } from "@/lib/leadengine/db";
 import { engineStatus } from "@/lib/leadengine/engine";
+import { aliveCounts } from "@/lib/leadengine/alive";
 import { nicheLabel } from "@/lib/leadengine/niches";
 import { PageSkeleton } from "@/components/admin/skeleton";
 import { LeHeader } from "@/components/admin/lead-engine/tabs";
@@ -30,7 +31,7 @@ export default function LeadEnginePage({ searchParams }: { searchParams: SP }) {
 async function Dashboard({ searchParams }: { searchParams: SP }) {
   await requireAdmin();
   const autoStart = (await searchParams).run === "1";
-  const [status, hot, jobs, due, settings] = await Promise.all([
+  const [status, hot, jobs, due, settings, alive] = await Promise.all([
     engineStatus(),
     q<{ id: number; name: string; niche: string | null; city: string | null; state: string | null; pay_score: number; pain_score: number; pain_signals: { label: string }[] }>(
       `SELECT id, name, niche, city, state, pay_score, pain_score, pain_signals FROM le_leads
@@ -42,6 +43,7 @@ async function Dashboard({ searchParams }: { searchParams: SP }) {
     ),
     followUpsDue(),
     getSettings(),
+    aliveCounts(),
   ]);
   // Request-time server render: reading the clock here is intended.
   // eslint-disable-next-line react-hooks/purity
@@ -61,6 +63,35 @@ async function Dashboard({ searchParams }: { searchParams: SP }) {
       />
 
       <LeRunner initial={status} step={leStep} autoStart={autoStart} />
+
+      <section className="card p-5">
+        <h2 className="font-semibold">✅ Active this year</h2>
+        <p className="mb-3 text-sm text-muted">
+          A business counts only with proof from this year: a Google review this year, or its own website updated this year. Every list and every message uses only these.
+        </p>
+        <div className="grid gap-3 sm:grid-cols-4">
+          {[
+            ["Active this year", alive.active, "/admin/leads-db?tab=engine"],
+            ["Closed or old", alive.inactive, null],
+            ["No proof yet", alive.total - alive.active - alive.inactive, null],
+            ["Websites waiting for the check", alive.waiting, null],
+          ].map(([label, n, href]) => (
+            <div key={String(label)} className="rounded-lg border border-line p-3">
+              <p className="text-xs text-muted">{label}</p>
+              <p className="mt-1 font-display text-2xl font-semibold tabular-nums">
+                {href ? (
+                  <Link href={String(href)} className="hover:underline">
+                    {Number(n).toLocaleString("en-US")}
+                  </Link>
+                ) : (
+                  Number(n).toLocaleString("en-US")
+                )}
+              </p>
+            </div>
+          ))}
+        </div>
+        {alive.waiting > 0 && <p className="mt-3 text-xs text-muted">Press Start above to check the waiting websites now; otherwise a daily job checks them by itself.</p>}
+      </section>
 
       <section className="card p-5">
         <h2 className="font-semibold">📬 Follow-ups due today {followUps.length ? `(${followUps.length})` : ""}</h2>

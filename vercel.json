@@ -1,6 +1,7 @@
 {
   "crons": [
     { "path": "/api/social/cron", "schedule": "5 16 * * *" },
-    { "path": "/api/social/cron", "schedule": "5 0 * * *" }
+    { "path": "/api/social/cron", "schedule": "5 0 * * *" },
+    { "path": "/api/leads/cron", "schedule": "20 9 * * *" }
   ]
 }

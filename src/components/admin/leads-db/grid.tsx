@@ -86,6 +86,8 @@ type Props = {
   tab: string;
   columns: Column[];
   initial: LeadPage;
+  /** Filters the page opens with (and Clear goes back to); the first page of rows already uses them. */
+  defaults?: Filters;
   total: number;
   selects: SelectDef[];
   engine: boolean;
@@ -93,14 +95,14 @@ type Props = {
   cities: (tab: string, state: string) => Promise<Option[]>;
 };
 
-export function LeadsGrid({ tab, columns, initial, total: initialTotal, selects, engine, query, cities }: Props) {
+export function LeadsGrid({ tab, columns, initial, total: initialTotal, selects, engine, query, cities, defaults = {} }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const [rows, setRows] = useState(initial.rows);
   const [next, setNext] = useState(initial.nextAfter);
   const [total, setTotal] = useState(initialTotal);
   const [loading, setLoading] = useState<"" | "more" | "reset">("");
   const [error, setError] = useState<string | null>(null);
-  const [filters, setFilters] = useState<Filters>({});
+  const [filters, setFilters] = useState<Filters>(defaults);
   const [search, setSearch] = useState("");
   const [cityOptions, setCityOptions] = useState<Option[] | null>(null);
   const [block, setBlock] = useState({ first: 0, last: 40 });
@@ -112,7 +114,7 @@ export function LeadsGrid({ tab, columns, initial, total: initialTotal, selects,
   const kinds = useMemo(() => columns.map(kindOf), [columns]);
   const colors = useMemo(() => columns.map((c) => SCORE[c.name]), [columns]);
   const tableWidth = 56 + widths.reduce((a, b) => a + b, 0);
-  const active = Object.entries(filters).filter(([k, v]) => k !== "q" && v).length;
+  const active = Object.entries(filters).filter(([k, v]) => k !== "q" && v && defaults[k] !== v).length + Object.keys(defaults).filter((k) => !filters[k]).length;
 
   const set = (key: string, value: string | boolean | undefined) => setFilters((f) => ({ ...f, [key]: value || undefined, ...(key === "state" ? { city: undefined } : {}) }));
 
@@ -272,6 +274,18 @@ export function LeadsGrid({ tab, columns, initial, total: initialTotal, selects,
               <option value="tiktok">TikTok</option>
               <option value="x">X / Twitter</option>
             </select>
+            <select
+              value={(filters.activity as string) ?? ""}
+              onChange={(e) => set("activity", e.target.value)}
+              className={`${selectClass} ${filters.activity ? "border-brand text-ink" : "text-muted"}`}
+              aria-label="Active this year"
+              title="Active = a Google review this year, or their website was updated this year"
+            >
+              <option value="active">Active this year</option>
+              <option value="unproven">No proof yet</option>
+              <option value="inactive">Closed or old</option>
+              <option value="">Activity: All</option>
+            </select>
             <button
               type="button"
               onClick={() => set("hot", !filters.hot)}
@@ -286,7 +300,7 @@ export function LeadsGrid({ tab, columns, initial, total: initialTotal, selects,
             type="button"
             onClick={() => {
               setSearch("");
-              setFilters({});
+              setFilters(defaults);
             }}
             className="flex h-9 items-center gap-1 rounded-lg px-2 text-sm text-muted hover:text-ink"
           >

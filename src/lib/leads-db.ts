@@ -1,4 +1,5 @@
 import "server-only";
+import { ACTIVE_SQL, INACTIVE_SQL, UNPROVEN_SQL } from "@/lib/leadengine/active";
 import { q } from "@/lib/leadengine/db";
 
 /**
@@ -42,6 +43,7 @@ export type Filters = {
   website?: "yes" | "no";
   social?: string; // "any" | one of SOCIALS (Lead Engine only)
   hot?: boolean; // Lead Engine only
+  activity?: "active" | "unproven" | "inactive"; // Lead Engine only
 } & Record<string, string | boolean | undefined>;
 
 export const PAGE_ROWS = 250;
@@ -73,6 +75,7 @@ export function cleanFilters(tab: LeadTab, raw: unknown): Filters {
     const social = str(f.social);
     if (social === "any" || (SOCIALS as readonly string[]).includes(social ?? "")) out.social = social;
     if (f.hot === true) out.hot = true;
+    if (f.activity === "active" || f.activity === "unproven" || f.activity === "inactive") out.activity = f.activity;
   }
   return out;
 }
@@ -100,6 +103,7 @@ function where(tab: LeadTab, f: Filters, after: number) {
     if (f.social === "any") parts.push("socials <> '{}'::jsonb");
     else if (f.social) parts.push(`jsonb_exists(socials, ${add(f.social)})`);
     if (f.hot) parts.push("pay_score >= 30 AND pain_score >= 30 AND coalesce(email, '') <> ''");
+    if (f.activity) parts.push({ active: ACTIVE_SQL, unproven: UNPROVEN_SQL, inactive: INACTIVE_SQL }[f.activity]);
   }
   return { sql: parts.join(" AND "), params };
 }

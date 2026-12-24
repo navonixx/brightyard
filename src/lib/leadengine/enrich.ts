@@ -58,7 +58,7 @@ export async function enrichLead(lead: Lead): Promise<void> {
  * Whose website is worth opening: businesses Google confirmed as active, and the ones you searched
  * for yourself. The rest of the map data is only kept to match emails and Facebook pages.
  */
-export const WORTH_READING = `(extra->>'gOk' = 'true' OR extra ? 'manual' OR source NOT IN ('overture','osm'))`;
+export const WORTH_READING = `(extra->>'gOk' = 'true' OR extra->>'siteState' = 'fresh' OR extra ? 'manual' OR source NOT IN ('overture','osm'))`;
 
 let offlineSeen = false;
 
