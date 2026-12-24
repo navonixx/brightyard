@@ -3,6 +3,7 @@ import { getSetting, q, setSetting } from "./db";
 import { saveLeads } from "./leads";
 import { runCt } from "./sources/ct";
 import { runSec } from "./sources/sec";
+import { runFmcsa } from "./sources/fmcsa";
 
 /**
  * Brings in the businesses registered since the last import (Connecticut registry), and moves the
@@ -32,6 +33,15 @@ export async function importNewRegistrations(max = 3000): Promise<string> {
 /** Companies that filed an SEC Form D (raised private money) in the last `days` days. */
 export async function importFunded(days = 3): Promise<string> {
   const r = await runSec({ days, states: [], minAmount: 0 });
+  const { added, merged } = await saveLeads(r.leads);
+  return `${r.note}. +${added} new, ${merged} merged`;
+}
+
+/** Trucking companies added to the USDOT register this month and last month (the data is updated about monthly). */
+export async function importTrucking(): Promise<string> {
+  const names = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+  const m = new Date().getUTCMonth();
+  const r = await runFmcsa({ months: m ? [names[m - 1], names[m]] : [names[0]], minTrucks: 2, max: 10_000 });
   const { added, merged } = await saveLeads(r.leads);
   return `${r.note}. +${added} new, ${merged} merged`;
 }
