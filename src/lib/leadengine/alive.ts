@@ -72,11 +72,12 @@ export async function aliveBatch(n = 40, parallel = 10): Promise<{ checked: numb
 
 /** How the whole list stands, for the Lead Engine page. */
 export async function aliveCounts() {
-  const { ACTIVE_SQL, INACTIVE_SQL } = await import("./active");
-  const [r] = await q<{ active: number; inactive: number; total: number; waiting: number }>(
+  const { ACTIVE_SQL, BEST_SQL, INACTIVE_SQL } = await import("./active");
+  const [r] = await q<{ active: number; inactive: number; total: number; waiting: number; best: number }>(
     `SELECT count(*) FILTER (WHERE ${ACTIVE_SQL})::int active, count(*) FILTER (WHERE ${INACTIVE_SQL})::int inactive, count(*)::int total,
+       count(*) FILTER (WHERE ${BEST_SQL})::int best,
        count(*) FILTER (WHERE website IS NOT NULL AND NOT (extra ? 'aliveAt'))::int waiting
      FROM le_leads WHERE kind = 'business'`,
   );
-  return { active: Number(r?.active ?? 0), inactive: Number(r?.inactive ?? 0), total: Number(r?.total ?? 0), waiting: Number(r?.waiting ?? 0) };
+  return { active: Number(r?.active ?? 0), inactive: Number(r?.inactive ?? 0), total: Number(r?.total ?? 0), waiting: Number(r?.waiting ?? 0), best: Number(r?.best ?? 0) };
 }

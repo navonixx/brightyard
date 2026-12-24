@@ -2,6 +2,7 @@ import "server-only";
 import { getSetting, q, setSetting } from "./db";
 import { saveLeads } from "./leads";
 import { runCt } from "./sources/ct";
+import { runSec } from "./sources/sec";
 
 /**
  * Brings in the businesses registered since the last import (Connecticut registry), and moves the
@@ -25,5 +26,12 @@ export async function importNewRegistrations(max = 3000): Promise<string> {
   const { added, merged } = await saveLeads(fresh);
   if (r.cursor) await setSetting("ctSince", r.cursor);
   await setSetting("ctImportedOn", new Date().toISOString().slice(0, 10));
+  return `${r.note}. +${added} new, ${merged} merged`;
+}
+
+/** Companies that filed an SEC Form D (raised private money) in the last `days` days. */
+export async function importFunded(days = 3): Promise<string> {
+  const r = await runSec({ days, states: [], minAmount: 0 });
+  const { added, merged } = await saveLeads(r.leads);
   return `${r.note}. +${added} new, ${merged} merged`;
 }

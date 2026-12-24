@@ -20,8 +20,8 @@ async function LeadsDb({ searchParams }: { searchParams: PageProps<"/admin/leads
   const raw = Array.isArray(sp.tab) ? sp.tab[0] : sp.tab;
   const tab: LeadTab = isLeadTab(raw) ? raw : "engine";
   const order: LeadTab[] = ["finder", "engine"];
-  // Lead Engine opens on businesses with proof of activity this year; "Activity: All" shows the rest.
-  const defaults = tab === "engine" ? ({ activity: "active" } as const) : {};
+  // Lead Engine opens on the leads most likely to say yes; the Activity dropdown shows the rest.
+  const defaults = tab === "engine" ? ({ activity: "best" } as const) : {};
   const columns = await leadColumns(tab);
   const [initial, totals, selects, shown] = await Promise.all([
     leadPage(tab, columns, 0, defaults),

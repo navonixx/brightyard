@@ -279,8 +279,9 @@ export function LeadsGrid({ tab, columns, initial, total: initialTotal, selects,
               onChange={(e) => set("activity", e.target.value)}
               className={`${selectClass} ${filters.activity ? "border-brand text-ink" : "text-muted"}`}
               aria-label="Active this year"
-              title="Active = a Google review this year, or their website was updated this year"
+              title="Best chance = active this year, an email that receives mail, not contacted yet, and no website or a weak/old one. Active = a Google review this year, website updated this year, or registered this year."
             >
+              <option value="best">⭐ Best chance</option>
               <option value="active">Active this year</option>
               <option value="unproven">No proof yet</option>
               <option value="inactive">Closed or old</option>

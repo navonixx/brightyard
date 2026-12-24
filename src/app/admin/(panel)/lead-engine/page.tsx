@@ -69,9 +69,10 @@ async function Dashboard({ searchParams }: { searchParams: SP }) {
         <p className="mb-3 text-sm text-muted">
           A business counts only with proof from this year: a Google review this year, or its own website updated this year. Every list and every message uses only these.
         </p>
-        <div className="grid gap-3 sm:grid-cols-4">
+        <div className="grid gap-3 sm:grid-cols-5">
           {[
-            ["Active this year", alive.active, "/admin/leads-db?tab=engine"],
+            ["⭐ Best chance", alive.best, "/admin/leads-db?tab=engine"],
+            ["Active this year", alive.active, null],
             ["Closed or old", alive.inactive, null],
             ["No proof yet", alive.total - alive.active - alive.inactive, null],
             ["Websites waiting for the check", alive.waiting, null],

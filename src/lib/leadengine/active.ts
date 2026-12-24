@@ -15,8 +15,8 @@ const SINCE = `LEAST(date_trunc('year', now()), now() - interval '182 days')`;
 const GOOGLE_OK = `COALESCE(extra->>'gOk' = 'true' AND (extra->>'gReviewAt')::timestamptz >= ${SINCE}, false)`;
 const GOOGLE_CLOSED = `COALESCE(extra->>'gWhy', '') LIKE 'closed%'`;
 const SITE_FRESH = `COALESCE((extra->>'siteChanged')::timestamptz >= ${SINCE}, false)`;
-/** Registered with the state this year (a brand-new business). */
-const REGISTERED = `COALESCE((extra->>'registeredAt')::timestamptz >= ${SINCE}, false)`;
+/** Registered with the state this year (a brand-new business), or filed an SEC Form D this year. */
+const REGISTERED = `COALESCE((extra->>'registeredAt')::timestamptz >= ${SINCE} OR (extra->>'filed')::timestamptz >= ${SINCE}, false)`;
 
 /** The same rule in SQL, for the columns of le_leads. verify.ts fills in the g* fields, alive.ts the site* fields. */
 export const ACTIVE_SQL = `(${GOOGLE_OK} OR ((${SITE_FRESH} OR ${REGISTERED}) AND NOT ${GOOGLE_CLOSED}))`;
@@ -27,6 +27,15 @@ export const ACTIVE_SQL = `(${GOOGLE_OK} OR ((${SITE_FRESH} OR ${REGISTERED}) AN
  * with ACTIVE_SQL.
  */
 export const INACTIVE_SQL = `(NOT ${ACTIVE_SQL} AND COALESCE(${GOOGLE_CLOSED} OR extra->>'gOk' = 'false' OR extra->>'siteState' IN ('gone', 'old'), false))`;
+
+/**
+ * The leads most likely to say yes: active this year, an email that can receive mail (its domain has
+ * mail servers, see mx.ts), never contacted or opted out, and something we can fix: no website, a
+ * website that is gone or out of date, or a weak one (pain score).
+ */
+export const BEST_SQL = `(${ACTIVE_SQL} AND email IS NOT NULL AND status = 'new' AND NOT (extra ? 'optedOutAt') AND NOT (extra ? 'sxAt')
+  AND COALESCE(extra->>'mx', 'true') <> 'false'
+  AND (website IS NULL OR COALESCE(extra->>'siteState', '') IN ('gone', 'old') OR pain_score >= 20))`;
 
 /** Neither: nobody has checked yet, or the check found no date either way. */
 export const UNPROVEN_SQL = `(NOT ${ACTIVE_SQL} AND NOT ${INACTIVE_SQL})`;
