@@ -1,7 +1,8 @@
 import "server-only";
 import { ACTIVE_SQL } from "./active";
-import { getSetting, log, one, q } from "./db";
+import { getSetting, log, one, q, setSetting } from "./db";
 import { aliveBatch } from "./alive";
+import { importNewRegistrations } from "./registry";
 import { enrichBatch, WORTH_READING } from "./enrich";
 import { saveLeads } from "./leads";
 import { RUNNERS, type SourceKey } from "./sources";
@@ -87,6 +88,20 @@ export async function engineStep(budgetMs = 30_000): Promise<EngineStatus> {
     for (const line of google.lines) await log(line);
     const status = await engineStatus();
     return { ...status, idle: false, did: google.did, log: google.lines, stopped: google.stopped };
+  }
+
+  // Once a day: businesses newly registered with the state (free, and certainly active this year).
+  const today = new Date().toISOString().slice(0, 10);
+  if ((await getSetting("ctImportedOn")) !== today) {
+    try {
+      const line = await importNewRegistrations();
+      await log(line);
+      const status = await engineStatus();
+      return { ...status, idle: false, did: "New businesses · Connecticut", log: [line] };
+    } catch (e) {
+      await setSetting("ctImportedOn", today);
+      lines.push(`New businesses (Connecticut) skipped today: ${e instanceof Error ? e.message : String(e)}`);
+    }
   }
 
   // Autopilot: nothing queued and the website checks have caught up → queue the next city / business group.

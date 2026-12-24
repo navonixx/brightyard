@@ -1,7 +1,7 @@
 /**
  * The one rule for "is this business alive?". A business counts as active only with proof from this
  * year: Google says it is operating and a customer reviewed it this year, OR its own website was
- * updated this year (and Google hasn't said it closed). In January "this year" is too short to mean
+ * updated this year, OR it registered with the state this year (and Google hasn't said it closed). In January "this year" is too short to mean
  * anything, so it never goes below six months. Every list and every sender uses this, so a dead
  * business can't slip through.
  */
@@ -15,9 +15,11 @@ const SINCE = `LEAST(date_trunc('year', now()), now() - interval '182 days')`;
 const GOOGLE_OK = `COALESCE(extra->>'gOk' = 'true' AND (extra->>'gReviewAt')::timestamptz >= ${SINCE}, false)`;
 const GOOGLE_CLOSED = `COALESCE(extra->>'gWhy', '') LIKE 'closed%'`;
 const SITE_FRESH = `COALESCE((extra->>'siteChanged')::timestamptz >= ${SINCE}, false)`;
+/** Registered with the state this year (a brand-new business). */
+const REGISTERED = `COALESCE((extra->>'registeredAt')::timestamptz >= ${SINCE}, false)`;
 
 /** The same rule in SQL, for the columns of le_leads. verify.ts fills in the g* fields, alive.ts the site* fields. */
-export const ACTIVE_SQL = `(${GOOGLE_OK} OR (${SITE_FRESH} AND NOT ${GOOGLE_CLOSED}))`;
+export const ACTIVE_SQL = `(${GOOGLE_OK} OR ((${SITE_FRESH} OR ${REGISTERED}) AND NOT ${GOOGLE_CLOSED}))`;
 
 /**
  * Proof that a business is NOT active: Google says closed, not listed, or no review this year; or its

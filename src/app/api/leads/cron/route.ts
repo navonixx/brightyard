@@ -1,5 +1,6 @@
 import { aliveBatch } from "@/lib/leadengine/alive";
 import { enrichBatch } from "@/lib/leadengine/enrich";
+import { importNewRegistrations } from "@/lib/leadengine/registry";
 
 // Vercel Cron calls this once a day (see vercel.json) with `Authorization: Bearer $CRON_SECRET`.
 // It keeps the "active this year" answers fresh without anyone pressing Start: new leads' websites are
@@ -11,6 +12,8 @@ export async function GET(request: Request) {
   const secret = process.env.CRON_SECRET;
   if (!secret || request.headers.get("authorization") !== `Bearer ${secret}`) return new Response("Unauthorized", { status: 401 });
   const started = Date.now();
+  // Yesterday's new registrations first (a few hundred a day), then the website checks.
+  const registrations = await importNewRegistrations().catch((e) => `registrations: ${e instanceof Error ? e.message : String(e)}`);
   let checked = 0;
   let fresh = 0;
   let read = 0;
@@ -22,5 +25,5 @@ export async function GET(request: Request) {
     read += n;
     if (!a.checked && !n) break;
   }
-  return Response.json({ ok: true, checked, fresh, read });
+  return Response.json({ ok: true, registrations, checked, fresh, read });
 }
