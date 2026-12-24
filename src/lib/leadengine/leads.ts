@@ -72,18 +72,27 @@ export async function saveLeads(list: NewLead[]): Promise<{ added: number; merge
   const byDomain = new Map<string, number>();
   const byPhone = new Map<string, number>();
   const byName = new Map<string, number>();
+  // A franchise shares one website (and sometimes one phone) across states: a match in another state
+  // is a different business, so it is never merged.
+  const stateOf = new Map<number, string | null>();
   for (const e of existing) {
+    stateOf.set(e.id, e.state);
     if (e.domain) byDomain.set(e.domain, e.id);
     if (e.phone_key) byPhone.set(e.phone_key, e.id);
     if (e.name_key && e.state) byName.set(`${e.name_key}|${e.state}`, e.id);
   }
+  const sameState = (id: number | undefined, it: Item) => {
+    if (!id) return undefined;
+    const st = id > 0 ? stateOf.get(id) : inserts[-id - 1]?.state;
+    return !st || !it.state || st === it.state ? id : undefined;
+  };
 
   // Matches inside this batch merge into the first copy (negative ids = not inserted yet).
   const inserts: Item[] = [];
   const merges: { id: number; item: Item }[] = [];
   for (const it of fresh) {
     const id =
-      (it.domain && byDomain.get(it.domain)) || (it.pk && byPhone.get(it.pk)) || (it.nk && it.state && byName.get(`${it.nk}|${it.state}`)) || null;
+      (it.domain && sameState(byDomain.get(it.domain), it)) || (it.pk && sameState(byPhone.get(it.pk), it)) || (it.nk && it.state && byName.get(`${it.nk}|${it.state}`)) || null;
     if (id && id > 0) {
       merges.push({ id, item: it });
       continue;

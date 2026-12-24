@@ -1,7 +1,7 @@
 "use client";
 
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Loader2, Search, X } from "lucide-react";
+import { Download, Loader2, Search, X } from "lucide-react";
 import type { Column, LeadPage, Option } from "@/lib/leads-db";
 import { SocialIcons } from "@/components/admin/social-icons";
 
@@ -287,6 +287,19 @@ export function LeadsGrid({ tab, columns, initial, total: initialTotal, selects,
               <option value="inactive">Closed or old</option>
               <option value="">Activity: All</option>
             </select>
+            <select
+              value={(filters.proof as string) ?? ""}
+              onChange={(e) => set("proof", e.target.value)}
+              className={`${selectClass} ${filters.proof ? "border-brand text-ink" : "text-muted"}`}
+              aria-label="Proof of activity"
+            >
+              <option value="">Proof: Any</option>
+              <option value="google">Google review this year</option>
+              <option value="website">Website updated this year</option>
+              <option value="instagram">Instagram post this year</option>
+              <option value="registered">New business (registered this year)</option>
+              <option value="sec">Raised money (SEC filing)</option>
+            </select>
             <button
               type="button"
               onClick={() => set("hot", !filters.hot)}
@@ -307,6 +320,15 @@ export function LeadsGrid({ tab, columns, initial, total: initialTotal, selects,
           >
             <X className="size-4" /> Clear
           </button>
+        ) : null}
+        {engine ? (
+          <a
+            href={`/admin/leads-db-export?f=${encodeURIComponent(JSON.stringify(filters))}`}
+            className="flex h-9 items-center gap-1 rounded-lg border border-line bg-card px-3 text-sm font-medium text-muted hover:text-ink"
+            title="Download these leads as a spreadsheet (up to 50,000)"
+          >
+            <Download className="size-4" /> Download CSV
+          </a>
         ) : null}
         <p className="ml-auto text-sm text-muted">
           <b className="text-ink">{total.toLocaleString("en-US")}</b> leads · {rows.length.toLocaleString("en-US")} loaded · {columns.length} fields

@@ -1,5 +1,5 @@
 import "server-only";
-import { ACTIVE_SQL, BEST_SQL, INACTIVE_SQL, UNPROVEN_SQL } from "@/lib/leadengine/active";
+import { ACTIVE_SQL, BEST_SQL, INACTIVE_SQL, PROOF_SQL, UNPROVEN_SQL, type Proof } from "@/lib/leadengine/active";
 import { q } from "@/lib/leadengine/db";
 
 /**
@@ -44,6 +44,7 @@ export type Filters = {
   social?: string; // "any" | one of SOCIALS (Lead Engine only)
   hot?: boolean; // Lead Engine only
   activity?: "best" | "active" | "unproven" | "inactive"; // Lead Engine only
+  proof?: Proof; // Lead Engine only: which kind of proof of activity this year
 } & Record<string, string | boolean | undefined>;
 
 export const PAGE_ROWS = 250;
@@ -76,6 +77,7 @@ export function cleanFilters(tab: LeadTab, raw: unknown): Filters {
     if (social === "any" || (SOCIALS as readonly string[]).includes(social ?? "")) out.social = social;
     if (f.hot === true) out.hot = true;
     if (f.activity === "best" || f.activity === "active" || f.activity === "unproven" || f.activity === "inactive") out.activity = f.activity;
+    if (typeof f.proof === "string" && f.proof in PROOF_SQL) out.proof = f.proof as Proof;
   }
   return out;
 }
@@ -104,8 +106,40 @@ function where(tab: LeadTab, f: Filters, after: number) {
     else if (f.social) parts.push(`jsonb_exists(socials, ${add(f.social)})`);
     if (f.hot) parts.push("pay_score >= 30 AND pain_score >= 30 AND coalesce(email, '') <> ''");
     if (f.activity) parts.push({ best: BEST_SQL, active: ACTIVE_SQL, unproven: UNPROVEN_SQL, inactive: INACTIVE_SQL }[f.activity]);
+    if (f.proof) parts.push(PROOF_SQL[f.proof]);
   }
   return { sql: parts.join(" AND "), params };
+}
+
+/** Lead Engine rows matching the filters, as CSV, with a plain "why active" column. At most 50,000 rows. */
+export async function leadCsv(f: Filters): Promise<string> {
+  const w = where("engine", f, 0);
+  const rows = await q<Record<string, unknown>>(`SELECT * FROM le_leads WHERE ${w.sql} ORDER BY id LIMIT 50000`, w.params);
+  const day = (v: unknown) => (typeof v === "string" && v ? v.slice(0, 10) : "");
+  const since = new Date(Date.UTC(new Date().getUTCFullYear(), 0, 1)).toISOString();
+  const why = (x: Record<string, unknown>) =>
+    [
+      x.gOk === true || x.gOk === "true" ? `Google review ${day(x.gReviewAt)}` : "",
+      typeof x.siteChanged === "string" && x.siteChanged >= since ? `Website updated ${day(x.siteChanged)}` : "",
+      typeof x.registeredAt === "string" ? `Registered ${day(x.registeredAt)}` : "",
+      typeof x.filed === "string" ? `SEC filing ${day(x.filed)}` : "",
+      typeof x.igLastPost === "string" && x.igLastPost >= since ? `Instagram post ${day(x.igLastPost)}` : "",
+    ]
+      .filter(Boolean)
+      .join("; ");
+  const head = ["Name", "Business type", "Category", "City", "State", "Address", "Phone", "Email", "Website", "Instagram", "Facebook", "Why active", "Instagram followers", "Website state", "Google rating", "Google reviews", "Status"];
+  const esc = (v: unknown) => {
+    const s = v === null || v === undefined ? "" : String(v);
+    // A leading = + - @ would run as a formula in Excel or Sheets.
+    const safe = /^[=+\-@]/.test(s) ? `'${s}` : s;
+    return /[",\n\r]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
+  };
+  const lines = rows.map((r) => {
+    const x = (r.extra ?? {}) as Record<string, unknown>;
+    const s = (r.socials ?? {}) as Record<string, string>;
+    return [r.name, r.niche, r.category, r.city, r.state, r.address, r.phone, r.email, r.website, s.instagram, s.facebook, why(x), x.igFollowers, x.siteState, r.rating, r.review_count, r.status].map(esc).join(",");
+  });
+  return [head.join(","), ...lines].join("\r\n");
 }
 
 export async function leadCount(tab: LeadTab, f: Filters = {}): Promise<number> {

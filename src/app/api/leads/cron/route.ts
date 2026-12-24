@@ -1,5 +1,6 @@
 import { aliveBatch } from "@/lib/leadengine/alive";
 import { enrichBatch } from "@/lib/leadengine/enrich";
+import { igBatch } from "@/lib/leadengine/instagram";
 import { mxBatch } from "@/lib/leadengine/mx";
 import { importFunded, importNewRegistrations } from "@/lib/leadengine/registry";
 
@@ -17,6 +18,7 @@ export async function GET(request: Request) {
   const registrations = await importNewRegistrations().catch((e) => `registrations: ${e instanceof Error ? e.message : String(e)}`);
   const funded = await importFunded(2).catch((e) => `funded: ${e instanceof Error ? e.message : String(e)}`);
   const mx = await mxBatch(400).catch(() => ({ checked: 0, dead: 0 }));
+  const instagram = await igBatch(150).catch((e) => ({ checked: 0, active: 0, paused: String(e) }));
   let checked = 0;
   let fresh = 0;
   let read = 0;
@@ -28,5 +30,5 @@ export async function GET(request: Request) {
     read += n;
     if (!a.checked && !n) break;
   }
-  return Response.json({ ok: true, registrations, funded, mx, checked, fresh, read });
+  return Response.json({ ok: true, registrations, funded, mx, instagram, checked, fresh, read });
 }

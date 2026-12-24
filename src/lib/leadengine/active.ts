@@ -1,7 +1,8 @@
 /**
  * The one rule for "is this business alive?". A business counts as active only with proof from this
  * year: Google says it is operating and a customer reviewed it this year, OR its own website was
- * updated this year, OR it registered with the state this year (and Google hasn't said it closed). In January "this year" is too short to mean
+ * updated this year, OR it registered with the state this year, OR it posted on its Instagram
+ * business account this year (and Google hasn't said it closed). In January "this year" is too short to mean
  * anything, so it never goes below six months. Every list and every sender uses this, so a dead
  * business can't slip through.
  */
@@ -17,9 +18,21 @@ const GOOGLE_CLOSED = `COALESCE(extra->>'gWhy', '') LIKE 'closed%'`;
 const SITE_FRESH = `COALESCE((extra->>'siteChanged')::timestamptz >= ${SINCE}, false)`;
 /** Registered with the state this year (a brand-new business), or filed an SEC Form D this year. */
 const REGISTERED = `COALESCE((extra->>'registeredAt')::timestamptz >= ${SINCE} OR (extra->>'filed')::timestamptz >= ${SINCE}, false)`;
+/** Posted on its Instagram business account this year (instagram.ts). */
+const IG_FRESH = `COALESCE((extra->>'igLastPost')::timestamptz >= ${SINCE}, false)`;
+
+/** Each kind of proof on its own, for the "Proof" filter. */
+export const PROOF_SQL = {
+  google: GOOGLE_OK,
+  website: SITE_FRESH,
+  registered: `COALESCE((extra->>'registeredAt')::timestamptz >= ${SINCE}, false)`,
+  instagram: IG_FRESH,
+  sec: `COALESCE((extra->>'filed')::timestamptz >= ${SINCE}, false)`,
+} as const;
+export type Proof = keyof typeof PROOF_SQL;
 
 /** The same rule in SQL, for the columns of le_leads. verify.ts fills in the g* fields, alive.ts the site* fields. */
-export const ACTIVE_SQL = `(${GOOGLE_OK} OR ((${SITE_FRESH} OR ${REGISTERED}) AND NOT ${GOOGLE_CLOSED}))`;
+export const ACTIVE_SQL = `(${GOOGLE_OK} OR ((${SITE_FRESH} OR ${REGISTERED} OR ${IG_FRESH}) AND NOT ${GOOGLE_CLOSED}))`;
 
 /**
  * Proof that a business is NOT active: Google says closed, not listed, or no review this year; or its
